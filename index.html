@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chế Độ Tập Trung Cao Độ</title>
+    <style>
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
+        .container { position: relative; width: 100%; height: 100%; }
+        iframe { width: 100%; height: 100%; border: none; }
+        .shield { position: absolute; background: transparent; z-index: 10; }
+        .shield-logo { top: 0; left: 0; width: 200px; height: 60px; cursor: not-allowed; }
+        .shield-search { top: 0; left: 20%; width: 60%; height: 60px; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <iframe 
+            src="https://www.youtube.com/embed/videoseries?list=UUuqaldWBZe1LNAKMYIun20A&autoplay=1&modestbranding=1&rel=0" 
+            allow="autoplay; encrypted-media" 
+            allowfullscreen
+            referrerpolicy="strict-origin-when-cross-origin">
+        </iframe>
+        <div class="shield shield-logo" title="Không thể về trang chủ"></div>
+        <div class="shield shield-search" title="Không thể tìm kiếm"></div>
+    </div>
+</body>
+</html>
