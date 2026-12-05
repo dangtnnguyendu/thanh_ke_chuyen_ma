@@ -1,28 +1,1392 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chế Độ Tập Trung Cao Độ</title>
-    <style>
-        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #000; }
-        .container { position: relative; width: 100%; height: 100%; }
-        iframe { width: 100%; height: 100%; border: none; }
-        .shield { position: absolute; background: transparent; z-index: 10; }
-        .shield-logo { top: 0; left: 0; width: 200px; height: 60px; cursor: not-allowed; }
-        .shield-search { top: 0; left: 20%; width: 60%; height: 60px; cursor: not-allowed; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ Từ Vựng Tiếng Pháp — Đồng bộ JSON</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-sub: #fbfaf7;
+  --ink: #1e1d1a;
+  --ink-soft: #5c584f;
+  --mute: #8c867a;
+  --line: #e4dfd3;
+  --line-strong: #cfc8b8;
+  --acc: #1f5f4a;
+  --acc-hover: #174939;
+  --acc-soft: #e7f2ee;
+  --blue-soft: #e8f0fe;
+  --blue-ink: #1d4ed8;
+  --amber-soft: #fef3c7;
+  --amber-ink: #b45309;
+  --red-soft: #fee2e2;
+  --red-ink: #b91c1c;
+  --shadow: 0 1px 3px rgba(30,29,26,.06), 0 6px 18px rgba(30,29,26,.04);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14px/1.5 "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+/* Top Bar */
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+.head-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand h1 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.format-tag {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: #efeae0;
+  color: var(--ink-soft);
+}
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background: var(--bg);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+.sync-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mute);
+}
+.sync-pill.ok {
+  background: var(--acc-soft);
+  color: var(--acc);
+  border-color: #bfe0d4;
+}
+.sync-pill.ok .dot { background: var(--acc); }
+.sync-pill.busy {
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border-color: #fde68a;
+}
+.sync-pill.busy .dot { background: var(--amber-ink); }
+.sync-pill.err {
+  background: var(--red-soft);
+  color: var(--red-ink);
+  border-color: #fecaca;
+}
+.sync-pill.err .dot { background: var(--red-ink); }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+button, select, input {
+  font: inherit;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 7px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.btn:hover { background: var(--bg); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn.pri {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+}
+.btn.pri:hover { background: var(--acc-hover); }
+.btn.sm { padding: 5px 10px; font-size: 12.5px; }
+
+/* Main container */
+main {
+  max-width: 1360px;
+  margin: 20px auto 48px;
+  padding: 0 24px;
+}
+
+/* Welcome / Empty Banner */
+.banner {
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: 12px;
+  padding: 36px 24px;
+  text-align: center;
+  margin-bottom: 18px;
+  transition: border-color .15s, background .15s;
+}
+.banner.dragover {
+  border-color: var(--acc);
+  background: var(--acc-soft);
+}
+.banner h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.banner p {
+  margin: 0 auto 18px;
+  max-width: 580px;
+  color: var(--ink-soft);
+  font-size: 13.5px;
+}
+.banner .bar-center {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.search-box {
+  position: relative;
+  min-width: 230px;
+  flex: 1;
+  max-width: 340px;
+}
+.search-box input {
+  width: 100%;
+  padding: 7px 12px 7px 32px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+}
+.search-box input:focus, .filters select:focus {
+  outline: none;
+  border-color: var(--acc);
+}
+.search-box span {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--mute);
+  font-size: 13px;
+  pointer-events: none;
+}
+.filters select {
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  cursor: pointer;
+}
+.stats {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Table Card */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.table-wrap {
+  overflow-x: auto;
+  max-height: calc(100vh - 250px);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 820px;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface-sub);
+  border-bottom: 1.5px solid var(--line-strong);
+  border-right: 1px solid var(--line);
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  user-select: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+thead th:hover { background: #f1eee6; color: var(--ink); }
+thead th:last-child { border-right: 0; cursor: default; }
+thead th.center { text-align: center; }
+
+col.c-stt  { width: 84px; }
+col.c-fr   { width: 24%; }
+col.c-vi   { width: 26%; }
+col.c-bai  { width: 12%; }
+col.c-tag  { width: 20%; }
+col.c-date { width: 124px; }
+col.c-act  { width: 44px; }
+
+tbody tr {
+  border-bottom: 1px solid var(--line);
+  transition: background .1s;
+}
+tbody tr:hover { background: #faf8f3; }
+tbody tr.new-flash { background: var(--acc-soft); }
+
+td {
+  padding: 0;
+  border-right: 1px solid var(--line);
+  vertical-align: middle;
+  position: relative;
+}
+td:last-child { border-right: 0; }
+
+.cell-view {
+  min-height: 40px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: text;
+  word-break: break-word;
+}
+.cell-view.center { justify-content: center; }
+.cell-view.stt {
+  color: var(--mute);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+}
+.cell-view.fr {
+  font-weight: 600;
+  color: var(--ink);
+  font-size: 14.5px;
+}
+.cell-view.date {
+  color: var(--ink-soft);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12.5px;
+}
+.placeholder-txt {
+  color: #c2bcb0;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 12.5px;
+}
+
+/* Badges inside cells */
+.badge-bai {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tag-chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f0ede4;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+/* Speaker & Delete row buttons */
+.spk-btn {
+  opacity: 0;
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  cursor: pointer;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 13px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+tbody tr:hover .spk-btn { opacity: 1; }
+.spk-btn:hover { background: var(--line); color: var(--ink); }
+
+.del-btn {
+  opacity: 0;
+  width: 100%;
+  height: 40px;
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  font-size: 16px;
+  cursor: pointer;
+}
+tbody tr:hover .del-btn { opacity: 1; }
+.del-btn:hover { color: var(--red-ink); background: var(--red-soft); }
+
+/* Inline Editor Input */
+.cell-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 11px;
+  border: 2px solid var(--acc);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  border-radius: 0;
+}
+.cell-input.center { text-align: center; }
+
+/* Quick-add Footer Row */
+tfoot td {
+  background: var(--surface-sub);
+  border-top: 1.5px solid var(--line-strong);
+  padding: 6px 8px;
+}
+.add-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+}
+.add-input:focus {
+  outline: none;
+  border-color: var(--acc);
+}
+.add-input.center { text-align: center; }
+
+/* Bottom hint bar */
+.foot-hint {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--mute);
+}
+kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+
+/* Raw JSON Drawer / Modal */
+dialog {
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 0;
+  width: min(760px, 92vw);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 20px 50px rgba(0,0,0,.22);
+}
+dialog::backdrop {
+  background: rgba(30,29,26,.38);
+}
+.dlg-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dlg-head h3 {
+  margin: 0;
+  font-size: 15px;
+}
+.dlg-body {
+  padding: 14px 18px;
+}
+.dlg-body pre {
+  margin: 0;
+  max-height: 60vh;
+  overflow: auto;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Toast */
+#toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: #fff;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#toast.on { opacity: 1; pointer-events: auto; }
+#toast button {
+  background: rgba(255,255,255,.16);
+  border: 0;
+  color: #fff;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+#toast button:hover { background: rgba(255,255,255,.28); }
+</style>
 </head>
 <body>
-    <div class="container">
-        <iframe 
-            src="https://www.youtube.com/embed/videoseries?list=UUuqaldWBZe1LNAKMYIun20A&autoplay=1&modestbranding=1&rel=0" 
-            allow="autoplay; encrypted-media" 
-            allowfullscreen
-            referrerpolicy="strict-origin-when-cross-origin">
-        </iframe>
-        <div class="shield shield-logo" title="Không thể về trang chủ"></div>
-        <div class="shield shield-search" title="Không thể tìm kiếm"></div>
+
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <h1>Sổ Từ Vựng Tiếng Pháp</h1>
+      <span class="format-tag">.JSON</span>
+      <span id="syncPill" class="sync-pill"><span class="dot"></span><span id="syncTxt">Chưa nối file JSON</span></span>
     </div>
+    <div class="actions">
+      <button class="btn pri" id="btnOpen">📂 Mở file JSON (.json)</button>
+      <button class="btn" id="btnNew">＋ Tạo file JSON mới</button>
+      <button class="btn" id="btnReload" hidden>⟳ Tải lại từ JSON</button>
+      <button class="btn" id="btnViewRaw" title="Xem hoặc copy mã JSON thô">{ } Xem JSON</button>
+      <button class="btn" id="btnExportFallback" hidden>⬇ Tải về (.json)</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div id="welcomeBox" class="banner">
+    <h2>Chọn file JSON từ vựng để bắt đầu</h2>
+    <p>Chạy 100% offline không cần thư viện ngoài. Mọi chỉnh sửa trong bảng sẽ tự động lưu thẳng vào file <b>.json</b> trên máy — và khi AI hoặc trình soạn thảo khác cập nhật file đó, bảng này cũng tự động làm mới theo.</p>
+    <div class="bar-center">
+      <button class="btn pri" id="btnOpenHero">📂 Chọn file JSON có sẵn (.json)</button>
+      <button class="btn" id="btnNewHero">＋ Tạo file JSON mẫu mới</button>
+      <button class="btn" id="btnReconnHero" hidden>🔗 Kết nối lại file gần nhất</button>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="filters">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="qSearch" placeholder="Tìm từ tiếng Pháp, nghĩa, bài, tag…">
+      </div>
+      <select id="fBai"><option value="">Tất cả bài</option></select>
+      <select id="fTag"><option value="">Tất cả tag</option></select>
+      <select id="fDate"><option value="">Tất cả ngày tạo</option></select>
+      <button class="btn sm" id="btnClearFilter" hidden>Xoá lọc</button>
+    </div>
+    <div class="stats">
+      <span id="rowCount">0 từ</span>
+      <button class="btn sm" id="btnRenumber" title="Đánh lại số thứ tự từ 1 đến hết">Đánh lại STT</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <colgroup>
+          <col class="c-stt">
+          <col class="c-fr">
+          <col class="c-vi">
+          <col class="c-bai">
+          <col class="c-tag">
+          <col class="c-date">
+          <col class="c-act">
+        </colgroup>
+        <thead>
+          <tr>
+            <th class="center" data-col="stt">Số thứ tự <span class="sort-ic"></span></th>
+            <th data-col="fr">Từ tiếng Pháp <span class="sort-ic"></span></th>
+            <th data-col="vi">Nghĩa tiếng Việt <span class="sort-ic"></span></th>
+            <th data-col="bai">Bài nào <span class="sort-ic"></span></th>
+            <th data-col="tag">Tag gì <span class="sort-ic"></span></th>
+            <th class="center" data-col="date">Ngày tạo <span class="sort-ic"></span></th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+        <tfoot>
+          <tr>
+            <td><input class="add-input center mono" id="newStt" placeholder="STT"></td>
+            <td><input class="add-input" id="newFr" placeholder="+ Nhập từ tiếng Pháp…"></td>
+            <td><input class="add-input" id="newVi" placeholder="Nghĩa tiếng Việt…"></td>
+            <td><input class="add-input" id="newBai" placeholder="Bài 01"></td>
+            <td><input class="add-input" id="newTag" placeholder="danh từ, giao tiếp"></td>
+            <td><input class="add-input center mono" id="newDate" placeholder="YYYY-MM-DD"></td>
+            <td><button class="btn pri sm" id="btnAddRow" style="width:100%;justify-content:center;padding:6px 0" title="Thêm dòng">+</button></td>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot-hint">
+    <span>Bấm vào ô bất kỳ để sửa · <kbd>Enter</kbd> lưu & xuống dòng · <kbd>Tab</kbd> sang ô kế · <kbd>Esc</kbd> huỷ sửa</span>
+    <span id="fileHint"></span>
+  </div>
+</main>
+
+<dialog id="rawDialog">
+  <div class="dlg-head">
+    <h3>Nội dung file JSON hiện tại</h3>
+    <div style="display:flex;gap:8px">
+      <button class="btn sm pri" id="btnCopyJson">Copy JSON</button>
+      <button class="btn sm" id="btnCloseJson">Đóng</button>
+    </div>
+  </div>
+  <div class="dlg-body">
+    <pre class="mono" id="rawJsonPre"></pre>
+  </div>
+</dialog>
+
+<input type="file" id="fallbackInput" accept=".json,application/json" hidden>
+<div id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+const KEYS = ['stt', 'fr', 'vi', 'bai', 'tag', 'date'];
+const KNOWN_ALIASES = new Set([
+  'stt', 'so_thu_tu', 'số thứ tự', 'no', '#',
+  'fr', 'french', 'tu_tieng_phap', 'từ tiếng pháp', 'từ vựng', 'từ mới',
+  'vi', 'meaning', 'nghia_tieng_viet', 'nghĩa tiếng việt', 'nghĩa',
+  'bai', 'buoi', 'lesson', 'unit', 'bai_nao', 'bài nào', 'bài',
+  'tag', 'tags', 'tag_gi', 'tag gì', 'chu_de', 'chủ đề', 'nhãn',
+  'date', 'created', 'ngay_tao', 'ngày tạo', 'ngày'
+]);
+
+let rawWrapperKey = null; // null if root is Array, or e.g. 'tu_vung' / 'items' if wrapped in Object
+let rawRootMeta = {};     // preserves top-level metadata if root is an Object
+let rows = [];            // [{ _id, stt, fr, vi, bai, tag, date, _extra: {} }]
+
+let fileHandle = null;
+let hasPermission = false;
+let lastKnownModified = 0;
+let isWriting = false;
+let saveTimer = null;
+let editingCell = null; // { id, key }
+let lastDeleted = null;
+
+let sortState = { col: null, dir: 1 };
+let filterState = { q: '', bai: '', tag: '', date: '' };
+
+/* ---------- IndexedDB for remembering last FileHandle ---------- */
+function idbOp(mode, val) {
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open('so-tu-vung-json-db', 1);
+    req.onupgradeneeded = () => req.result.createObjectStore('handles');
+    req.onerror = () => reject(req.error);
+    req.onsuccess = () => {
+      const tx = req.result.transaction('handles', mode === 'get' ? 'readonly' : 'readwrite');
+      const store = tx.objectStore('handles');
+      const q = mode === 'get' ? store.get('json') : store.put(val, 'json');
+      q.onsuccess = () => resolve(q.result);
+      q.onerror = () => reject(q.error);
+    };
+  });
+}
+
+/* ---------- Helpers ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const todayISO = () => {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
+};
+const timeNow = () => new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+let uidCounter = 1;
+const nextUid = () => 'r_' + (uidCounter++);
+
+let toastTimer;
+function toast(msg, undoFn = null) {
+  const el = $('#toast');
+  el.innerHTML = `<span>${esc(msg)}</span>` + (undoFn ? `<button id="toastUndo">Hoàn tác</button>` : '');
+  el.classList.add('on');
+  if (undoFn) {
+    $('#toastUndo').onclick = () => {
+      el.classList.remove('on');
+      undoFn();
+    };
+  }
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('on'), undoFn ? 4500 : 2400);
+}
+
+function setSyncStatus(state, text) {
+  const pill = $('#syncPill');
+  pill.className = 'sync-pill ' + (state || '');
+  $('#syncTxt').textContent = text;
+}
+
+function speakFr(text) {
+  if (!text || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'fr-FR';
+  u.rate = 0.95;
+  window.speechSynthesis.speak(u);
+}
+
+/* ---------- Parse JSON Text ---------- */
+function pickField(item, candidates) {
+  for (const k of candidates) {
+    if (item[k] !== undefined && item[k] !== null) return item[k];
+  }
+  for (const actualKey of Object.keys(item)) {
+    const low = actualKey.trim().toLowerCase();
+    if (candidates.includes(low)) return item[actualKey];
+  }
+  return '';
+}
+
+function normalizeTagToString(rawTag) {
+  if (Array.isArray(rawTag)) {
+    return rawTag.map(t => String(t ?? '').trim()).filter(Boolean).join(', ');
+  }
+  return String(rawTag ?? '').trim();
+}
+
+function loadFromJsonText(text) {
+  const cleanText = text.replace(/^\uFEFF/, '').trim();
+  const parsed = cleanText ? JSON.parse(cleanText) : [];
+
+  rawWrapperKey = null;
+  rawRootMeta = {};
+  let list = [];
+
+  if (Array.isArray(parsed)) {
+    list = parsed;
+  } else if (parsed && typeof parsed === 'object') {
+    const arrayKey = Object.keys(parsed).find(k => Array.isArray(parsed[k]));
+    if (arrayKey) {
+      rawWrapperKey = arrayKey;
+      rawRootMeta = { ...parsed };
+      delete rawRootMeta[arrayKey];
+      list = parsed[arrayKey];
+    } else {
+      throw new Error('File JSON không chứa danh sách từ vựng hợp lệ.');
+    }
+  } else {
+    throw new Error('Định dạng JSON không hợp lệ.');
+  }
+
+  rows = list.map((item, idx) => {
+    if (!item || typeof item !== 'object') {
+      return { _id: nextUid(), stt: String(idx + 1), fr: String(item ?? ''), vi: '', bai: '', tag: '', date: '', _extra: {} };
+    }
+    const sttRaw = pickField(item, ['stt', 'so_thu_tu', 'số thứ tự', 'no', '#']);
+    const frRaw = pickField(item, ['fr', 'french', 'tu_tieng_phap', 'từ tiếng pháp', 'từ vựng', 'từ mới']);
+    const viRaw = pickField(item, ['vi', 'meaning', 'nghia_tieng_viet', 'nghĩa tiếng việt', 'nghĩa']);
+    const baiRaw = pickField(item, ['bai', 'buoi', 'lesson', 'unit', 'bai_nao', 'bài nào', 'bài']);
+    const tagRaw = pickField(item, ['tag', 'tags', 'tag_gi', 'tag gì', 'chu_de', 'chủ đề', 'nhãn']);
+    const dateRaw = pickField(item, ['date', 'created', 'ngay_tao', 'ngày tạo', 'ngày']);
+
+    const extra = {};
+    for (const [k, v] of Object.entries(item)) {
+      if (!KNOWN_ALIASES.has(k.trim().toLowerCase())) {
+        extra[k] = v;
+      }
+    }
+
+    return {
+      _id: nextUid(),
+      stt: sttRaw !== '' ? String(sttRaw).trim() : String(idx + 1),
+      fr: String(frRaw ?? '').trim(),
+      vi: String(viRaw ?? '').trim(),
+      bai: typeof baiRaw === 'number' ? `Bài ${String(baiRaw).padStart(2, '0')}` : String(baiRaw ?? '').trim(),
+      tag: normalizeTagToString(tagRaw),
+      date: String(dateRaw ?? '').trim(),
+      _extra: extra
+    };
+  });
+
+  renderAll();
+}
+
+/* ---------- Serialize Rows to Formatted JSON ---------- */
+function buildJsonString() {
+  const items = rows.map((r, idx) => {
+    const sttNum = Number(r.stt);
+    const sttVal = (!isNaN(sttNum) && r.stt !== '') ? sttNum : (r.stt || idx + 1);
+    const tagArr = r.tag
+      ? r.tag.split(/[,;]+/).map(t => t.trim()).filter(Boolean)
+      : [];
+
+    return {
+      ...(r._extra || {}),
+      stt: sttVal,
+      fr: r.fr || '',
+      vi: r.vi || '',
+      bai: r.bai || '',
+      tag: tagArr,
+      date: r.date || ''
+    };
+  });
+
+  const output = rawWrapperKey
+    ? { ...rawRootMeta, [rawWrapperKey]: items }
+    : items;
+
+  return JSON.stringify(output, null, 2) + '\n';
+}
+
+function scheduleSave() {
+  clearTimeout(saveTimer);
+  if (!fileHandle || !hasPermission) {
+    $('#btnExportFallback').hidden = false;
+    setSyncStatus('busy', 'Chưa nối file trực tiếp — bấm "Tải về (.json)" để lưu');
+    return;
+  }
+  setSyncStatus('busy', 'Đang lưu vào JSON…');
+  saveTimer = setTimeout(writeBackToJson, 250);
+}
+
+async function writeBackToJson() {
+  if (!fileHandle || !hasPermission) return;
+  isWriting = true;
+  try {
+    const jsonText = buildJsonString();
+    const writable = await fileHandle.createWritable();
+    await writable.write(jsonText);
+    await writable.close();
+    const freshFile = await fileHandle.getFile();
+    lastKnownModified = freshFile.lastModified;
+    setSyncStatus('ok', `✓ Đã đồng bộ với ${fileHandle.name} (${timeNow()})`);
+  } catch (err) {
+    console.error(err);
+    setSyncStatus('err', '⚠ Không ghi được file JSON');
+    toast('Không ghi được vào file JSON: ' + err.message);
+  } finally {
+    isWriting = false;
+  }
+}
+
+/* ---------- File System Access API: Open / Create / Poll ---------- */
+async function openJsonFile() {
+  if (!window.showOpenFilePicker) {
+    $('#fallbackInput').click();
+    return;
+  }
+  try {
+    const [handle] = await window.showOpenFilePicker({
+      types: [{
+        description: 'Dữ liệu JSON',
+        accept: { 'application/json': ['.json'] }
+      }],
+      multiple: false
+    });
+    fileHandle = handle;
+    hasPermission = (await fileHandle.requestPermission({ mode: 'readwrite' })) === 'granted';
+    try { await idbOp('set', fileHandle); } catch (e) {}
+    await readFromHandle(true);
+  } catch (err) {
+    if (err.name === 'AbortError') return;
+    if (err.name === 'SecurityError') {
+      alert('Trình duyệt chặn mở file trực tiếp khi chạy trong khung nhúng. Hãy tải file HTML này về máy và mở trực tiếp bằng Chrome, Edge hoặc Brave.');
+      return;
+    }
+    alert('Lỗi mở file: ' + err.message);
+  }
+}
+
+async function createNewJsonFile() {
+  const starterRows = [
+    { _id: nextUid(), stt: '1', fr: 'bonjour', vi: 'xin chào', bai: 'Bài 01', tag: 'chào hỏi, giao tiếp', date: todayISO(), _extra: {} }
+  ];
+
+  if (!window.showSaveFilePicker) {
+    rawWrapperKey = null;
+    rawRootMeta = {};
+    rows = starterRows;
+    renderAll();
+    downloadFallbackJson();
+    return;
+  }
+  try {
+    const handle = await window.showSaveFilePicker({
+      suggestedName: 'tu-vung-tieng-phap.json',
+      types: [{
+        description: 'Dữ liệu JSON',
+        accept: { 'application/json': ['.json'] }
+      }]
+    });
+    fileHandle = handle;
+    hasPermission = (await fileHandle.requestPermission({ mode: 'readwrite' })) === 'granted';
+    try { await idbOp('set', fileHandle); } catch (e) {}
+
+    rawWrapperKey = null;
+    rawRootMeta = {};
+    rows = starterRows;
+    await writeBackToJson();
+    $('#welcomeBox').hidden = true;
+    $('#btnReload').hidden = false;
+    $('#fileHint').textContent = `Đang nối trực tiếp: ${fileHandle.name}`;
+    renderAll();
+    toast('Đã tạo file JSON mới và kết nối đồng bộ 2 chiều ✓');
+  } catch (err) {
+    if (err.name !== 'AbortError') alert('Không tạo được file: ' + err.message);
+  }
+}
+
+async function readFromHandle(isInitial = false) {
+  if (!fileHandle) return;
+  try {
+    const file = await fileHandle.getFile();
+    const text = await file.text();
+    loadFromJsonText(text);
+    lastKnownModified = file.lastModified;
+    $('#welcomeBox').hidden = true;
+    $('#btnReload').hidden = false;
+    $('#fileHint').textContent = `Đang nối trực tiếp: ${fileHandle.name}`;
+    setSyncStatus('ok', `✓ Đã đồng bộ với ${fileHandle.name} (${timeNow()})`);
+    if (!isInitial) toast('🔄 Đã cập nhật thay đổi từ file JSON');
+  } catch (err) {
+    console.error(err);
+    setSyncStatus('err', '⚠ Lỗi đọc file JSON (sai cú pháp hoặc mất quyền)');
+    if (isInitial) alert('Không đọc được file JSON: ' + err.message);
+  }
+}
+
+async function checkExternalChange() {
+  if (!fileHandle || !hasPermission || isWriting || editingCell) return;
+  try {
+    const file = await fileHandle.getFile();
+    if (file.lastModified > lastKnownModified) {
+      await readFromHandle(false);
+    }
+  } catch (e) {
+    // Ignore transient file locks while an external editor is writing
+  }
+}
+
+function downloadFallbackJson() {
+  const jsonText = buildJsonString();
+  const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fileHandle ? fileHandle.name : 'tu-vung-tieng-phap.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  toast('Đã tải file JSON về máy ✓');
+}
+
+/* ---------- Filtering & Sorting ---------- */
+function getVisibleRows() {
+  const q = filterState.q.trim().toLowerCase();
+  let list = rows.filter(r => {
+    if (filterState.bai && r.bai !== filterState.bai) return false;
+    if (filterState.date && r.date !== filterState.date) return false;
+    if (filterState.tag) {
+      const tags = r.tag.split(/[,;]+/).map(t => t.trim()).filter(Boolean);
+      if (!tags.includes(filterState.tag)) return false;
+    }
+    if (q) {
+      const hay = `${r.stt} ${r.fr} ${r.vi} ${r.bai} ${r.tag} ${r.date}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sortState.col) {
+    const col = sortState.col;
+    const dir = sortState.dir;
+    list = [...list].sort((a, b) => {
+      if (col === 'stt') {
+        const na = Number(a.stt), nb = Number(b.stt);
+        if (!isNaN(na) && !isNaN(nb)) return (na - nb) * dir;
+      }
+      return String(a[col] || '').localeCompare(String(b[col] || ''), 'vi', { numeric: true, sensitivity: 'base' }) * dir;
+    });
+  }
+  return list;
+}
+
+function rebuildFilterOptions() {
+  const bais = [...new Set(rows.map(r => r.bai).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
+  const dates = [...new Set(rows.map(r => r.date).filter(Boolean))].sort().reverse();
+  const tagSet = new Set();
+  rows.forEach(r => r.tag.split(/[,;]+/).map(t => t.trim()).filter(Boolean).forEach(t => tagSet.add(t)));
+  const tags = [...tagSet].sort((a, b) => a.localeCompare(b, 'vi'));
+
+  const fillSelect = (sel, items, defaultLabel, currentVal) => {
+    sel.innerHTML = `<option value="">${defaultLabel}</option>` +
+      items.map(v => `<option value="${esc(v)}"${v === currentVal ? ' selected' : ''}>${esc(v)}</option>`).join('');
+  };
+
+  fillSelect($('#fBai'), bais, 'Tất cả bài', filterState.bai);
+  fillSelect($('#fTag'), tags, 'Tất cả tag', filterState.tag);
+  fillSelect($('#fDate'), dates, 'Tất cả ngày tạo', filterState.date);
+
+  const hasFilter = !!(filterState.q || filterState.bai || filterState.tag || filterState.date);
+  $('#btnClearFilter').hidden = !hasFilter;
+}
+
+/* ---------- Rendering ---------- */
+function renderCellContent(r, key) {
+  const val = r[key] || '';
+  if (key === 'stt') {
+    return `<div class="cell-view center stt">${esc(val)}</div>`;
+  }
+  if (key === 'fr') {
+    return `<div class="cell-view fr"><span>${val ? esc(val) : '<span class="placeholder-txt">Trống</span>'}</span>${val ? `<button class="spk-btn" data-speak="${esc(val)}" title="Nghe phát âm tiếng Pháp">🔊</button>` : ''}</div>`;
+  }
+  if (key === 'bai') {
+    return `<div class="cell-view">${val ? `<span class="badge-bai">${esc(val)}</span>` : '<span class="placeholder-txt">—</span>'}</div>`;
+  }
+  if (key === 'tag') {
+    const tags = val.split(/[,;]+/).map(t => t.trim()).filter(Boolean);
+    return `<div class="cell-view">${tags.length ? `<div class="tag-list">${tags.map(t => `<span class="tag-chip">${esc(t)}</span>`).join('')}</div>` : '<span class="placeholder-txt">—</span>'}</div>`;
+  }
+  if (key === 'date') {
+    return `<div class="cell-view center date">${esc(val || '—')}</div>`;
+  }
+  return `<div class="cell-view">${val ? esc(val) : '<span class="placeholder-txt">Nhập nghĩa…</span>'}</div>`;
+}
+
+function renderTable() {
+  const visible = getVisibleRows();
+  const tbody = $('#tbody');
+
+  if (!visible.length) {
+    tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:32px;color:var(--mute)">${rows.length ? 'Không có từ nào khớp bộ lọc hiện tại.' : 'Bảng đang trống — nhập từ mới ở dòng bên dưới nhé.'}</td></tr>`;
+  } else {
+    tbody.innerHTML = visible.map(r => {
+      const cells = KEYS.map(k => {
+        if (editingCell && editingCell.id === r._id && editingCell.key === k) {
+          const isCenter = (k === 'stt' || k === 'date');
+          return `<td><input class="cell-input${isCenter ? ' center' : ''}" id="activeInput" value="${esc(r[k])}"></td>`;
+        }
+        return `<td data-id="${r._id}" data-key="${k}">${renderCellContent(r, k)}</td>`;
+      }).join('');
+      return `<tr data-rowid="${r._id}">${cells}<td><button class="del-btn" data-del="${r._id}" title="Xoá dòng này">×</button></td></tr>`;
+    }).join('');
+  }
+
+  $('#rowCount').textContent = visible.length === rows.length
+    ? `${rows.length} từ`
+    : `Hiển thị ${visible.length} / ${rows.length} từ`;
+
+  $$('thead th[data-col]').forEach(th => {
+    const col = th.dataset.col;
+    const ic = th.querySelector('.sort-ic');
+    if (sortState.col === col) {
+      ic.textContent = sortState.dir === 1 ? '▲' : '▼';
+    } else {
+      ic.textContent = '';
+    }
+  });
+
+  const maxStt = rows.reduce((m, r) => {
+    const n = Number(r.stt);
+    return !isNaN(n) ? Math.max(m, n) : m;
+  }, 0);
+  $('#newStt').value = String(maxStt + 1);
+  if (!$('#newDate').value) $('#newDate').value = todayISO();
+  if (!$('#newBai').value && rows.length) {
+    const lastBai = rows[rows.length - 1].bai;
+    if (lastBai) $('#newBai').value = lastBai;
+  }
+
+  if (editingCell) {
+    const inp = $('#activeInput');
+    if (inp) {
+      inp.focus();
+      inp.select();
+    }
+  }
+}
+
+function renderAll() {
+  rebuildFilterOptions();
+  renderTable();
+}
+
+/* ---------- Inline Editing Logic ---------- */
+function startEdit(id, key) {
+  if (editingCell && editingCell.id === id && editingCell.key === key) return;
+  commitEdit(false);
+  editingCell = { id, key };
+  renderTable();
+}
+
+function commitEdit(rerender = true) {
+  if (!editingCell) return;
+  const inp = $('#activeInput');
+  const { id, key } = editingCell;
+  editingCell = null;
+  if (!inp) return;
+
+  const row = rows.find(r => r._id === id);
+  if (row) {
+    const newVal = inp.value.trim();
+    if (row[key] !== newVal) {
+      row[key] = newVal;
+      scheduleSave();
+    }
+  }
+  if (rerender) {
+    rebuildFilterOptions();
+    renderTable();
+  }
+}
+
+function cancelEdit() {
+  editingCell = null;
+  renderTable();
+}
+
+/* ---------- Row Add / Delete / Renumber ---------- */
+function addNewRow() {
+  const fr = $('#newFr').value.trim();
+  const vi = $('#newVi').value.trim();
+  if (!fr && !vi) {
+    $('#newFr').focus();
+    return;
+  }
+  const stt = $('#newStt').value.trim() || String(rows.length + 1);
+  const bai = $('#newBai').value.trim();
+  const tag = $('#newTag').value.trim();
+  const date = $('#newDate').value.trim() || todayISO();
+
+  const newRow = { _id: nextUid(), stt, fr, vi, bai, tag, date, _extra: {} };
+  rows.push(newRow);
+
+  $('#newFr').value = '';
+  $('#newVi').value = '';
+  renderAll();
+  scheduleSave();
+
+  const tr = document.querySelector(`tr[data-rowid="${newRow._id}"]`);
+  if (tr) {
+    tr.classList.add('new-flash');
+    tr.scrollIntoView({ block: 'nearest' });
+  }
+  $('#newFr').focus();
+}
+
+function deleteRow(id) {
+  const idx = rows.findIndex(r => r._id === id);
+  if (idx < 0) return;
+  const [removed] = rows.splice(idx, 1);
+  lastDeleted = { row: removed, idx };
+  renderAll();
+  scheduleSave();
+  toast(`Đã xoá "${removed.fr || 'dòng'}"`, () => {
+    if (!lastDeleted) return;
+    rows.splice(lastDeleted.idx, 0, lastDeleted.row);
+    lastDeleted = null;
+    renderAll();
+    scheduleSave();
+  });
+}
+
+/* ---------- Events ---------- */
+$('#btnOpen').onclick = openJsonFile;
+$('#btnOpenHero').onclick = openJsonFile;
+$('#btnNew').onclick = createNewJsonFile;
+$('#btnNewHero').onclick = createNewJsonFile;
+$('#btnReload').onclick = () => readFromHandle(false);
+$('#btnExportFallback').onclick = downloadFallbackJson;
+
+$('#btnViewRaw').onclick = () => {
+  commitEdit(true);
+  $('#rawJsonPre').textContent = buildJsonString();
+  $('#rawDialog').showModal();
+};
+$('#btnCloseJson').onclick = () => $('#rawDialog').close();
+$('#btnCopyJson').onclick = async () => {
+  const txt = $('#rawJsonPre').textContent;
+  try { await navigator.clipboard.writeText(txt); } catch (e) {}
+  toast('Đã copy nội dung JSON ✓');
+};
+
+$('#fallbackInput').onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try {
+    const text = await f.text();
+    loadFromJsonText(text);
+    $('#welcomeBox').hidden = true;
+    $('#btnExportFallback').hidden = false;
+    $('#fileHint').textContent = `Đang mở chế độ tải về: ${f.name} (dùng Chrome/Edge để tự lưu trực tiếp)`;
+    setSyncStatus('busy', `Đã mở ${f.name} — sửa xong bấm "Tải về (.json)"`);
+  } catch (err) {
+    alert('Lỗi đọc file JSON: ' + err.message);
+  }
+  e.target.value = '';
+};
+
+// Drag & drop JSON onto welcome banner
+const welcome = $('#welcomeBox');
+['dragenter', 'dragover'].forEach(ev => welcome.addEventListener(ev, e => {
+  e.preventDefault();
+  welcome.classList.add('dragover');
+}));
+['dragleave', 'drop'].forEach(ev => welcome.addEventListener(ev, e => {
+  e.preventDefault();
+  welcome.classList.remove('dragover');
+}));
+welcome.addEventListener('drop', async e => {
+  const f = e.dataTransfer.files[0];
+  if (!f) return;
+  try {
+    const text = await f.text();
+    loadFromJsonText(text);
+    welcome.hidden = true;
+    $('#btnExportFallback').hidden = false;
+    $('#fileHint').textContent = `Đã nạp từ kéo thả: ${f.name} (bấm "Mở file JSON" để nối ghi 2 chiều)`;
+    setSyncStatus('busy', `Đã nạp ${f.name} — bấm "Tải về (.json)" để lưu`);
+  } catch (err) {
+    alert('Lỗi đọc file JSON: ' + err.message);
+  }
+});
+
+$('#tbody').onclick = e => {
+  const spk = e.target.closest('[data-speak]');
+  if (spk) {
+    e.stopPropagation();
+    speakFr(spk.dataset.speak);
+    return;
+  }
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    e.stopPropagation();
+    deleteRow(del.dataset.del);
+    return;
+  }
+  const td = e.target.closest('td[data-id]');
+  if (td) {
+    startEdit(td.dataset.id, td.dataset.key);
+  }
+};
+
+$('#tbody').addEventListener('keydown', e => {
+  if (!editingCell || e.target.id !== 'activeInput') return;
+  const { id, key } = editingCell;
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    cancelEdit();
+    return;
+  }
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    const visible = getVisibleRows();
+    const vIdx = visible.findIndex(r => r._id === id);
+    commitEdit(true);
+    if (vIdx >= 0 && vIdx + 1 < visible.length) {
+      startEdit(visible[vIdx + 1]._id, key);
+    } else {
+      $('#newFr').focus();
+    }
+    return;
+  }
+  if (e.key === 'Tab') {
+    e.preventDefault();
+    const visible = getVisibleRows();
+    const vIdx = visible.findIndex(r => r._id === id);
+    const kIdx = KEYS.indexOf(key);
+    commitEdit(true);
+    if (!e.shiftKey) {
+      if (kIdx + 1 < KEYS.length) {
+        startEdit(id, KEYS[kIdx + 1]);
+      } else if (vIdx + 1 < visible.length) {
+        startEdit(visible[vIdx + 1]._id, KEYS[0]);
+      }
+    } else {
+      if (kIdx - 1 >= 0) {
+        startEdit(id, KEYS[kIdx - 1]);
+      } else if (vIdx - 1 >= 0) {
+        startEdit(visible[vIdx - 1]._id, KEYS[KEYS.length - 1]);
+      }
+    }
+  }
+});
+
+$('#tbody').addEventListener('focusout', e => {
+  if (e.target && e.target.id === 'activeInput') {
+    setTimeout(() => {
+      if (editingCell && document.activeElement !== $('#activeInput')) {
+        commitEdit(true);
+      }
+    }, 60);
+  }
+});
+
+$('#btnAddRow').onclick = addNewRow;
+['newStt', 'newFr', 'newVi', 'newBai', 'newTag', 'newDate'].forEach(id => {
+  $('#' + id).addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addNewRow();
+    }
+  });
+});
+
+$('#btnRenumber').onclick = () => {
+  rows.forEach((r, idx) => { r.stt = String(idx + 1); });
+  renderTable();
+  scheduleSave();
+  toast('Đã đánh lại số thứ tự từ 1 đến ' + rows.length);
+};
+
+// Filters & Sorting
+$('#qSearch').oninput = e => { filterState.q = e.target.value; rebuildFilterOptions(); renderTable(); };
+$('#fBai').onchange = e => { filterState.bai = e.target.value; rebuildFilterOptions(); renderTable(); };
+$('#fTag').onchange = e => { filterState.tag = e.target.value; rebuildFilterOptions(); renderTable(); };
+$('#fDate').onchange = e => { filterState.date = e.target.value; rebuildFilterOptions(); renderTable(); };
+$('#btnClearFilter').onclick = () => {
+  filterState = { q: '', bai: '', tag: '', date: '' };
+  $('#qSearch').value = '';
+  rebuildFilterOptions();
+  renderTable();
+};
+
+$$('thead th[data-col]').forEach(th => {
+  th.onclick = () => {
+    const col = th.dataset.col;
+    if (sortState.col === col) {
+      if (sortState.dir === 1) sortState.dir = -1;
+      else sortState = { col: null, dir: 1 };
+    } else {
+      sortState = { col, dir: 1 };
+    }
+    renderTable();
+  };
+});
+
+// Keyboard shortcut Ctrl/Cmd + S
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+    e.preventDefault();
+    commitEdit(true);
+    if (fileHandle && hasPermission) writeBackToJson();
+    else if (rows.length) downloadFallbackJson();
+  }
+});
+
+// Auto-sync listeners (JSON -> HTML)
+window.addEventListener('focus', checkExternalChange);
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) checkExternalChange();
+});
+setInterval(checkExternalChange, 1500);
+
+// Try restoring last FileHandle from IndexedDB
+(async () => {
+  try {
+    const saved = await idbOp('get');
+    if (saved) {
+      fileHandle = saved;
+      const perm = await fileHandle.queryPermission({ mode: 'readwrite' });
+      if (perm === 'granted') {
+        hasPermission = true;
+        await readFromHandle(true);
+      } else {
+        const btn = $('#btnReconnHero');
+        btn.hidden = false;
+        btn.textContent = `🔗 Kết nối lại “${fileHandle.name}”`;
+        btn.onclick = async () => {
+          hasPermission = (await fileHandle.requestPermission({ mode: 'readwrite' })) === 'granted';
+          if (hasPermission) await readFromHandle(true);
+        };
+      }
+    }
+  } catch (e) {}
+  renderAll();
+})();
+</script>
 </body>
 </html>
