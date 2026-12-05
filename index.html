@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sổ Từ Vựng Tiếng Pháp — Đồng bộ JSON</title>
+<title>Sổ Từ Vựng Tiếng Pháp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -41,7 +41,7 @@ body {
 header {
   background: var(--surface);
   border-bottom: 1px solid var(--line);
-  padding: 14px 24px;
+  padding: 13px 24px;
   position: sticky;
   top: 0;
   z-index: 30;
@@ -52,13 +52,13 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 .brand h1 {
@@ -66,15 +66,6 @@ header {
   font-size: 18px;
   font-weight: 700;
   letter-spacing: -0.02em;
-}
-.format-tag {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 11.5px;
-  font-weight: 500;
-  padding: 2px 7px;
-  border-radius: 5px;
-  background: #efeae0;
-  color: var(--ink-soft);
 }
 .sync-pill {
   display: inline-flex;
@@ -93,6 +84,7 @@ header {
   height: 8px;
   border-radius: 50%;
   background: var(--mute);
+  flex-shrink: 0;
 }
 .sync-pill.ok {
   background: var(--acc-soft);
@@ -116,17 +108,15 @@ header {
 .actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   flex-wrap: wrap;
 }
-button, select, input {
-  font: inherit;
-}
+button, select, input { font: inherit; }
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 13px;
+  padding: 6px 12px;
   border-radius: 7px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
@@ -149,39 +139,30 @@ button, select, input {
 /* Main container */
 main {
   max-width: 1360px;
-  margin: 20px auto 48px;
+  margin: 18px auto 48px;
   padding: 0 24px;
 }
 
-/* Welcome / Empty Banner */
-.banner {
-  background: var(--surface);
-  border: 1px dashed var(--line-strong);
-  border-radius: 12px;
-  padding: 36px 24px;
-  text-align: center;
-  margin-bottom: 18px;
-  transition: border-color .15s, background .15s;
-}
-.banner.dragover {
-  border-color: var(--acc);
-  background: var(--acc-soft);
-}
-.banner h2 {
-  margin: 0 0 8px;
-  font-size: 17px;
-  font-weight: 600;
-}
-.banner p {
-  margin: 0 auto 18px;
-  max-width: 580px;
-  color: var(--ink-soft);
-  font-size: 13.5px;
-}
-.banner .bar-center {
+/* Info Strip (compact notice when local edits exist or offline fallback is active) */
+.notice-bar {
   display: flex;
-  justify-content: center;
-  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  border-radius: 8px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  background: var(--amber-soft);
+  color: var(--amber-ink);
+  border: 1px solid #fde68a;
+}
+.notice-bar[hidden] { display: none; }
+.notice-bar .n-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -203,7 +184,7 @@ main {
 }
 .search-box {
   position: relative;
-  min-width: 230px;
+  min-width: 220px;
   flex: 1;
   max-width: 340px;
 }
@@ -256,7 +237,7 @@ main {
 }
 .table-wrap {
   overflow-x: auto;
-  max-height: calc(100vh - 250px);
+  max-height: calc(100vh - 235px);
 }
 table {
   width: 100%;
@@ -451,7 +432,7 @@ kbd {
   color: var(--ink-soft);
 }
 
-/* Raw JSON Drawer / Modal */
+/* Raw JSON Dialog */
 dialog {
   border: 1px solid var(--line-strong);
   border-radius: 12px;
@@ -461,9 +442,7 @@ dialog {
   color: var(--ink);
   box-shadow: 0 20px 50px rgba(0,0,0,.22);
 }
-dialog::backdrop {
-  background: rgba(30,29,26,.38);
-}
+dialog::backdrop { background: rgba(30,29,26,.38); }
 .dlg-head {
   padding: 14px 18px;
   border-bottom: 1px solid var(--line);
@@ -472,13 +451,8 @@ dialog::backdrop {
   justify-content: space-between;
   gap: 10px;
 }
-.dlg-head h3 {
-  margin: 0;
-  font-size: 15px;
-}
-.dlg-body {
-  padding: 14px 18px;
-}
+.dlg-head h3 { margin: 0; font-size: 15px; }
+.dlg-body { padding: 14px 18px; }
 .dlg-body pre {
   margin: 0;
   max-height: 60vh;
@@ -530,27 +504,22 @@ dialog::backdrop {
   <div class="head-inner">
     <div class="brand">
       <h1>Sổ Từ Vựng Tiếng Pháp</h1>
-      <span class="format-tag">.JSON</span>
-      <span id="syncPill" class="sync-pill"><span class="dot"></span><span id="syncTxt">Chưa nối file JSON</span></span>
+      <span id="syncPill" class="sync-pill"><span class="dot"></span><span id="syncTxt">Đang tải dữ liệu…</span></span>
     </div>
     <div class="actions">
-      <button class="btn pri" id="btnOpen">📂 Mở file JSON (.json)</button>
-      <button class="btn" id="btnNew">＋ Tạo file JSON mới</button>
-      <button class="btn" id="btnReload" hidden>⟳ Tải lại từ JSON</button>
-      <button class="btn" id="btnViewRaw" title="Xem hoặc copy mã JSON thô">{ } Xem JSON</button>
-      <button class="btn" id="btnExportFallback" hidden>⬇ Tải về (.json)</button>
+      <button class="btn" id="btnReload" title="Nạp lại dữ liệu mới nhất từ file JSON">⟳ Tải lại</button>
+      <button class="btn" id="btnLinkLocal" title="Nối trực tiếp file JSON trên ổ cứng máy tính để tự lưu 2 chiều">📂 Nối file trên máy</button>
+      <button class="btn" id="btnViewRaw" title="Xem hoặc copy mã JSON để dán lên GitHub">{ } Xem / Copy JSON</button>
+      <button class="btn pri" id="btnDownload" title="Tải file tu-vung-tieng-phap.json mới về máy">⬇ Tải về (.json)</button>
     </div>
   </div>
 </header>
 
 <main>
-  <div id="welcomeBox" class="banner">
-    <h2>Chọn file JSON từ vựng để bắt đầu</h2>
-    <p>Chạy 100% offline không cần thư viện ngoài. Mọi chỉnh sửa trong bảng sẽ tự động lưu thẳng vào file <b>.json</b> trên máy — và khi AI hoặc trình soạn thảo khác cập nhật file đó, bảng này cũng tự động làm mới theo.</p>
-    <div class="bar-center">
-      <button class="btn pri" id="btnOpenHero">📂 Chọn file JSON có sẵn (.json)</button>
-      <button class="btn" id="btnNewHero">＋ Tạo file JSON mẫu mới</button>
-      <button class="btn" id="btnReconnHero" hidden>🔗 Kết nối lại file gần nhất</button>
+  <div id="noticeBar" class="notice-bar" hidden>
+    <span id="noticeText"></span>
+    <div class="n-actions">
+      <button class="btn sm" id="btnResetGithub" hidden>↺ Bỏ sửa tạm, lấy lại bản gốc</button>
     </div>
   </div>
 
@@ -618,7 +587,7 @@ dialog::backdrop {
 
 <dialog id="rawDialog">
   <div class="dlg-head">
-    <h3>Nội dung file JSON hiện tại</h3>
+    <h3 id="rawDlgTitle">Nội dung file tu-vung-tieng-phap.json</h3>
     <div style="display:flex;gap:8px">
       <button class="btn sm pri" id="btnCopyJson">Copy JSON</button>
       <button class="btn sm" id="btnCloseJson">Đóng</button>
@@ -633,6 +602,14 @@ dialog::backdrop {
 <div id="toast"></div>
 
 <script>
+/* =====================================================================
+   CẤU HÌNH FILE JSON CỐ ĐỊNH (đặt cùng thư mục với file HTML trên GitHub)
+   ===================================================================== */
+const DEFAULT_JSON_FILE = 'tu-vung-tieng-phap.json';
+const DRAFT_STORAGE_KEY = 'so-tu-vung.draft.' + DEFAULT_JSON_FILE;
+
+const EMBEDDED_FALLBACK = [{"stt": 1, "fr": "bonjour", "vi": "xin chào (ban ngày)", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"}, {"stt": 2, "fr": "bonsoir", "vi": "chào buổi tối", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"}, {"stt": 3, "fr": "au revoir", "vi": "tạm biệt", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"}, {"stt": 4, "fr": "merci beaucoup", "vi": "cảm ơn rất nhiều", "bai": "Bài 01", "tag": ["lịch sự", "giao tiếp"], "date": "2026-12-03"}, {"stt": 5, "fr": "s'il vous plaît", "vi": "làm ơn / vui lòng", "bai": "Bài 01", "tag": ["lịch sự", "giao tiếp"], "date": "2026-12-03"}, {"stt": 6, "fr": "un appartement", "vi": "căn hộ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"}, {"stt": 7, "fr": "une maison", "vi": "ngôi nhà", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"}, {"stt": 8, "fr": "la cuisine", "vi": "nhà bếp / ẩm thực", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"}, {"stt": 9, "fr": "une chambre", "vi": "phòng ngủ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"}, {"stt": 10, "fr": "la fenêtre", "vi": "cửa sổ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"}, {"stt": 11, "fr": "manger", "vi": "ăn", "bai": "Bài 03", "tag": ["động từ", "ẩm thực"], "date": "2026-12-04"}, {"stt": 12, "fr": "boire", "vi": "uống", "bai": "Bài 03", "tag": ["động từ", "ẩm thực"], "date": "2026-12-04"}, {"stt": 13, "fr": "le pain", "vi": "bánh mì", "bai": "Bài 03", "tag": ["danh từ", "ẩm thực"], "date": "2026-12-05"}, {"stt": 14, "fr": "l'eau", "vi": "nước", "bai": "Bài 03", "tag": ["danh từ", "ẩm thực"], "date": "2026-12-05"}, {"stt": 15, "fr": "un café", "vi": "cà phê / quán cà phê", "bai": "Bài 03", "tag": ["danh từ", "ẩm thực"], "date": "2026-12-05"}, {"stt": 16, "fr": "parler", "vi": "nói / trò chuyện", "bai": "Bài 04", "tag": ["động từ", "giao tiếp"], "date": "2026-12-05"}, {"stt": 17, "fr": "comprendre", "vi": "hiểu", "bai": "Bài 04", "tag": ["động từ", "học tập"], "date": "2026-12-05"}, {"stt": 18, "fr": "apprendre", "vi": "học", "bai": "Bài 04", "tag": ["động từ", "học tập"], "date": "2026-12-05"}, {"stt": 19, "fr": "un livre", "vi": "quyển sách", "bai": "Bài 04", "tag": ["danh từ", "học tập"], "date": "2026-12-05"}, {"stt": 20, "fr": "difficile", "vi": "khó", "bai": "Bài 04", "tag": ["tính từ", "học tập"], "date": "2026-12-05"}];
+
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
@@ -646,22 +623,24 @@ const KNOWN_ALIASES = new Set([
   'date', 'created', 'ngay_tao', 'ngày tạo', 'ngày'
 ]);
 
-let rawWrapperKey = null; // null if root is Array, or e.g. 'tu_vung' / 'items' if wrapped in Object
-let rawRootMeta = {};     // preserves top-level metadata if root is an Object
-let rows = [];            // [{ _id, stt, fr, vi, bai, tag, date, _extra: {} }]
+let rawWrapperKey = null;
+let rawRootMeta = {};
+let rows = [];
 
+// Source mode: 'github' (fetched from relative JSON on web), 'local' (File System Access API), or 'embedded'
+let sourceMode = 'embedded';
 let fileHandle = null;
 let hasPermission = false;
 let lastKnownModified = 0;
 let isWriting = false;
 let saveTimer = null;
-let editingCell = null; // { id, key }
+let editingCell = null;
 let lastDeleted = null;
 
 let sortState = { col: null, dir: 1 };
 let filterState = { q: '', bai: '', tag: '', date: '' };
 
-/* ---------- IndexedDB for remembering last FileHandle ---------- */
+/* ---------- IndexedDB for remembering local FileHandle on PC ---------- */
 function idbOp(mode, val) {
   return new Promise((resolve, reject) => {
     const req = indexedDB.open('so-tu-vung-json-db', 1);
@@ -681,10 +660,7 @@ function idbOp(mode, val) {
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const todayISO = () => {
   const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 const timeNow = () => new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
 let uidCounter = 1;
@@ -711,6 +687,17 @@ function setSyncStatus(state, text) {
   $('#syncTxt').textContent = text;
 }
 
+function showNotice(text, showResetBtn = false) {
+  const bar = $('#noticeBar');
+  if (!text) {
+    bar.hidden = true;
+    return;
+  }
+  $('#noticeText').innerHTML = text;
+  $('#btnResetGithub').hidden = !showResetBtn;
+  bar.hidden = false;
+}
+
 function speakFr(text) {
   if (!text || !('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
@@ -720,7 +707,7 @@ function speakFr(text) {
   window.speechSynthesis.speak(u);
 }
 
-/* ---------- Parse JSON Text ---------- */
+/* ---------- Parse & Serialize JSON ---------- */
 function pickField(item, candidates) {
   for (const k of candidates) {
     if (item[k] !== undefined && item[k] !== null) return item[k];
@@ -739,10 +726,7 @@ function normalizeTagToString(rawTag) {
   return String(rawTag ?? '').trim();
 }
 
-function loadFromJsonText(text) {
-  const cleanText = text.replace(/^\uFEFF/, '').trim();
-  const parsed = cleanText ? JSON.parse(cleanText) : [];
-
+function loadFromData(parsed) {
   rawWrapperKey = null;
   rawRootMeta = {};
   let list = [];
@@ -796,7 +780,12 @@ function loadFromJsonText(text) {
   renderAll();
 }
 
-/* ---------- Serialize Rows to Formatted JSON ---------- */
+function loadFromJsonText(text) {
+  const cleanText = text.replace(/^\uFEFF/, '').trim();
+  const parsed = cleanText ? JSON.parse(cleanText) : [];
+  loadFromData(parsed);
+}
+
 function buildJsonString() {
   const items = rows.map((r, idx) => {
     const sttNum = Number(r.stt);
@@ -823,18 +812,27 @@ function buildJsonString() {
   return JSON.stringify(output, null, 2) + '\n';
 }
 
+/* ---------- Saving Strategy (Local File 2-way OR Browser Draft for GitHub) ---------- */
 function scheduleSave() {
   clearTimeout(saveTimer);
-  if (!fileHandle || !hasPermission) {
-    $('#btnExportFallback').hidden = false;
-    setSyncStatus('busy', 'Chưa nối file trực tiếp — bấm "Tải về (.json)" để lưu');
+  if (sourceMode === 'local' && fileHandle && hasPermission) {
+    setSyncStatus('busy', 'Đang lưu vào file trên máy…');
+    saveTimer = setTimeout(writeBackToLocalFile, 250);
     return;
   }
-  setSyncStatus('busy', 'Đang lưu vào JSON…');
-  saveTimer = setTimeout(writeBackToJson, 250);
+
+  // Web / GitHub Pages mode: persist draft in localStorage & remind user how to push back to GitHub
+  try {
+    localStorage.setItem(DRAFT_STORAGE_KEY, buildJsonString());
+  } catch (e) {}
+  setSyncStatus('busy', `Có chỉnh sửa trên trình duyệt (chưa đẩy lên GitHub)`);
+  showNotice(
+    `Bạn vừa sửa bảng trên web. Dữ liệu đã tạm lưu trên trình duyệt này — để cập nhật file <b>${esc(DEFAULT_JSON_FILE)}</b> trên GitHub, hãy bấm <b>⬇ Tải về (.json)</b> hoặc <b>{ } Xem / Copy JSON</b>.`,
+    sourceMode === 'github'
+  );
 }
 
-async function writeBackToJson() {
+async function writeBackToLocalFile() {
   if (!fileHandle || !hasPermission) return;
   isWriting = true;
   try {
@@ -847,15 +845,47 @@ async function writeBackToJson() {
     setSyncStatus('ok', `✓ Đã đồng bộ với ${fileHandle.name} (${timeNow()})`);
   } catch (err) {
     console.error(err);
-    setSyncStatus('err', '⚠ Không ghi được file JSON');
-    toast('Không ghi được vào file JSON: ' + err.message);
+    setSyncStatus('err', '⚠ Không ghi được file trên máy');
+    toast('Không ghi được file: ' + err.message);
   } finally {
     isWriting = false;
   }
 }
 
-/* ---------- File System Access API: Open / Create / Poll ---------- */
-async function openJsonFile() {
+/* ---------- Loading Strategy: GitHub/Web Relative JSON -> Local FileHandle -> Embedded Fallback ---------- */
+async function fetchFromGithubJson(ignoreDraft = false) {
+  try {
+    const res = await fetch('./' + DEFAULT_JSON_FILE + '?v=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const remoteText = await res.text();
+
+    sourceMode = 'github';
+    $('#fileHint').textContent = `Nguồn cố định: ./${DEFAULT_JSON_FILE}`;
+
+    if (!ignoreDraft) {
+      const draft = localStorage.getItem(DRAFT_STORAGE_KEY);
+      if (draft && draft.trim() !== remoteText.trim()) {
+        loadFromJsonText(draft);
+        setSyncStatus('busy', `Đang mở bản sửa tạm của ${DEFAULT_JSON_FILE}`);
+        showNotice(
+          `Đang hiển thị bản bạn đã chỉnh sửa trên trình duyệt này. Bấm <b>↺ Bỏ sửa tạm, lấy lại bản gốc</b> nếu muốn nạp lại bản mới nhất từ GitHub.`,
+          true
+        );
+        return true;
+      }
+    }
+
+    localStorage.removeItem(DRAFT_STORAGE_KEY);
+    loadFromJsonText(remoteText);
+    setSyncStatus('ok', `✓ Đã mở ${DEFAULT_JSON_FILE} (${timeNow()})`);
+    showNotice('');
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function linkLocalJsonFile() {
   if (!window.showOpenFilePicker) {
     $('#fallbackInput').click();
     return;
@@ -871,96 +901,55 @@ async function openJsonFile() {
     fileHandle = handle;
     hasPermission = (await fileHandle.requestPermission({ mode: 'readwrite' })) === 'granted';
     try { await idbOp('set', fileHandle); } catch (e) {}
-    await readFromHandle(true);
+    await readFromLocalHandle(true);
   } catch (err) {
     if (err.name === 'AbortError') return;
     if (err.name === 'SecurityError') {
-      alert('Trình duyệt chặn mở file trực tiếp khi chạy trong khung nhúng. Hãy tải file HTML này về máy và mở trực tiếp bằng Chrome, Edge hoặc Brave.');
+      alert('Trình duyệt chặn chọn file khi trang nằm trong khung nhúng. Hãy mở trực tiếp file HTML bằng Chrome, Edge hoặc Brave.');
       return;
     }
     alert('Lỗi mở file: ' + err.message);
   }
 }
 
-async function createNewJsonFile() {
-  const starterRows = [
-    { _id: nextUid(), stt: '1', fr: 'bonjour', vi: 'xin chào', bai: 'Bài 01', tag: 'chào hỏi, giao tiếp', date: todayISO(), _extra: {} }
-  ];
-
-  if (!window.showSaveFilePicker) {
-    rawWrapperKey = null;
-    rawRootMeta = {};
-    rows = starterRows;
-    renderAll();
-    downloadFallbackJson();
-    return;
-  }
-  try {
-    const handle = await window.showSaveFilePicker({
-      suggestedName: 'tu-vung-tieng-phap.json',
-      types: [{
-        description: 'Dữ liệu JSON',
-        accept: { 'application/json': ['.json'] }
-      }]
-    });
-    fileHandle = handle;
-    hasPermission = (await fileHandle.requestPermission({ mode: 'readwrite' })) === 'granted';
-    try { await idbOp('set', fileHandle); } catch (e) {}
-
-    rawWrapperKey = null;
-    rawRootMeta = {};
-    rows = starterRows;
-    await writeBackToJson();
-    $('#welcomeBox').hidden = true;
-    $('#btnReload').hidden = false;
-    $('#fileHint').textContent = `Đang nối trực tiếp: ${fileHandle.name}`;
-    renderAll();
-    toast('Đã tạo file JSON mới và kết nối đồng bộ 2 chiều ✓');
-  } catch (err) {
-    if (err.name !== 'AbortError') alert('Không tạo được file: ' + err.message);
-  }
-}
-
-async function readFromHandle(isInitial = false) {
-  if (!fileHandle) return;
+async function readFromLocalHandle(isInitial = false) {
+  if (!fileHandle) return false;
   try {
     const file = await fileHandle.getFile();
     const text = await file.text();
+    sourceMode = 'local';
     loadFromJsonText(text);
     lastKnownModified = file.lastModified;
-    $('#welcomeBox').hidden = true;
-    $('#btnReload').hidden = false;
-    $('#fileHint').textContent = `Đang nối trực tiếp: ${fileHandle.name}`;
-    setSyncStatus('ok', `✓ Đã đồng bộ với ${fileHandle.name} (${timeNow()})`);
-    if (!isInitial) toast('🔄 Đã cập nhật thay đổi từ file JSON');
+    $('#fileHint').textContent = `Đang nối 2 chiều với file trên máy: ${fileHandle.name}`;
+    setSyncStatus('ok', `✓ Đồng bộ 2 chiều: ${fileHandle.name} (${timeNow()})`);
+    showNotice('');
+    if (!isInitial) toast('🔄 Đã cập nhật thay đổi từ file JSON trên máy');
+    return true;
   } catch (err) {
     console.error(err);
-    setSyncStatus('err', '⚠ Lỗi đọc file JSON (sai cú pháp hoặc mất quyền)');
-    if (isInitial) alert('Không đọc được file JSON: ' + err.message);
+    return false;
   }
 }
 
-async function checkExternalChange() {
-  if (!fileHandle || !hasPermission || isWriting || editingCell) return;
+async function checkExternalLocalChange() {
+  if (sourceMode !== 'local' || !fileHandle || !hasPermission || isWriting || editingCell) return;
   try {
     const file = await fileHandle.getFile();
     if (file.lastModified > lastKnownModified) {
-      await readFromHandle(false);
+      await readFromLocalHandle(false);
     }
-  } catch (e) {
-    // Ignore transient file locks while an external editor is writing
-  }
+  } catch (e) {}
 }
 
-function downloadFallbackJson() {
+function downloadJsonFile() {
   const jsonText = buildJsonString();
   const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = fileHandle ? fileHandle.name : 'tu-vung-tieng-phap.json';
+  a.download = (sourceMode === 'local' && fileHandle) ? fileHandle.name : DEFAULT_JSON_FILE;
   a.click();
   URL.revokeObjectURL(a.href);
-  toast('Đã tải file JSON về máy ✓');
+  toast(`Đã tải ${a.download} về máy ✓`);
 }
 
 /* ---------- Filtering & Sorting ---------- */
@@ -1017,9 +1006,7 @@ function rebuildFilterOptions() {
 /* ---------- Rendering ---------- */
 function renderCellContent(r, key) {
   const val = r[key] || '';
-  if (key === 'stt') {
-    return `<div class="cell-view center stt">${esc(val)}</div>`;
-  }
+  if (key === 'stt') return `<div class="cell-view center stt">${esc(val)}</div>`;
   if (key === 'fr') {
     return `<div class="cell-view fr"><span>${val ? esc(val) : '<span class="placeholder-txt">Trống</span>'}</span>${val ? `<button class="spk-btn" data-speak="${esc(val)}" title="Nghe phát âm tiếng Pháp">🔊</button>` : ''}</div>`;
   }
@@ -1030,9 +1017,7 @@ function renderCellContent(r, key) {
     const tags = val.split(/[,;]+/).map(t => t.trim()).filter(Boolean);
     return `<div class="cell-view">${tags.length ? `<div class="tag-list">${tags.map(t => `<span class="tag-chip">${esc(t)}</span>`).join('')}</div>` : '<span class="placeholder-txt">—</span>'}</div>`;
   }
-  if (key === 'date') {
-    return `<div class="cell-view center date">${esc(val || '—')}</div>`;
-  }
+  if (key === 'date') return `<div class="cell-view center date">${esc(val || '—')}</div>`;
   return `<div class="cell-view">${val ? esc(val) : '<span class="placeholder-txt">Nhập nghĩa…</span>'}</div>`;
 }
 
@@ -1062,11 +1047,7 @@ function renderTable() {
   $$('thead th[data-col]').forEach(th => {
     const col = th.dataset.col;
     const ic = th.querySelector('.sort-ic');
-    if (sortState.col === col) {
-      ic.textContent = sortState.dir === 1 ? '▲' : '▼';
-    } else {
-      ic.textContent = '';
-    }
+    ic.textContent = (sortState.col === col) ? (sortState.dir === 1 ? '▲' : '▼') : '';
   });
 
   const maxStt = rows.reduce((m, r) => {
@@ -1094,7 +1075,7 @@ function renderAll() {
   renderTable();
 }
 
-/* ---------- Inline Editing Logic ---------- */
+/* ---------- Inline Editing ---------- */
 function startEdit(id, key) {
   if (editingCell && editingCell.id === id && editingCell.key === key) return;
   commitEdit(false);
@@ -1174,23 +1155,46 @@ function deleteRow(id) {
 }
 
 /* ---------- Events ---------- */
-$('#btnOpen').onclick = openJsonFile;
-$('#btnOpenHero').onclick = openJsonFile;
-$('#btnNew').onclick = createNewJsonFile;
-$('#btnNewHero').onclick = createNewJsonFile;
-$('#btnReload').onclick = () => readFromHandle(false);
-$('#btnExportFallback').onclick = downloadFallbackJson;
+$('#btnReload').onclick = async () => {
+  commitEdit(false);
+  if (sourceMode === 'local' && fileHandle) {
+    await readFromLocalHandle(false);
+  } else {
+    const ok = await fetchFromGithubJson(false);
+    if (ok) toast('🔄 Đã tải lại từ ' + DEFAULT_JSON_FILE);
+    else toast('Không tìm thấy file ' + DEFAULT_JSON_FILE + ' qua HTTP (đang dùng bản tích hợp)');
+  }
+};
+
+$('#btnResetGithub').onclick = async () => {
+  localStorage.removeItem(DRAFT_STORAGE_KEY);
+  const ok = await fetchFromGithubJson(true);
+  if (ok) toast('Đã khôi phục đúng bản gốc trên GitHub ✓');
+};
+
+$('#btnLinkLocal').onclick = linkLocalJsonFile;
+$('#btnDownload').onclick = downloadJsonFile;
 
 $('#btnViewRaw').onclick = () => {
   commitEdit(true);
+  $('#rawDlgTitle').textContent = `Nội dung ${DEFAULT_JSON_FILE}`;
   $('#rawJsonPre').textContent = buildJsonString();
   $('#rawDialog').showModal();
 };
 $('#btnCloseJson').onclick = () => $('#rawDialog').close();
 $('#btnCopyJson').onclick = async () => {
   const txt = $('#rawJsonPre').textContent;
-  try { await navigator.clipboard.writeText(txt); } catch (e) {}
-  toast('Đã copy nội dung JSON ✓');
+  try {
+    await navigator.clipboard.writeText(txt);
+  } catch (e) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  }
+  toast('Đã copy toàn bộ JSON ✓');
 };
 
 $('#fallbackInput').onchange = async e => {
@@ -1198,41 +1202,14 @@ $('#fallbackInput').onchange = async e => {
   if (!f) return;
   try {
     const text = await f.text();
+    sourceMode = 'embedded';
     loadFromJsonText(text);
-    $('#welcomeBox').hidden = true;
-    $('#btnExportFallback').hidden = false;
-    $('#fileHint').textContent = `Đang mở chế độ tải về: ${f.name} (dùng Chrome/Edge để tự lưu trực tiếp)`;
-    setSyncStatus('busy', `Đã mở ${f.name} — sửa xong bấm "Tải về (.json)"`);
+    setSyncStatus('busy', `Đã nạp ${f.name} — bấm "Tải về (.json)" để lưu`);
   } catch (err) {
     alert('Lỗi đọc file JSON: ' + err.message);
   }
   e.target.value = '';
 };
-
-// Drag & drop JSON onto welcome banner
-const welcome = $('#welcomeBox');
-['dragenter', 'dragover'].forEach(ev => welcome.addEventListener(ev, e => {
-  e.preventDefault();
-  welcome.classList.add('dragover');
-}));
-['dragleave', 'drop'].forEach(ev => welcome.addEventListener(ev, e => {
-  e.preventDefault();
-  welcome.classList.remove('dragover');
-}));
-welcome.addEventListener('drop', async e => {
-  const f = e.dataTransfer.files[0];
-  if (!f) return;
-  try {
-    const text = await f.text();
-    loadFromJsonText(text);
-    welcome.hidden = true;
-    $('#btnExportFallback').hidden = false;
-    $('#fileHint').textContent = `Đã nạp từ kéo thả: ${f.name} (bấm "Mở file JSON" để nối ghi 2 chiều)`;
-    setSyncStatus('busy', `Đã nạp ${f.name} — bấm "Tải về (.json)" để lưu`);
-  } catch (err) {
-    alert('Lỗi đọc file JSON: ' + err.message);
-  }
-});
 
 $('#tbody').onclick = e => {
   const spk = e.target.closest('[data-speak]');
@@ -1248,9 +1225,7 @@ $('#tbody').onclick = e => {
     return;
   }
   const td = e.target.closest('td[data-id]');
-  if (td) {
-    startEdit(td.dataset.id, td.dataset.key);
-  }
+  if (td) startEdit(td.dataset.id, td.dataset.key);
 };
 
 $('#tbody').addEventListener('keydown', e => {
@@ -1280,17 +1255,11 @@ $('#tbody').addEventListener('keydown', e => {
     const kIdx = KEYS.indexOf(key);
     commitEdit(true);
     if (!e.shiftKey) {
-      if (kIdx + 1 < KEYS.length) {
-        startEdit(id, KEYS[kIdx + 1]);
-      } else if (vIdx + 1 < visible.length) {
-        startEdit(visible[vIdx + 1]._id, KEYS[0]);
-      }
+      if (kIdx + 1 < KEYS.length) startEdit(id, KEYS[kIdx + 1]);
+      else if (vIdx + 1 < visible.length) startEdit(visible[vIdx + 1]._id, KEYS[0]);
     } else {
-      if (kIdx - 1 >= 0) {
-        startEdit(id, KEYS[kIdx - 1]);
-      } else if (vIdx - 1 >= 0) {
-        startEdit(visible[vIdx - 1]._id, KEYS[KEYS.length - 1]);
-      }
+      if (kIdx - 1 >= 0) startEdit(id, KEYS[kIdx - 1]);
+      else if (vIdx - 1 >= 0) startEdit(visible[vIdx - 1]._id, KEYS[KEYS.length - 1]);
     }
   }
 });
@@ -1298,9 +1267,7 @@ $('#tbody').addEventListener('keydown', e => {
 $('#tbody').addEventListener('focusout', e => {
   if (e.target && e.target.id === 'activeInput') {
     setTimeout(() => {
-      if (editingCell && document.activeElement !== $('#activeInput')) {
-        commitEdit(true);
-      }
+      if (editingCell && document.activeElement !== $('#activeInput')) commitEdit(true);
     }, 60);
   }
 });
@@ -1347,45 +1314,58 @@ $$('thead th[data-col]').forEach(th => {
   };
 });
 
-// Keyboard shortcut Ctrl/Cmd + S
 window.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
     e.preventDefault();
     commitEdit(true);
-    if (fileHandle && hasPermission) writeBackToJson();
-    else if (rows.length) downloadFallbackJson();
+    if (sourceMode === 'local' && fileHandle && hasPermission) writeBackToLocalFile();
+    else downloadJsonFile();
   }
 });
 
-// Auto-sync listeners (JSON -> HTML)
-window.addEventListener('focus', checkExternalChange);
+window.addEventListener('focus', checkExternalLocalChange);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) checkExternalChange();
+  if (!document.hidden) checkExternalLocalChange();
 });
-setInterval(checkExternalChange, 1500);
+setInterval(checkExternalLocalChange, 1500);
 
-// Try restoring last FileHandle from IndexedDB
+/* ---------- Auto-boot sequence ---------- */
 (async () => {
+  // 1. If hosted on GitHub Pages / HTTP server, automatically fetch ./tu-vung-tieng-phap.json
+  if (location.protocol === 'http:' || location.protocol === 'https:') {
+    const loadedFromWeb = await fetchFromGithubJson(false);
+    if (loadedFromWeb) return;
+  }
+
+  // 2. If opened locally (file://) and previously linked to a file handle on PC, auto-reconnect
   try {
-    const saved = await idbOp('get');
-    if (saved) {
-      fileHandle = saved;
+    const savedHandle = await idbOp('get');
+    if (savedHandle) {
+      fileHandle = savedHandle;
       const perm = await fileHandle.queryPermission({ mode: 'readwrite' });
       if (perm === 'granted') {
         hasPermission = true;
-        await readFromHandle(true);
-      } else {
-        const btn = $('#btnReconnHero');
-        btn.hidden = false;
-        btn.textContent = `🔗 Kết nối lại “${fileHandle.name}”`;
-        btn.onclick = async () => {
-          hasPermission = (await fileHandle.requestPermission({ mode: 'readwrite' })) === 'granted';
-          if (hasPermission) await readFromHandle(true);
-        };
+        const ok = await readFromLocalHandle(true);
+        if (ok) return;
       }
     }
   } catch (e) {}
-  renderAll();
+
+  // 3. Fallback: auto-load embedded data immediately so the table is never blank
+  sourceMode = 'embedded';
+  const draft = localStorage.getItem(DRAFT_STORAGE_KEY);
+  if (draft) {
+    try {
+      loadFromJsonText(draft);
+      setSyncStatus('busy', `Dữ liệu lưu trên trình duyệt (${DEFAULT_JSON_FILE})`);
+      $('#fileHint').textContent = `Mở trực tiếp từ ổ cứng — bấm "📂 Nối file trên máy" nếu muốn đồng bộ 2 chiều`;
+      return;
+    } catch (e) {}
+  }
+
+  loadFromData(EMBEDDED_FALLBACK);
+  setSyncStatus('ok', `Sẵn sàng · ${DEFAULT_JSON_FILE}`);
+  $('#fileHint').textContent = `Khi đăng lên GitHub Pages cùng file ${DEFAULT_JSON_FILE}, trang sẽ tự nạp file đó mỗi lần mở`;
 })();
 </script>
 </body>
