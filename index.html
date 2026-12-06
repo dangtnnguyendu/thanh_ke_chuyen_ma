@@ -3,52 +3,46 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sổ Học Tiếng Pháp — Ngữ pháp & Từ vựng</title>
+<title>Sổ Học Tiếng Pháp</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f6f4ef;
-  --paper-bg: #ebe7de;
   --surface: #ffffff;
-  --surface-sub: #fbfaf7;
-  --ink: #1e1d1a;
-  --ink-soft: #5c584f;
-  --mute: #8c867a;
-  --line: #e4dfd3;
-  --line-strong: #cfc8b8;
+  --surface-sub: #faf9f5;
+  --ink: #1f1e1b;
+  --ink-soft: #5f5b52;
+  --mute: #928c80;
+  --line: #e7e2d7;
+  --line-strong: #d3ccbe;
   --acc: #1f5f4a;
   --acc-hover: #174939;
-  --acc-soft: #e7f2ee;
-  --blue-soft: #e8f0fe;
+  --acc-soft: #e8f3ef;
+  --blue-soft: #e9f0fe;
   --blue-ink: #1d4ed8;
   --amber-soft: #fef3c7;
   --amber-ink: #b45309;
   --red-soft: #fee2e2;
   --red-ink: #b91c1c;
-  --shadow: 0 1px 3px rgba(30,29,26,.06), 0 6px 18px rgba(30,29,26,.04);
-  --paper-shadow: 0 2px 6px rgba(30,29,26,.07), 0 14px 36px rgba(30,29,26,.08);
+  --shadow: 0 1px 3px rgba(30,29,26,.05), 0 8px 24px rgba(30,29,26,.04);
+  --radius: 10px;
 }
 * { box-sizing: border-box; }
-html, body { min-height: 100%; }
+html, body { height: 100%; margin: 0; }
 body {
-  margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 14px/1.5 "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  font: 14px/1.55 "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
-}
-body.grammar-mode {
-  height: 100vh;
-  overflow: hidden;
 }
 .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
 [hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
 
-/* ================= TOP HEADER ================= */
+/* ================= HEADER (TỐI GIẢN) ================= */
 header {
   background: var(--surface);
   border-bottom: 1px solid var(--line);
@@ -59,33 +53,31 @@ header {
   flex-shrink: 0;
 }
 .head-inner {
-  max-width: 1480px;
+  max-width: 1280px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 12px;
   flex-wrap: wrap;
 }
 .brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
   flex-wrap: wrap;
 }
 .brand h1 {
   margin: 0;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 
-/* View Switcher (Ngữ pháp Chính <-> Từ vựng Phụ) */
 .view-switch {
   display: inline-flex;
-  align-items: center;
   background: var(--bg);
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--line);
   border-radius: 8px;
   padding: 2px;
   gap: 2px;
@@ -94,27 +86,26 @@ header {
   border: 0;
   background: transparent;
   color: var(--ink-soft);
-  padding: 5px 11px;
+  padding: 5px 12px;
   border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  transition: background .15s, color .15s;
+  transition: .15s;
 }
 .view-tab:hover { color: var(--ink); }
 .view-tab.active {
   background: var(--acc);
   color: #fff;
-  box-shadow: 0 1px 2px rgba(0,0,0,.1);
 }
-.view-tab .tab-cnt {
+.tab-cnt {
   font-size: 11px;
   padding: 0 6px;
   border-radius: 999px;
-  background: rgba(30,29,26,.09);
+  background: rgba(31,30,27,.08);
   font-weight: 600;
 }
 .view-tab.active .tab-cnt {
@@ -122,169 +113,104 @@ header {
   color: #fff;
 }
 
-.file-switch { display: inline-flex; align-items: center; gap: 6px; }
-.file-switch select {
-  padding: 4px 9px;
-  border: 1px solid #bfe0d4;
-  border-radius: 7px;
-  background: var(--acc-soft);
-  color: var(--acc);
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-  max-width: 240px;
+.head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
 }
-.sync-pill {
+.sync-mini {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 4px 10px;
-  border-radius: 999px;
+  gap: 6px;
   font-size: 12px;
-  font-weight: 500;
-  background: var(--bg);
-  color: var(--ink-soft);
-  border: 1px solid var(--line);
+  color: var(--mute);
+  margin-right: 4px;
 }
-.sync-pill .dot {
+.sync-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--mute);
-  flex-shrink: 0;
 }
-.sync-pill.ok { background: var(--acc-soft); color: var(--acc); border-color: #bfe0d4; }
-.sync-pill.ok .dot { background: var(--acc); }
-.sync-pill.busy { background: var(--amber-soft); color: var(--amber-ink); border-color: #fde68a; }
-.sync-pill.busy .dot { background: var(--amber-ink); }
-.sync-pill.err { background: var(--red-soft); color: var(--red-ink); border-color: #fecaca; }
-.sync-pill.err .dot { background: var(--red-ink); }
+.sync-mini.ok .sync-dot { background: var(--acc); }
+.sync-mini.busy .sync-dot { background: #d97706; }
+.sync-mini.err .sync-dot { background: var(--red-ink); }
 
-.actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-button, select, input, textarea { font: inherit; }
+.file-select {
+  padding: 5px 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface-sub);
+  color: var(--ink);
+  font-size: 12.5px;
+  max-width: 190px;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   border-radius: 7px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   cursor: pointer;
   transition: background .15s, border-color .15s;
 }
 .btn:hover { background: var(--bg); }
-.btn:disabled { opacity: .45; cursor: not-allowed; }
 .btn.pri { background: var(--acc); border-color: var(--acc); color: #fff; }
 .btn.pri:hover { background: var(--acc-hover); }
-.btn.soft { background: var(--acc-soft); border-color: #bfe0d4; color: var(--acc); }
-.btn.soft:hover { background: #d8ebe4; }
 .btn.danger { background: var(--red-soft); border-color: #fecaca; color: var(--red-ink); }
-.btn.sm { padding: 4px 9px; font-size: 12px; }
+.btn.danger:hover { background: #fecaca; }
+.btn.sm { padding: 4px 10px; font-size: 12.5px; }
+.btn.icon { width: 32px; padding: 6px 0; }
 
-/* Notice Strip */
-.notice-wrap {
+/* Dropdown Menu ⋯ */
+.menu-wrap { position: relative; }
+.dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: 215px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+  padding: 5px;
+  z-index: 60;
+}
+.dropdown button {
   width: 100%;
-  max-width: 1480px;
-  margin: 0 auto;
-  padding: 0 20px;
-  flex-shrink: 0;
-}
-.notice-bar {
-  margin: 8px 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  padding: 8px 14px;
-  border-radius: 8px;
-  font-size: 12.5px;
-  background: var(--amber-soft);
-  color: var(--amber-ink);
-  border: 1px solid #fde68a;
-}
-.notice-bar .n-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-/* ================================================================
-   VIEW 1: NGỮ PHÁP KIỂU WORD (PHẦN CHÍNH)
-   ================================================================ */
-#grammarView {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-}
-.word-ribbon {
-  background: var(--surface-sub);
-  border-bottom: 1px solid var(--line);
-  padding: 6px 16px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-  z-index: 25;
-  flex-shrink: 0;
-}
-.ribbon-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  padding-right: 8px;
-  margin-right: 2px;
-  border-right: 1px solid var(--line);
-}
-.ribbon-group:last-child { border-right: 0; padding-right: 0; }
-.ribbon-btn {
-  border: 1px solid transparent;
+  border: 0;
   background: transparent;
   color: var(--ink);
-  min-width: 28px;
-  height: 28px;
-  padding: 0 7px;
-  border-radius: 5px;
-  font-size: 12.5px;
-  font-weight: 600;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 13px;
   cursor: pointer;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 4px;
+  gap: 8px;
 }
-.ribbon-btn:hover { background: #ece8de; border-color: var(--line-strong); }
-.ribbon-btn.active { background: var(--acc-soft); color: var(--acc); border-color: #bfe0d4; }
-.ribbon-select {
-  height: 28px;
-  padding: 0 8px;
-  border: 1px solid var(--line-strong);
-  border-radius: 5px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 12px;
-  cursor: pointer;
-}
-.ribbon-right {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
+.dropdown button:hover { background: var(--bg); }
+.dropdown hr { border: 0; border-top: 1px solid var(--line); margin: 4px 0; }
+.dropdown button.danger-item { color: var(--red-ink); }
 
-.word-shell {
+/* ================= VIEW 1: NGỮ PHÁP (GỌN NHẸ) ================= */
+#grammarView {
   flex: 1;
   display: flex;
   min-height: 0;
   overflow: hidden;
-  position: relative;
 }
-
-/* Left Navigation Pane (Mục lục + Tiến trình học) */
-.word-sidebar {
-  width: 300px;
+.g-sidebar {
+  width: 260px;
   flex-shrink: 0;
   background: var(--surface);
   border-right: 1px solid var(--line);
@@ -292,130 +218,63 @@ button, select, input, textarea { font: inherit; }
   flex-direction: column;
   min-height: 0;
 }
-.word-sidebar.collapsed { display: none; }
-
-.progress-box {
-  padding: 13px 14px 11px;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface-sub);
-}
-.prog-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 6px;
-}
-.prog-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); }
-.prog-pct { font-size: 13px; font-weight: 700; color: var(--acc); }
-.prog-bar {
-  height: 7px;
-  background: var(--line);
-  border-radius: 999px;
-  overflow: hidden;
-  display: flex;
-}
-.prog-fill-done { background: var(--acc); transition: width .25s; }
-.prog-fill-learn { background: #f59e0b; transition: width .25s; }
-.prog-meta {
-  margin-top: 7px;
-  display: flex;
-  justify-content: space-between;
-  font-size: 11.5px;
-  color: var(--ink-soft);
-}
-.dot-sm { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
-.dot-done { background: var(--acc); }
-.dot-learn { background: #f59e0b; }
-.dot-todo { background: #b8b2a5; }
-
-.side-tools {
-  padding: 10px 12px;
+.g-sidebar.collapsed { display: none; }
+.g-side-top {
+  padding: 12px;
   border-bottom: 1px solid var(--line);
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
 }
-.side-search-row { display: flex; gap: 6px; }
-.side-search-row input {
-  flex: 1;
-  min-width: 0;
-  padding: 6px 9px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  font-size: 12.5px;
-  background: #fff;
-}
-.side-search-row input:focus, .side-search-row select:focus { outline: none; border-color: var(--acc); }
-.side-search-row select {
-  padding: 5px 7px;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
+.g-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: 12px;
-  background: #fff;
-  cursor: pointer;
+  color: var(--ink-soft);
 }
-
+.g-side-top input {
+  width: 100%;
+  padding: 6px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  font-size: 12.5px;
+  outline: none;
+}
+.g-side-top input:focus { border-color: var(--acc); }
 .doc-list {
   flex: 1;
   overflow-y: auto;
   padding: 8px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 .doc-item {
-  padding: 9px 10px;
-  border-radius: 8px;
-  border: 1px solid transparent;
+  padding: 8px 10px;
+  border-radius: 7px;
   cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
   position: relative;
-  transition: background .12s, border-color .12s;
+  border: 1px solid transparent;
 }
 .doc-item:hover { background: var(--bg); }
-.doc-item.active {
-  background: var(--acc-soft);
-  border-color: #bfe0d4;
-}
-.doc-item-top {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding-right: 20px;
-}
-.doc-item-bai {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 1px 6px;
-  border-radius: 4px;
-  background: var(--blue-soft);
-  color: var(--blue-ink);
-  flex-shrink: 0;
-}
+.doc-item.active { background: var(--acc-soft); border-color: #c5e2d7; }
 .doc-item-title {
   font-size: 13px;
   font-weight: 600;
-  color: var(--ink);
+  padding-right: 22px;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
-.doc-item-sub {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.doc-item-meta {
   font-size: 11.5px;
   color: var(--mute);
-  gap: 8px;
+  display: flex;
+  gap: 6px;
+  margin-top: 2px;
 }
-.doc-item-sub span:first-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.doc-del-btn {
+.doc-del {
   position: absolute;
   top: 7px;
   right: 6px;
@@ -427,193 +286,131 @@ button, select, input, textarea { font: inherit; }
   color: var(--mute);
   cursor: pointer;
   opacity: 0;
-  font-size: 14px;
-  line-height: 1;
 }
-.doc-item:hover .doc-del-btn { opacity: 1; }
-.doc-del-btn:hover { background: var(--red-soft); color: var(--red-ink); }
+.doc-item:hover .doc-del { opacity: 1; }
+.doc-del:hover { background: var(--red-soft); color: var(--red-ink); }
 
-/* Right Word Document Canvas */
-.word-workspace {
+.g-main {
   flex: 1;
-  background: var(--paper-bg);
-  overflow-y: auto;
-  padding: 26px 24px 48px;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+.g-toolbar {
+  background: var(--surface-sub);
+  border-bottom: 1px solid var(--line);
+  padding: 6px 16px;
+  display: flex;
   align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.tb-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tb-btn:hover { background: #ece8de; }
+.tb-sep { width: 1px; height: 18px; background: var(--line-strong); margin: 0 3px; }
+.tb-select {
+  height: 28px;
+  padding: 0 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+}
+
+.g-canvas {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 20px 48px;
+  display: flex;
+  justify-content: center;
 }
 .word-page {
   width: 100%;
-  max-width: 850px;
-  min-height: 780px;
+  max-width: 800px;
+  min-height: 640px;
   background: var(--surface);
-  border: 1px solid #dad4c8;
-  border-radius: 4px;
-  box-shadow: var(--paper-shadow);
-  padding: 44px 56px 64px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 36px 46px 54px;
   display: flex;
   flex-direction: column;
 }
-.doc-meta-header {
-  border-bottom: 1.5px solid var(--line);
-  padding-bottom: 14px;
-  margin-bottom: 22px;
-}
-.doc-title-input {
+.doc-title {
   width: 100%;
   border: 0;
   outline: none;
-  background: transparent;
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: -0.02em;
   color: var(--ink);
-  padding: 2px 0 8px;
+  padding: 0 0 8px;
+  background: transparent;
 }
-.doc-title-input::placeholder { color: #c4beb2; }
-.doc-meta-row {
+.doc-meta-line {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
 }
-.meta-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  background: var(--surface-sub);
+.meta-input {
   border: 1px solid var(--line);
+  background: var(--surface-sub);
   border-radius: 6px;
   padding: 3px 8px;
   font-size: 12px;
-  color: var(--ink-soft);
-}
-.meta-chip input, .meta-chip select {
-  border: 0;
-  outline: none;
-  background: transparent;
   color: var(--ink);
-  font-size: 12px;
-  font-weight: 500;
+  outline: none;
 }
-.meta-chip input.w-bai { width: 78px; color: var(--blue-ink); font-weight: 600; }
-.meta-chip input.w-date { width: 92px; }
-.meta-chip input.w-tag { width: 150px; }
-.status-select.mastered { color: var(--acc); font-weight: 700; }
-.status-select.learning { color: var(--amber-ink); font-weight: 700; }
-.status-select.todo { color: var(--ink-soft); font-weight: 600; }
-
-/* Word Rich Editor Area */
+.meta-input:focus { border-color: var(--acc); }
 .word-editor {
   flex: 1;
   outline: none;
   font-size: 15px;
   line-height: 1.75;
-  color: #22211d;
-  word-break: break-word;
 }
 .word-editor:empty::before {
   content: attr(data-placeholder);
-  color: #b7b1a5;
+  color: var(--mute);
   pointer-events: none;
 }
-.word-editor h1 { font-size: 22px; margin: 20px 0 10px; color: var(--acc); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
-.word-editor h2 { font-size: 18px; margin: 18px 0 8px; color: #194b3a; }
-.word-editor h3 { font-size: 15.5px; margin: 14px 0 6px; color: var(--ink); }
+.word-editor h2 { font-size: 18px; color: var(--acc); margin: 16px 0 8px; }
+.word-editor h3 { font-size: 15.5px; margin: 14px 0 6px; }
 .word-editor p { margin: 0 0 10px; }
-.word-editor ul, .word-editor ol { margin: 6px 0 12px 22px; padding: 0; }
-.word-editor li { margin-bottom: 4px; }
-.word-editor blockquote {
-  margin: 12px 0;
-  padding: 10px 14px;
-  border-left: 4px solid var(--acc);
-  background: var(--surface-sub);
-  border-radius: 0 6px 6px 0;
-  color: var(--ink-soft);
-}
-.word-editor mark {
-  background: #fef08a;
-  color: inherit;
-  padding: 0 3px;
-  border-radius: 3px;
-}
-.word-editor hr { border: 0; border-top: 1px solid var(--line-strong); margin: 18px 0; }
-.word-editor table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 12px 0 16px;
-  font-size: 14px;
-  table-layout: auto;
-  min-width: 0;
-}
-.word-editor th, .word-editor td {
-  border: 1px solid var(--line-strong);
-  padding: 7px 10px;
-  text-align: left;
-  vertical-align: top;
-}
-.word-editor th {
-  background: var(--surface-sub);
-  font-weight: 600;
-  color: var(--ink);
-}
+.word-editor mark { background: #fef08a; padding: 0 3px; border-radius: 3px; }
+.word-editor table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+.word-editor th, .word-editor td { border: 1px solid var(--line-strong); padding: 7px 10px; text-align: left; }
+.word-editor th { background: var(--surface-sub); }
 .word-editor .rule-box {
   margin: 12px 0;
-  padding: 12px 15px;
-  border: 1px solid #bfe0d4;
-  border-left: 4px solid var(--acc);
+  padding: 11px 14px;
+  border-left: 3px solid var(--acc);
   background: var(--acc-soft);
   border-radius: 6px;
 }
-.word-editor .example-box {
-  margin: 12px 0;
-  padding: 11px 15px;
-  border: 1px solid #dbeafe;
-  border-left: 4px solid var(--blue-ink);
-  background: #f5f9ff;
-  border-radius: 6px;
-}
-.word-editor .ai-vocab-block {
-  margin: 14px 0;
-  padding: 12px 14px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface-sub);
-  border-radius: 8px;
-}
 
-.word-statusbar {
-  background: var(--surface);
-  border-top: 1px solid var(--line);
-  padding: 5px 18px;
-  font-size: 11.5px;
-  color: var(--ink-soft);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  flex-shrink: 0;
-}
-.empty-doc-state {
-  text-align: center;
-  padding: 70px 20px;
-  color: var(--mute);
-  justify-content: center;
-  align-items: center;
-}
-
-/* ================================================================
-   VIEW 2: BẢNG TỪ VỰNG (PHẦN PHỤ)
-   ================================================================ */
+/* ================= VIEW 2: BẢNG TỪ VỰNG (XÓA HÀNG NGANG) ================= */
 #vocabView {
   width: 100%;
-  max-width: 1440px;
-  margin: 14px auto 48px;
+  max-width: 1240px;
+  margin: 18px auto 48px;
   padding: 0 20px;
   flex: 1;
 }
-.toolbar {
+.v-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -621,546 +418,592 @@ button, select, input, textarea { font: inherit; }
   flex-wrap: wrap;
   margin-bottom: 12px;
 }
-.filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; }
-.search-box { position: relative; min-width: 220px; flex: 1; max-width: 340px; }
-.search-box input {
-  width: 100%;
-  padding: 7px 12px 7px 32px;
+.v-filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+.v-filters input[type="text"] {
+  min-width: 210px;
+  max-width: 300px;
+  flex: 1;
+  padding: 7px 11px;
   border: 1px solid var(--line-strong);
   border-radius: 7px;
   background: var(--surface);
-  color: var(--ink);
   font-size: 13px;
+  outline: none;
 }
-.search-box input:focus, .filters select:focus { outline: none; border-color: var(--acc); }
-.search-box span {
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--mute);
-  font-size: 13px;
-  pointer-events: none;
-}
-.filters select {
+.v-filters input:focus, .v-filters select:focus { border-color: var(--acc); }
+.v-filters select {
   padding: 7px 10px;
   border: 1px solid var(--line-strong);
   border-radius: 7px;
   background: var(--surface);
-  color: var(--ink);
   font-size: 13px;
   cursor: pointer;
 }
-.stats { font-size: 12.5px; color: var(--ink-soft); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.v-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.bulk-bar {
+  margin-bottom: 10px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--red-soft);
+  border: 1px solid #fecaca;
+  color: var(--red-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+}
 
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
   overflow: hidden;
 }
-.table-wrap { overflow-x: auto; max-height: calc(100vh - 235px); }
-#mainTable { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 820px; }
+.table-wrap { overflow-x: auto; max-height: calc(100vh - 210px); }
+#mainTable { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 780px; }
 #mainTable thead th {
   position: sticky;
   top: 0;
   z-index: 10;
   background: var(--surface-sub);
-  border-bottom: 1.5px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
   border-right: 1px solid var(--line);
-  padding: 10px 12px;
+  padding: 10px 10px;
   text-align: left;
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
   user-select: none;
   cursor: pointer;
   white-space: nowrap;
 }
-#mainTable thead th:hover { background: #f1eee6; color: var(--ink); }
-#mainTable thead th:last-child { border-right: 0; cursor: default; padding: 6px; text-align: center; }
+#mainTable thead th:last-child { border-right: 0; text-align: center; cursor: default; }
 #mainTable thead th.center { text-align: center; }
-.th-inner { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-.th-inner.center { justify-content: center; }
-.th-label { overflow: hidden; text-overflow: ellipsis; }
-.col-del-btn {
-  opacity: 0;
-  border: 0;
-  background: transparent;
-  color: var(--mute);
-  font-size: 14px;
-  line-height: 1;
-  padding: 2px 5px;
-  border-radius: 4px;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-#mainTable thead th:hover .col-del-btn { opacity: 1; }
-.col-del-btn:hover { background: var(--red-soft); color: var(--red-ink); }
-.th-add-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
-  border: 1px dashed var(--line-strong);
-  background: transparent;
-  color: var(--acc);
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  line-height: 1;
-}
-.th-add-btn:hover { background: var(--acc-soft); border-color: var(--acc); }
-
-#mainTable tbody tr { border-bottom: 1px solid var(--line); transition: background .1s; }
+#mainTable tbody tr { border-bottom: 1px solid var(--line); transition: background .12s; }
 #mainTable tbody tr:hover { background: #faf8f3; }
-#mainTable tbody tr.new-flash { background: var(--acc-soft); }
-#mainTable td { padding: 0; border-right: 1px solid var(--line); vertical-align: middle; position: relative; }
+#mainTable tbody tr.selected { background: #fff1f2; }
+#mainTable td { padding: 0; border-right: 1px solid var(--line); vertical-align: middle; }
 #mainTable td:last-child { border-right: 0; }
 
-.cell-view { min-height: 40px; padding: 8px 12px; display: flex; align-items: center; gap: 6px; cursor: text; word-break: break-word; }
+.chk-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+}
+.chk-cell input { width: 15px; height: 15px; accent-color: var(--red-ink); cursor: pointer; }
+
+.cell-view {
+  min-height: 40px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: text;
+  word-break: break-word;
+}
 .cell-view.center { justify-content: center; }
-.cell-view.stt { color: var(--mute); font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
-.cell-view.fr { font-weight: 600; color: var(--ink); font-size: 14.5px; }
-.cell-view.date { color: var(--ink-soft); font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
-.placeholder-txt { color: #c2bcb0; font-weight: 400; font-style: italic; font-size: 12.5px; }
-.badge-bai { display: inline-block; padding: 2px 8px; border-radius: 5px; background: var(--blue-soft); color: var(--blue-ink); font-size: 12px; font-weight: 500; }
+.cell-view.stt { color: var(--mute); font-family: "JetBrains Mono", monospace; font-size: 12px; }
+.cell-view.fr { font-weight: 600; font-size: 14px; }
+.cell-view.date { color: var(--mute); font-family: "JetBrains Mono", monospace; font-size: 12px; }
+.placeholder-txt { color: #c8c2b6; font-style: italic; font-size: 12.5px; }
+
+.badge-bai {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+  font-size: 12px;
+  font-weight: 500;
+}
 .tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
-.tag-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #f0ede4; color: var(--ink-soft); font-size: 12px; }
+.tag-chip {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #f0ede5;
+  color: var(--ink-soft);
+  font-size: 11.5px;
+}
+
 .spk-btn {
-  opacity: 0;
+  margin-left: auto;
   border: 0;
   background: transparent;
   color: var(--mute);
   cursor: pointer;
   padding: 2px 5px;
   border-radius: 4px;
-  font-size: 13px;
-  margin-left: auto;
-  flex-shrink: 0;
+  opacity: 0;
+  transition: .12s;
 }
 #mainTable tbody tr:hover .spk-btn { opacity: 1; }
 .spk-btn:hover { background: var(--line); color: var(--ink); }
-.del-btn {
-  opacity: 0;
+
+/* Nút xóa hàng ngang: luôn hiển thị mờ rõ ràng để dễ bấm */
+.row-del-btn {
   width: 100%;
   height: 40px;
   border: 0;
   background: transparent;
-  color: var(--mute);
-  font-size: 16px;
+  color: #b7afa1;
+  font-size: 15px;
   cursor: pointer;
+  transition: .12s;
 }
-#mainTable tbody tr:hover .del-btn { opacity: 1; }
-.del-btn:hover { color: var(--red-ink); background: var(--red-soft); }
+#mainTable tbody tr:hover .row-del-btn { color: var(--red-ink); }
+.row-del-btn:hover { background: var(--red-soft); color: var(--red-ink); }
+
 .cell-input {
   width: 100%;
   min-height: 40px;
-  padding: 8px 11px;
+  padding: 8px 10px;
   border: 2px solid var(--acc);
   background: #fff;
-  color: var(--ink);
-  font: inherit;
-  font-size: 14px;
   outline: none;
-  border-radius: 0;
+  font-size: 13.5px;
 }
-.cell-input.center { text-align: center; }
-#mainTable tfoot td { background: var(--surface-sub); border-top: 1.5px solid var(--line-strong); padding: 6px 8px; }
-.add-input { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--ink); font-size: 13px; }
-.add-input:focus { outline: none; border-color: var(--acc); }
-.add-input.center { text-align: center; }
+#mainTable tfoot td {
+  background: var(--surface-sub);
+  border-top: 1px solid var(--line-strong);
+  padding: 6px;
+}
+.add-input {
+  width: 100%;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  font-size: 13px;
+  outline: none;
+}
+.add-input:focus { border-color: var(--acc); }
 
-.foot-hint {
-  margin-top: 10px;
+.th-del {
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  cursor: pointer;
+  margin-left: 4px;
+  font-size: 13px;
+  padding: 0 3px;
+}
+.th-del:hover { color: var(--red-ink); }
+
+/* ================= VIEW 3: ANKI (TỐI GIẢN, TẬP TRUNG) ================= */
+#ankiView {
+  width: 100%;
+  max-width: 680px;
+  margin: 26px auto 56px;
+  padding: 0 20px;
+  flex: 1;
+}
+.anki-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 10px;
+  text-align: center;
+}
+.stat-num { display: block; font-size: 22px; font-weight: 700; line-height: 1.2; }
+.stat-lbl { font-size: 12px; color: var(--mute); }
+.c-new { color: #2563eb; }
+.c-lrn { color: #d97706; }
+.c-rev { color: var(--acc); }
+.c-mat { color: #5f5b52; }
+
+.anki-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px;
+}
+.anki-filters {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.anki-filters select {
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: var(--surface-sub);
+  font-size: 13px;
+  cursor: pointer;
+}
+.anki-cta {
+  text-align: center;
+  padding: 12px 0 4px;
+}
+.anki-cta p {
+  margin: 0 0 18px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.anki-cta-btns {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn.lg { padding: 10px 20px; font-size: 14px; font-weight: 600; border-radius: 8px; }
+
+/* Study Screen */
+.study-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.study-counts {
+  display: flex;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.flashcard {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  min-height: 310px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  cursor: pointer;
+  user-select: text;
+}
+.fc-meta {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-size: 12px;
   color: var(--mute);
 }
-kbd {
-  padding: 1px 5px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--surface);
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
+.fc-front {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin: 14px 0 8px;
+}
+.fc-spk {
+  border: 1px solid var(--line);
+  background: var(--surface-sub);
   color: var(--ink-soft);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  cursor: pointer;
+  margin-top: 4px;
+}
+.fc-spk:hover { border-color: var(--acc); color: var(--acc); }
+.fc-divider {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 22px 0 18px;
+}
+.fc-back {
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--acc);
+  margin-bottom: 10px;
+}
+.fc-extras {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+  margin-top: 6px;
+}
+.fc-tags {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
 }
 
-/* ================= DIALOGS ================= */
+.study-footer { margin-top: 16px; }
+.flip-btn { width: 100%; padding: 12px; font-size: 14.5px; font-weight: 600; }
+.rate-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.rate-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  border-radius: 9px;
+  padding: 10px 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-weight: 600;
+  transition: .12s;
+}
+.rate-btn:hover { transform: translateY(-1px); }
+.rate-btn .intv { font-size: 11.5px; font-weight: 500; opacity: .8; }
+.r-again { border-color: #fecaca; background: #fff5f5; color: var(--red-ink); }
+.r-hard { border-color: #fde68a; background: #fffbeb; color: var(--amber-ink); }
+.r-good { border-color: #bfe0d4; background: var(--acc-soft); color: var(--acc); }
+.r-easy { border-color: #bfdbfe; background: var(--blue-soft); color: var(--blue-ink); }
+.kbd-hint {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--mute);
+}
+
+/* ================= DIALOGS & TOAST ================= */
 dialog {
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   padding: 0;
-  width: min(740px, 95vw);
+  width: min(560px, 94vw);
   background: var(--surface);
   color: var(--ink);
-  box-shadow: 0 20px 50px rgba(0,0,0,.22);
+  box-shadow: 0 20px 50px rgba(0,0,0,.18);
 }
-dialog.narrow { width: min(500px, 95vw); }
-dialog::backdrop { background: rgba(30,29,26,.38); }
+dialog::backdrop { background: rgba(30,29,26,.35); }
 .dlg-head {
-  padding: 13px 18px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
 }
 .dlg-head h3 { margin: 0; font-size: 15px; }
-.dlg-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 13px; }
+.dlg-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; }
 .dlg-body pre {
   margin: 0;
-  max-height: 60vh;
+  max-height: 55vh;
   overflow: auto;
   background: var(--bg);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 12px;
-  font-size: 12.5px;
-  line-height: 1.5;
+  font-size: 12px;
 }
 .dlg-foot {
   padding: 12px 18px;
   border-top: 1px solid var(--line);
   background: var(--surface-sub);
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  justify-content: flex-end;
   gap: 8px;
-  flex-wrap: wrap;
 }
-.dlg-foot .right { display: flex; gap: 8px; margin-left: auto; }
-.field { display: flex; flex-direction: column; gap: 5px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
 .field label { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
-.field input[type="text"], .field input[type="password"], .field select, .field textarea {
-  width: 100%;
+.field input, .field textarea {
   padding: 8px 10px;
   border: 1px solid var(--line-strong);
   border-radius: 7px;
-  background: #fff;
-  color: var(--ink);
   font-size: 13px;
+  outline: none;
 }
-.field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--acc); }
-.field small { font-size: 11.5px; color: var(--mute); line-height: 1.45; }
-.grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
-.chk-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-soft); cursor: pointer; }
-
-.ai-target-bar {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.ai-target-opt {
-  flex: 1;
-  min-width: 210px;
-  padding: 9px 12px;
-  border-radius: 8px;
-  border: 1.5px solid var(--line-strong);
-  background: var(--surface);
-  cursor: pointer;
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  text-align: left;
-}
-.ai-target-opt.active {
-  border-color: var(--acc);
-  background: var(--acc-soft);
-}
-.ai-target-opt strong { display: block; font-size: 13px; color: var(--ink); }
-.ai-target-opt span { font-size: 11.5px; color: var(--ink-soft); }
-
-.ai-step {
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface-sub);
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-.ai-step-title {
-  font-size: 12.5px;
-  font-weight: 700;
-  color: var(--acc);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-.ai-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.ai-row input { flex: 1; min-width: 180px; }
-.ai-preview {
-  padding: 9px 12px;
-  border-radius: 7px;
-  font-size: 12.5px;
-  background: var(--acc-soft);
-  color: var(--acc);
-  border: 1px solid #bfe0d4;
-}
-.ai-preview.err { background: var(--red-soft); color: var(--red-ink); border-color: #fecaca; }
-.ai-preview ul { margin: 5px 0 0 18px; padding: 0; font-size: 12px; }
+.field input:focus, .field textarea:focus { border-color: var(--acc); }
 
 #toast {
   position: fixed;
-  bottom: 20px;
+  bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
   background: var(--ink);
   color: #fff;
-  padding: 9px 16px;
+  padding: 9px 15px;
   border-radius: 8px;
   font-size: 13px;
-  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+  box-shadow: 0 8px 24px rgba(0,0,0,.2);
   opacity: 0;
   pointer-events: none;
   transition: opacity .2s;
-  z-index: 60;
+  z-index: 80;
   display: flex;
   align-items: center;
   gap: 10px;
 }
 #toast.on { opacity: 1; pointer-events: auto; }
 #toast button {
-  background: rgba(255,255,255,.16);
+  background: rgba(255,255,255,.18);
   border: 0;
   color: #fff;
-  padding: 3px 8px;
-  border-radius: 4px;
+  padding: 3px 9px;
+  border-radius: 5px;
   font-size: 12px;
   cursor: pointer;
 }
-#toast button:hover { background: rgba(255,255,255,.28); }
 
-/* Drag & drop highlight */
 body.drag-over::after {
-  content: "📂 Thả file .json vào đây để mở nhanh";
+  content: "Thả file .json từ mới vào đây để nạp";
   position: fixed;
-  inset: 14px;
+  inset: 16px;
   z-index: 90;
-  background: rgba(31, 95, 74, .92);
+  background: rgba(31,95,74,.92);
   color: #fff;
-  font-size: 20px;
-  font-weight: 700;
-  border: 3px dashed #bfe0d4;
-  border-radius: 16px;
+  font-size: 18px;
+  font-weight: 600;
+  border: 2px dashed #bfe0d4;
+  border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
 }
 
-/* Responsive & Print */
-@media (max-width: 900px) {
-  .word-sidebar { position: absolute; left: 0; top: 0; bottom: 0; z-index: 30; box-shadow: 4px 0 20px rgba(0,0,0,.14); }
-  .word-page { padding: 26px 22px 44px; }
-}
-@media print {
-  header, .notice-wrap, .word-ribbon, .word-sidebar, .word-statusbar, #vocabView, #toast { display: none !important; }
-  body { display: block !important; height: auto !important; overflow: visible !important; }
-  #grammarView { display: block !important; height: auto !important; overflow: visible !important; }
-  .word-shell { display: block !important; overflow: visible !important; }
-  .word-workspace { padding: 0 !important; background: #fff !important; overflow: visible !important; }
-  .word-page { box-shadow: none !important; border: 0 !important; max-width: 100% !important; padding: 0 !important; min-height: 0 !important; }
-  .meta-chip button { display: none !important; }
+@media (max-width: 820px) {
+  .g-sidebar { position: absolute; left: 0; top: 53px; bottom: 0; z-index: 30; box-shadow: 4px 0 20px rgba(0,0,0,.12); }
+  .word-page { padding: 24px 20px; }
+  .anki-stats { grid-template-columns: repeat(2, 1fr); }
+  .rate-grid { grid-template-columns: repeat(2, 1fr); }
 }
 </style>
 </head>
-<body class="grammar-mode">
+<body>
 
 <header>
   <div class="head-inner">
     <div class="brand">
-      <h1>Sổ Học Tiếng Pháp</h1>
-      <div class="view-switch" role="tablist" aria-label="Chuyển đổi giao diện">
-        <button type="button" class="view-tab active" id="tabGrammar" role="tab" aria-selected="true">
-          📝 Ngữ pháp <span class="tab-cnt" id="cntGrammar">0</span>
-        </button>
-        <button type="button" class="view-tab" id="tabVocab" role="tab" aria-selected="false">
-          📊 Từ vựng <span class="tab-cnt" id="cntVocab">0</span>
-        </button>
+      <h1>Sổ Tiếng Pháp</h1>
+      <div class="view-switch" role="tablist">
+        <button type="button" class="view-tab" id="tabGrammar">Ngữ pháp <span class="tab-cnt" id="cntGrammar">0</span></button>
+        <button type="button" class="view-tab active" id="tabVocab">Từ vựng <span class="tab-cnt" id="cntVocab">0</span></button>
+        <button type="button" class="view-tab" id="tabAnki">Anki <span class="tab-cnt" id="cntAnki">0</span></button>
       </div>
-      <div id="fileSwitchWrap" class="file-switch" hidden>
-        <select id="fileSelect" title="Chuyển file JSON dữ liệu đã quét"></select>
-      </div>
-      <span id="syncPill" class="sync-pill"><span class="dot"></span><span id="syncTxt">Đang tải dữ liệu…</span></span>
+      <select id="fileSelect" class="file-select" hidden title="Chọn file JSON"></select>
     </div>
-    <div class="actions">
-      <button type="button" class="btn soft" id="btnGitHub" title="Quét toàn bộ file .json trực tiếp trên GitHub và tự động lưu lên repo">☁️ GitHub</button>
-      <button type="button" class="btn" id="btnScanDir" title="Quét thư mục trên máy tính để đồng bộ 2 chiều">📁 Thư mục</button>
-      <button type="button" class="btn pri" id="btnAutoEdit" title="Copy dữ liệu cho AI hoặc dán kết quả AI để tự động lưu vào Ngữ pháp & Từ vựng">⚡ AI sửa nhanh</button>
-      <button type="button" class="btn" id="btnReload" title="Quét lại danh sách file và tải bản mới nhất">⟳</button>
-      <button type="button" class="btn" id="btnViewRaw" title="Xem hoặc copy mã JSON">{ }</button>
-      <button type="button" class="btn" id="btnDownload" title="Tải file JSON hiện tại về máy">⬇ Tải về</button>
+
+    <div class="head-right">
+      <span class="sync-mini ok" id="syncMini"><span class="sync-dot"></span><span id="syncTxt">Sẵn sàng</span></span>
+      <button type="button" class="btn sm" id="btnImportJson">📂 Nhập JSON</button>
+      <button type="button" class="btn sm pri" id="btnDownload">⬇ Lưu JSON</button>
+      <div class="menu-wrap">
+        <button type="button" class="btn sm icon" id="btnMoreMenu" title="Tùy chọn khác">⋯</button>
+        <div class="dropdown" id="moreMenu" hidden>
+          <button type="button" id="miGitHub">☁️ Đồng bộ GitHub</button>
+          <button type="button" id="miFolder">📁 Mở thư mục máy</button>
+          <button type="button" id="miAi">⚡ Dán JSON nhanh (AI)</button>
+          <button type="button" id="miRaw">{ } Xem mã JSON</button>
+          <hr>
+          <button type="button" id="miExportTsv">📤 Xuất file cho Anki App (.txt)</button>
+          <button type="button" id="miResetAnki" class="danger-item">↺ Đặt lại tiến độ Anki</button>
+        </div>
+      </div>
     </div>
   </div>
 </header>
 
-<div class="notice-wrap">
-  <div id="noticeBar" class="notice-bar" hidden>
-    <span id="noticeText"></span>
-    <div class="n-actions">
-      <button type="button" class="btn sm pri" id="btnNoticeGh" hidden>☁️ Nhập Token GitHub</button>
-      <button type="button" class="btn sm pri" id="btnReconnectDir" hidden>🔗 Kết nối lại thư mục</button>
-      <button type="button" class="btn sm" id="btnResetGithub" hidden>↺ Bỏ sửa tạm, lấy lại bản gốc</button>
-    </div>
-  </div>
-</div>
+<input type="file" id="inpJsonFile" accept=".json" hidden>
 
-<!-- =================================================================
-     GIAO DIỆN CHÍNH: NGỮ PHÁP KIỂU WORD & THEO DÕI TIẾN TRÌNH HỌC
-     ================================================================= -->
-<section id="grammarView">
-  <div class="word-ribbon" id="wordRibbon">
-    <div class="ribbon-group">
-      <button type="button" class="ribbon-btn" id="btnToggleSidebar" title="Ẩn / hiện cột mục lục tiến trình">☰ Mục lục</button>
-    </div>
-
-    <div class="ribbon-group">
-      <select class="ribbon-select" id="fmtBlock" title="Kiểu đoạn văn">
-        <option value="P">Văn bản thường</option>
-        <option value="H1">Tiêu đề 1</option>
-        <option value="H2">Tiêu đề 2</option>
-        <option value="H3">Tiêu đề 3</option>
-        <option value="BLOCKQUOTE">Trích dẫn / Ghi chú</option>
-      </select>
-    </div>
-
-    <div class="ribbon-group">
-      <button type="button" class="ribbon-btn" data-cmd="bold" title="In đậm (Ctrl+B)"><b>B</b></button>
-      <button type="button" class="ribbon-btn" data-cmd="italic" title="In nghiêng (Ctrl+I)"><i>I</i></button>
-      <button type="button" class="ribbon-btn" data-cmd="underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
-      <button type="button" class="ribbon-btn" data-cmd="strikeThrough" title="Gạch ngang"><s>S</s></button>
-      <button type="button" class="ribbon-btn" id="btnHighlight" title="Tô sáng vàng (Highlight)">🖍</button>
-      <select class="ribbon-select" id="fmtColor" title="Màu chữ">
-        <option value="">Màu chữ</option>
-        <option value="#1e1d1a">Đen mặc định</option>
-        <option value="#1f5f4a">Xanh lá nhấn</option>
-        <option value="#1d4ed8">Xanh dương</option>
-        <option value="#b91c1c">Đỏ lưu ý</option>
-        <option value="#b45309">Cam đậm</option>
-      </select>
-    </div>
-
-    <div class="ribbon-group">
-      <button type="button" class="ribbon-btn" data-cmd="insertUnorderedList" title="Danh sách gạch đầu dòng">• List</button>
-      <button type="button" class="ribbon-btn" data-cmd="insertOrderedList" title="Danh sách đánh số">1. List</button>
-      <button type="button" class="ribbon-btn" data-cmd="justifyLeft" title="Căn trái">≡</button>
-      <button type="button" class="ribbon-btn" data-cmd="justifyCenter" title="Căn giữa">≣</button>
-    </div>
-
-    <div class="ribbon-group">
-      <button type="button" class="ribbon-btn" id="btnInsertTable" title="Chèn bảng chia động từ / so sánh">⊞ Bảng</button>
-      <button type="button" class="ribbon-btn" id="btnInsertRule" title="Chèn khung công thức / quy tắc ngữ pháp">💡 Quy tắc</button>
-      <button type="button" class="ribbon-btn" id="btnInsertExample" title="Chèn khung ví dụ tiếng Pháp - Việt">💬 Ví dụ</button>
-      <button type="button" class="ribbon-btn" data-cmd="insertHorizontalRule" title="Chèn đường kẻ ngang">—</button>
-      <button type="button" class="ribbon-btn" data-cmd="removeFormat" title="Xoá định dạng chữ">✕</button>
-    </div>
-
-    <div class="ribbon-right">
-      <button type="button" class="ribbon-btn" id="btnSpeakSel" title="Đọc phát âm tiếng Pháp đoạn đang bôi đen">🔊 Đọc FR</button>
-      <button type="button" class="ribbon-btn" id="btnPrintDoc" title="In hoặc lưu trang ngữ pháp thành PDF">🖨 In / PDF</button>
-    </div>
-  </div>
-
-  <div class="word-shell">
-    <aside class="word-sidebar" id="wordSidebar">
-      <div class="progress-box">
-        <div class="prog-head">
-          <span class="prog-title">Tiến trình học ngữ pháp</span>
-          <span class="prog-pct" id="progPct">0%</span>
-        </div>
-        <div class="prog-bar">
-          <div class="prog-fill-done" id="progDoneBar" style="width:0%"></div>
-          <div class="prog-fill-learn" id="progLearnBar" style="width:0%"></div>
-        </div>
-        <div class="prog-meta">
-          <span><span class="dot-sm dot-done"></span><b id="cntDone">0</b> thuộc</span>
-          <span><span class="dot-sm dot-learn"></span><b id="cntLearn">0</b> đang học</span>
-          <span><span class="dot-sm dot-todo"></span><b id="cntTodo">0</b> chưa học</span>
-        </div>
+<!-- ==================== 1. NGỮ PHÁP ==================== -->
+<section id="grammarView" hidden>
+  <aside class="g-sidebar" id="wordSidebar">
+    <div class="g-side-top">
+      <div class="g-side-head">
+        <strong id="gProgTxt">0/0 đã thuộc</strong>
+        <button type="button" class="btn sm pri" id="btnNewDoc">+ Mới</button>
       </div>
+      <input type="text" id="gSearch" placeholder="Tìm bài ngữ pháp…">
+    </div>
+    <div class="doc-list" id="docList"></div>
+  </aside>
 
-      <div class="side-tools">
-        <div class="side-search-row">
-          <input type="text" id="gSearch" placeholder="🔍 Tìm bài ngữ pháp…">
-          <select id="gFilterStatus" title="Lọc theo tiến trình">
-            <option value="">Tất cả</option>
-            <option value="learning">Đang học</option>
+  <div class="g-main">
+    <div class="g-toolbar">
+      <button type="button" class="tb-btn" id="btnToggleSide" title="Ẩn/hiện danh sách">☰</button>
+      <span class="tb-sep"></span>
+      <select class="tb-select" id="fmtBlock">
+        <option value="P">Văn bản</option>
+        <option value="H2">Tiêu đề</option>
+        <option value="H3">Mục nhỏ</option>
+      </select>
+      <button type="button" class="tb-btn" data-cmd="bold"><b>B</b></button>
+      <button type="button" class="tb-btn" data-cmd="italic"><i>I</i></button>
+      <button type="button" class="tb-btn" data-cmd="underline"><u>U</u></button>
+      <button type="button" class="tb-btn" id="btnHighlight" title="Tô sáng">🖍</button>
+      <span class="tb-sep"></span>
+      <button type="button" class="tb-btn" data-cmd="insertUnorderedList">• List</button>
+      <button type="button" class="tb-btn" id="btnInsertTable">⊞ Bảng</button>
+      <button type="button" class="tb-btn" id="btnInsertRule">💡 Quy tắc</button>
+      <button type="button" class="tb-btn" id="btnSpeakSel" style="margin-left:auto">🔊 Đọc FR</button>
+    </div>
+
+    <div class="g-canvas">
+      <div class="word-page" id="wordPage">
+        <input type="text" id="docTitle" class="doc-title" placeholder="Tiêu đề bài ngữ pháp…">
+        <div class="doc-meta-line">
+          <input type="text" id="docBai" class="meta-input" style="width:90px" placeholder="Bài 01">
+          <select id="docStatus" class="meta-input">
             <option value="todo">Chưa học</option>
+            <option value="learning">Đang học</option>
             <option value="mastered">Đã thuộc</option>
           </select>
+          <input type="text" id="docDate" class="meta-input mono" style="width:105px" placeholder="YYYY-MM-DD">
+          <input type="text" id="docTag" class="meta-input" style="width:160px" placeholder="Tag ngữ pháp…">
         </div>
-        <button type="button" class="btn pri sm" id="btnNewDoc" style="justify-content:center;width:100%">+ Thêm trang ngữ pháp mới</button>
+        <div id="docEditor" class="word-editor" contenteditable="true"
+             data-placeholder="Viết ghi chú ngữ pháp tại đây…"></div>
       </div>
 
-      <div class="doc-list" id="docList"></div>
-    </aside>
-
-    <div class="word-workspace" id="wordWorkspace">
-      <div class="word-page" id="wordPage">
-        <div class="doc-meta-header" id="docMetaHeader">
-          <input type="text" id="docTitle" class="doc-title-input" placeholder="Nhập tiêu đề bài ngữ pháp…">
-          <div class="doc-meta-row">
-            <label class="meta-chip">📚 <input type="text" id="docBai" class="w-bai" placeholder="Bài 01"></label>
-            <label class="meta-chip">
-              🎯
-              <select id="docStatus" class="status-select">
-                <option value="todo">⚪ Chưa học</option>
-                <option value="learning">🟡 Đang học</option>
-                <option value="mastered">🟢 Đã thuộc</option>
-              </select>
-            </label>
-            <label class="meta-chip">📅 <input type="text" id="docDate" class="w-date mono" placeholder="YYYY-MM-DD"></label>
-            <label class="meta-chip">🏷 <input type="text" id="docTag" class="w-tag" placeholder="mạo từ, thì hiện tại…"></label>
-          </div>
-        </div>
-
-        <div id="docEditor" class="word-editor" contenteditable="true" spellcheck="false"
-             data-placeholder="Bắt đầu ghi chép ngữ pháp như trong Word, hoặc bấm ⚡ AI sửa nhanh ở góc trên để AI tự thêm bài học và từ mới vào đây…"></div>
-      </div>
-
-      <div class="word-page empty-doc-state" id="emptyDocState" hidden>
-        <p style="font-size:15px;margin-bottom:14px">Chưa có trang ngữ pháp nào.</p>
-        <button type="button" class="btn pri" id="btnNewDocEmpty">+ Tạo bài ngữ pháp đầu tiên</button>
+      <div class="word-page" id="emptyDocState" hidden style="align-items:center;justify-content:center;text-align:center">
+        <p style="color:var(--mute);margin-bottom:14px">Chưa có bài ngữ pháp nào.</p>
+        <button type="button" class="btn pri" id="btnNewDocEmpty">+ Tạo bài đầu tiên</button>
       </div>
     </div>
-  </div>
-
-  <div class="word-statusbar">
-    <span id="wordStatLeft">Trang ngữ pháp · 0 từ</span>
-    <span id="wordStatRight">Tự động lưu · Nhấn <kbd>Ctrl+S</kbd> để lưu ngay · Đổi sang <b>📊 Từ vựng</b> bất cứ lúc nào</span>
   </div>
 </section>
 
-<!-- =================================================================
-     GIAO DIỆN PHỤ: BẢNG XEM & QUẢN LÝ TỪ VỰNG
-     ================================================================= -->
-<main id="vocabView" hidden>
-  <div class="toolbar">
-    <div class="filters">
-      <div class="search-box">
-        <span>🔍</span>
-        <input type="text" id="qSearch" placeholder="Tìm từ tiếng Pháp, nghĩa, bài, tag, cột mới…">
-      </div>
+<!-- ==================== 2. TỪ VỰNG (XÓA HÀNG NGANG) ==================== -->
+<main id="vocabView">
+  <div class="v-toolbar">
+    <div class="v-filters">
+      <input type="text" id="qSearch" placeholder="Tìm từ tiếng Pháp, nghĩa, bài, tag…">
       <select id="fBai"><option value="">Tất cả bài</option></select>
       <select id="fTag"><option value="">Tất cả tag</option></select>
-      <select id="fDate"><option value="">Tất cả ngày tạo</option></select>
-      <button type="button" class="btn sm" id="btnClearFilter" hidden>Xoá lọc</button>
+      <button type="button" class="btn sm" id="btnClearFilter" hidden>Xóa lọc</button>
     </div>
-    <div class="stats">
-      <span id="rowCount">0 từ</span>
-      <button type="button" class="btn sm" id="btnAddCol" title="Thêm cột mới trực tiếp vào file JSON gốc">+ Thêm cột</button>
-      <button type="button" class="btn sm" id="btnRenumber" title="Đánh lại số thứ tự từ 1 đến hết">Đánh lại STT</button>
+    <div class="v-actions">
+      <button type="button" class="btn sm" id="btnAddCol">+ Thêm cột</button>
+      <button type="button" class="btn sm" id="btnRenumber">Đánh lại STT</button>
+    </div>
+  </div>
+
+  <div class="bulk-bar" id="bulkBar" hidden>
+    <span>Đã chọn <b id="bulkCount">0</b> hàng ngang</span>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="btn sm" id="btnCancelSelect">Bỏ chọn</button>
+      <button type="button" class="btn sm danger" id="btnDeleteSelected">🗑 Xóa các hàng đã chọn</button>
     </div>
   </div>
 
@@ -1174,2615 +1017,1257 @@ body.drag-over::after {
       </table>
     </div>
   </div>
-
-  <div class="foot-hint">
-    <span>Bấm ô bất kỳ để sửa · <kbd>Enter</kbd> lưu & xuống dòng · <kbd>Tab</kbd> sang ô kế · <kbd>Ctrl+S</kbd> lưu ngay · Kéo thả file <code>.json</code> để mở nhanh</span>
-    <span id="fileHint"></span>
-  </div>
 </main>
 
-<!-- Dialog: Kết nối & Quét file trên GitHub -->
-<dialog id="ghDialog" class="narrow">
-  <div class="dlg-head">
-    <h3>☁️ Quét & Đồng bộ trực tiếp với GitHub</h3>
-    <button type="button" class="btn sm" id="btnGhX">✕</button>
+<!-- ==================== 3. ANKI (TỪ FILE JSON TỪ MỚI) ==================== -->
+<section id="ankiView" hidden>
+  <!-- Tổng quan Anki -->
+  <div id="ankiOverview">
+    <div class="anki-stats">
+      <div class="stat-box"><span class="stat-num c-new" id="stNew">0</span><span class="stat-lbl">Thẻ mới</span></div>
+      <div class="stat-box"><span class="stat-num c-lrn" id="stLrn">0</span><span class="stat-lbl">Đang học</span></div>
+      <div class="stat-box"><span class="stat-num c-rev" id="stRev">0</span><span class="stat-lbl">Cần ôn</span></div>
+      <div class="stat-box"><span class="stat-num c-mat" id="stMat">0</span><span class="stat-lbl">Đã thuộc</span></div>
+    </div>
+
+    <div class="anki-panel">
+      <div class="anki-filters">
+        <select id="ankiBai"><option value="">Tất cả bài</option></select>
+        <select id="ankiTag"><option value="">Tất cả tag</option></select>
+        <select id="ankiDir">
+          <option value="fr-vi">Pháp → Việt</option>
+          <option value="vi-fr">Việt → Pháp</option>
+        </select>
+      </div>
+
+      <div class="anki-cta">
+        <p id="ankiOverviewMsg">Sẵn sàng ôn tập từ vựng từ file JSON hiện tại.</p>
+        <div class="anki-cta-btns">
+          <button type="button" class="btn pri lg" id="btnStartAnki">▶ Bắt đầu ôn tập</button>
+          <button type="button" class="btn lg" id="btnCramAnki" hidden>↻ Ôn tự do tất cả</button>
+          <button type="button" class="btn lg" id="btnAnkiImport">📂 Nhập JSON từ mới</button>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- Phiên học Flashcard -->
+  <div id="ankiStudy" hidden>
+    <div class="study-top">
+      <button type="button" class="btn sm" id="btnBackOverview">← Tổng quan</button>
+      <div class="study-counts" title="Mới · Đang học · Cần ôn">
+        <span class="c-new" id="scNew">0</span>
+        <span style="color:var(--mute)">·</span>
+        <span class="c-lrn" id="scLrn">0</span>
+        <span style="color:var(--mute)">·</span>
+        <span class="c-rev" id="scRev">0</span>
+      </div>
+      <button type="button" class="btn sm mono" id="btnSpeed" title="Tốc độ đọc tiếng Pháp">1.0x</button>
+    </div>
+
+    <div class="flashcard" id="flashcardBox"></div>
+
+    <div class="study-footer">
+      <div id="flipArea">
+        <button type="button" class="btn pri flip-btn" id="btnFlip">Hiện đáp án (Space)</button>
+      </div>
+      <div id="rateArea" class="rate-grid" hidden>
+        <button type="button" class="rate-btn r-again" data-q="1"><span>Lại [1]</span><span class="intv" id="intv1">1 phút</span></button>
+        <button type="button" class="rate-btn r-hard" data-q="2"><span>Khó [2]</span><span class="intv" id="intv2">6 phút</span></button>
+        <button type="button" class="rate-btn r-good" data-q="3"><span>Được [3]</span><span class="intv" id="intv3">10 phút</span></button>
+        <button type="button" class="rate-btn r-easy" data-q="4"><span>Dễ [4]</span><span class="intv" id="intv4">4 ngày</span></button>
+      </div>
+      <div class="kbd-hint">Phím tắt: Space Lật thẻ · 1–4 Đánh giá · R Nghe phát âm</div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== DIALOGS ==================== -->
+<dialog id="ghDialog">
+  <div class="dlg-head"><h3>☁️ Đồng bộ GitHub</h3><button type="button" class="btn sm" onclick="ghDialog.close()">✕</button></div>
   <div class="dlg-body">
-    <div class="grid-2">
-      <div class="field">
-        <label for="ghRepo">Repo GitHub (owner/repo hoặc dán link)</label>
-        <input type="text" id="ghRepo" class="mono" placeholder="vd: ten-ban/so-tu-vung">
-      </div>
-      <div class="field">
-        <label for="ghBranch">Nhánh (branch)</label>
-        <input type="text" id="ghBranch" class="mono" placeholder="tự nhận (main)">
-      </div>
+    <div class="field">
+      <label>Repo (owner/repo)</label>
+      <input type="text" id="ghRepo" class="mono" placeholder="vd: ten-ban/so-tieng-phap">
     </div>
     <div class="field">
-      <label for="ghToken">GitHub Token (Fine-grained PAT)</label>
-      <input type="password" id="ghToken" class="mono" placeholder="github_pat_… (để trống nếu chỉ đọc repo Public)">
-      <small>
-        • <b>Chỉ quét & xem repo Public:</b> để trống ô Token.<br>
-        • <b>Tự động lưu lên GitHub / đọc repo Private:</b> tạo Fine-grained Token chỉ cấp quyền <code>Contents: Read and write</code> cho đúng repo này.
-      </small>
+      <label>Nhánh (branch)</label>
+      <input type="text" id="ghBranch" class="mono" placeholder="main">
     </div>
-    <label class="chk-row">
-      <input type="checkbox" id="ghRememberToken">
-      <span>Ghi nhớ Token trên trình duyệt này (tắt nếu dùng máy chung)</span>
-    </label>
+    <div class="field">
+      <label>Token (để trống nếu chỉ đọc repo Public)</label>
+      <input type="password" id="ghToken" class="mono" placeholder="github_pat_…">
+    </div>
   </div>
   <div class="dlg-foot">
-    <button type="button" class="btn danger sm" id="btnGhDisconnect" hidden>Ngắt GitHub</button>
-    <div class="right">
-      <button type="button" class="btn" id="btnGhCancel">Đóng</button>
-      <button type="button" class="btn pri" id="btnGhConnect">Quét file trên GitHub</button>
-    </div>
+    <button type="button" class="btn danger sm" id="btnGhDisconnect" hidden>Ngắt kết nối</button>
+    <button type="button" class="btn" onclick="ghDialog.close()">Đóng</button>
+    <button type="button" class="btn pri" id="btnGhConnect">Quét file</button>
   </div>
 </dialog>
 
-<!-- Dialog: Xem / Copy JSON -->
+<dialog id="colDialog">
+  <div class="dlg-head"><h3>Thêm cột mới</h3><button type="button" class="btn sm" onclick="colDialog.close()">✕</button></div>
+  <div class="dlg-body">
+    <div class="field"><label>Tên cột</label><input type="text" id="colLabel" placeholder="VD: Phiên âm IPA, Ví dụ…"></div>
+    <div class="field"><label>Key trong JSON</label><input type="text" id="colKey" class="mono" placeholder="vd: phien_am"></div>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" class="btn" onclick="colDialog.close()">Hủy</button>
+    <button type="button" class="btn pri" id="btnColSave">Thêm cột</button>
+  </div>
+</dialog>
+
+<dialog id="aiDialog">
+  <div class="dlg-head"><h3>⚡ Nhập / Dán JSON từ mới</h3><button type="button" class="btn sm" onclick="aiDialog.close()">✕</button></div>
+  <div class="dlg-body">
+    <div class="field">
+      <label>Dán mảng JSON từ mới (hoặc object { vocab, grammar })</label>
+      <textarea id="aiPasteInput" rows="10" class="mono" placeholder='[{"stt":1,"fr":"bonjour","vi":"xin chào","bai":"Bài 01","tag":["chào hỏi"],"date":"2026-12-06"}]'></textarea>
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer">
+      <input type="checkbox" id="aiMergeMode" checked> Gộp thêm vào danh sách hiện tại (bỏ chọn để thay thế toàn bộ)
+    </label>
+  </div>
+  <div class="dlg-foot">
+    <button type="button" class="btn" onclick="aiDialog.close()">Đóng</button>
+    <button type="button" class="btn pri" id="btnAiApply">Áp dụng</button>
+  </div>
+</dialog>
+
 <dialog id="rawDialog">
   <div class="dlg-head">
-    <h3 id="rawDlgTitle">Nội dung file JSON</h3>
+    <h3 id="rawTitle">Mã JSON</h3>
     <div style="display:flex;gap:8px">
-      <button type="button" class="btn sm pri" id="btnCopyJson">Copy JSON</button>
-      <button type="button" class="btn sm" id="btnCloseJson">Đóng</button>
+      <button type="button" class="btn sm pri" id="btnCopyJson">Copy</button>
+      <button type="button" class="btn sm" onclick="rawDialog.close()">Đóng</button>
     </div>
   </div>
-  <div class="dlg-body">
-    <pre class="mono" id="rawJsonPre"></pre>
-  </div>
+  <div class="dlg-body"><pre class="mono" id="rawPre"></pre></div>
 </dialog>
 
-<!-- Dialog: Thêm cột mới cho bảng từ vựng -->
-<dialog id="colDialog" class="narrow">
-  <div class="dlg-head">
-    <h3>Thêm cột mới vào bảng từ vựng</h3>
-    <button type="button" class="btn sm" id="btnColX">✕</button>
-  </div>
-  <div class="dlg-body">
-    <div class="field">
-      <label for="colLabel">Tên cột hiển thị</label>
-      <input type="text" id="colLabel" placeholder="VD: Phiên âm IPA, Ví dụ câu, Ghi chú…">
-    </div>
-    <div class="field">
-      <label for="colKey">Tên trường trong file JSON (key)</label>
-      <input type="text" id="colKey" class="mono" placeholder="VD: phien_am_ipa">
-      <small>Tự tạo từ tên cột, bạn có thể sửa lại tuỳ ý.</small>
-    </div>
-    <div class="field">
-      <label for="colDefault">Giá trị mặc định (để trống nếu chưa điền)</label>
-      <input type="text" id="colDefault" placeholder="Mặc định để trống">
-    </div>
-    <label class="chk-row" id="colAllFilesWrap" hidden>
-      <input type="checkbox" id="colAllFiles">
-      <span>Thêm cột này vào <b>tất cả file JSON</b> đang quét</span>
-    </label>
-  </div>
-  <div class="dlg-foot">
-    <div class="right">
-      <button type="button" class="btn" id="btnColCancel">Huỷ</button>
-      <button type="button" class="btn pri" id="btnColSave">Thêm cột & lưu file</button>
-    </div>
-  </div>
-</dialog>
-
-<!-- Dialog: ⚡ Tự động chỉnh sửa file dữ liệu (AI) -->
-<dialog id="autoEditDialog">
-  <div class="dlg-head">
-    <h3>⚡ Tự động chỉnh sửa file dữ liệu (AI)</h3>
-    <button type="button" class="btn sm" id="btnAiX">✕</button>
-  </div>
-  <div class="dlg-body">
-    <div class="ai-target-bar">
-      <button type="button" class="ai-target-opt active" id="aiTargetGrammar">
-        <span>📝</span>
-        <div>
-          <strong>Lưu vào phần Ngữ pháp (Chính)</strong>
-          <span>Lưu bài ngữ pháp, ghi chú & từ mới dạng trang Word (mặc định)</span>
-        </div>
-      </button>
-      <button type="button" class="ai-target-opt" id="aiTargetVocab">
-        <span>📊</span>
-        <div>
-          <strong>Chỉ cập nhật Bảng từ vựng (Phụ)</strong>
-          <span>Chỉnh sửa trực tiếp các dòng/cột của bảng từ vựng</span>
-        </div>
-      </button>
-    </div>
-
-    <div class="ai-step">
-      <div class="ai-step-title">
-        <span>1 · Gửi dữ liệu hiện tại cho AI</span>
-        <select id="aiScope" style="padding:3px 8px;border:1px solid var(--line-strong);border-radius:6px;font-size:12px;background:#fff" hidden>
-          <option value="current">Chỉ file đang mở</option>
-          <option value="all">Tất cả file đã quét</option>
-        </select>
-      </div>
-      <div class="ai-row">
-        <input type="text" id="aiTaskInput" placeholder="VD: Soạn Bài 03 về động từ nhóm 1 (-er) kèm 8 từ mới và ví dụ…">
-        <button type="button" class="btn pri sm" id="btnCopyAiPrompt">📋 Copy gửi AI</button>
-      </div>
-    </div>
-
-    <div class="ai-step">
-      <div class="ai-step-title">
-        <span>2 · Dán câu trả lời của AI để tự động lưu vào file gốc</span>
-        <select id="aiMode" style="padding:3px 8px;border:1px solid var(--line-strong);border-radius:6px;font-size:12px;background:#fff">
-          <option value="merge">Tự gộp / tạo bài mới (khuyên dùng)</option>
-          <option value="append">Chèn tiếp vào cuối bài đang mở</option>
-          <option value="replace">Ghi đè toàn bộ</option>
-        </select>
-      </div>
-      <textarea id="aiPasteInput" class="mono" rows="7" placeholder="Dán câu trả lời của AI vào đây: chấp nhận JSON bài ngữ pháp, JSON gồm cả grammar + vocab, mảng từ mới [...], hoặc văn bản Markdown / HTML thông thường…"></textarea>
-      <label class="chk-row" id="aiSyncVocabWrap">
-        <input type="checkbox" id="aiSyncVocab" checked>
-        <span>Nếu kết quả AI có <b>từ mới</b>, đồng thời lưu sang <b>Bảng từ vựng (Phụ)</b></span>
-      </label>
-      <div id="aiPreview" class="ai-preview" hidden></div>
-    </div>
-  </div>
-  <div class="dlg-foot">
-    <div class="right">
-      <button type="button" class="btn" id="btnAiCancel">Đóng</button>
-      <button type="button" class="btn pri" id="btnAiApply" disabled>✓ Áp dụng & tự lưu vào file</button>
-    </div>
-  </div>
-</dialog>
-
-<input type="file" id="fallbackInput" accept=".json,application/json" hidden>
-<div id="toast"></div>
+<div id="toast"><span id="toastMsg"></span><button type="button" id="toastAction" hidden></button></div>
 
 <script>
-/* =====================================================================
-   CẤU HÌNH CỐ ĐỊNH & DỮ LIỆU MẪU
-   ===================================================================== */
-const DEFAULT_JSON_FILE = 'tu-vung-tieng-phap.json';
-const DRAFT_KEY_PREFIX = 'so-tu-vung.draft.';
-const COL_LABELS_KEY = 'so-tu-vung.colLabels.v1';
-const GH_CFG_KEY = 'so-tu-vung.github.v1';
-const GH_TOK_KEY = 'so-tu-vung.github.tok.v1';
-const IDB_NAME = 'so-hoc-tieng-phap-idb';
-const IDB_STORE = 'handles';
-
-const SKIP_DIRS = /^(\.|node_modules|__pycache__|dist|build|out|target|venv|vendor)$/i;
-const SKIP_JSON_FILES = /^(package(-lock)?|tsconfig|jsconfig|composer|bower|manifest|\.eslintrc.*)\.json$/i;
-const MAX_JSON_SIZE = 2 * 1024 * 1024;
-
-const EMBEDDED_FALLBACK = {
-  schema: 'so-hoc-tieng-phap-v2',
-  grammar: [
-    {
-      id: 'g_1',
-      bai: 'Bài 01',
-      title: 'Mạo từ trong tiếng Pháp (Les articles)',
-      status: 'mastered',
-      date: '2026-12-03',
-      tag: ['mạo từ', 'cơ bản'],
-      html: `<h2>1. Mạo từ không xác định (Articles indéfinis)</h2>
-<p>Dùng khi nhắc đến một sự vật, con người <b>lần đầu tiên</b> hoặc chưa xác định rõ.</p>
-<table>
-  <thead><tr><th>Giống / Số</th><th>Mạo từ</th><th>Ví dụ</th><th>Nghĩa</th></tr></thead>
-  <tbody>
-    <tr><td>Giống đực số ít</td><td><b>un</b></td><td>un appartement</td><td>một căn hộ</td></tr>
-    <tr><td>Giống cái số ít</td><td><b>une</b></td><td>une maison</td><td>một ngôi nhà</td></tr>
-    <tr><td>Số nhiều (đực & cái)</td><td><b>des</b></td><td>des amis</td><td>những người bạn</td></tr>
-  </tbody>
-</table>
-<h2>2. Mạo từ xác định (Articles définis)</h2>
-<div class="rule-box"><b>💡 Quy tắc nhớ nhanh:</b> Dùng <b>le</b> (giống đực), <b>la</b> (giống cái), <b>l'</b> (trước nguyên âm a, e, i, o, u, y hoặc h câm), và <b>les</b> (số nhiều).</div>
-<div class="example-box">
-  <p><b>💬 Ví dụ:</b></p>
-  <ul>
-    <li><b>La cuisine</b> française est célèbre. — <i>Ẩm thực Pháp rất nổi tiếng.</i></li>
-    <li>J'ouvre <b>la fenêtre</b> de <b>l'appartement</b>. — <i>Tôi mở cửa sổ của căn hộ.</i></li>
-  </ul>
-</div>`
-    },
-    {
-      id: 'g_2',
-      bai: 'Bài 02',
-      title: 'Động từ Être & Avoir ở thì hiện tại (Présent)',
-      status: 'learning',
-      date: '2026-12-04',
-      tag: ['động từ', 'thì hiện tại'],
-      html: `<h2>1. Bảng chia động từ cốt lõi</h2>
-<p>Hai động từ bất quy tắc quan trọng nhất trong tiếng Pháp, vừa mang nghĩa độc lập vừa làm trợ động từ cho thì quá khứ.</p>
-<table>
-  <thead><tr><th>Đại từ</th><th>Être (thì, là, ở)</th><th>Avoir (có)</th></tr></thead>
-  <tbody>
-    <tr><td><b>Je / J'</b></td><td>je suis</td><td>j'ai</td></tr>
-    <tr><td><b>Tu</b></td><td>tu es</td><td>tu as</td></tr>
-    <tr><td><b>Il / Elle / On</b></td><td>il / elle est</td><td>il / elle a</td></tr>
-    <tr><td><b>Nous</b></td><td>nous sommes</td><td>nous avons</td></tr>
-    <tr><td><b>Vous</b></td><td>vous êtes</td><td>vous avez</td></tr>
-    <tr><td><b>Ils / Elles</b></td><td>ils / elles sont</td><td>ils / elles ont</td></tr>
-  </tbody>
-</table>
-<div class="rule-box"><b>💡 Lưu ý hay nhầm:</b> Nói tuổi trong tiếng Pháp dùng <b>avoir</b> (không dùng être). VD: <i>J'ai 25 ans.</i> (Tôi 25 tuổi).</div>`
-    }
-  ],
-  vocab: [
-    {"stt": 1, "fr": "bonjour", "vi": "xin chào (ban ngày)", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"},
-    {"stt": 2, "fr": "bonsoir", "vi": "chào buổi tối", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"},
-    {"stt": 3, "fr": "au revoir", "vi": "tạm biệt", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"},
-    {"stt": 4, "fr": "merci beaucoup", "vi": "cảm ơn rất nhiều", "bai": "Bài 01", "tag": ["lịch sự", "giao tiếp"], "date": "2026-12-03"},
-    {"stt": 5, "fr": "s'il vous plaît", "vi": "làm ơn / vui lòng", "bai": "Bài 01", "tag": ["lịch sự", "giao tiếp"], "date": "2026-12-03"},
-    {"stt": 6, "fr": "un appartement", "vi": "căn hộ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
-    {"stt": 7, "fr": "une maison", "vi": "ngôi nhà", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
-    {"stt": 8, "fr": "la cuisine", "vi": "nhà bếp / ẩm thực", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
-    {"stt": 9, "fr": "une chambre", "vi": "phòng ngủ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
-    {"stt": 10, "fr": "la fenêtre", "vi": "cửa sổ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"}
-  ]
-};
+/* ================= CONSTANTS & STATE ================= */
+const DEFAULT_JSON = "tu-vung-tieng-phap.json";
+const DRAFT_KEY = "fr_notebook_draft_v2";
+const ANKI_SRS_KEY = "fr_notebook_anki_srs_v2";
+const GH_CFG_KEY = "fr_notebook_gh_cfg_v2";
+const DAY_MS = 86400000;
+const MIN_MS = 60000;
 
 const CORE_COLS = [
-  { key: 'stt',  label: 'Số thứ tự',       width: '78px',  center: true,  placeholder: 'STT' },
-  { key: 'fr',   label: 'Từ tiếng Pháp',   width: '205px', center: false, placeholder: '+ Nhập từ tiếng Pháp…' },
-  { key: 'vi',   label: 'Nghĩa tiếng Việt',width: '225px', center: false, placeholder: 'Nghĩa tiếng Việt…' },
-  { key: 'bai',  label: 'Bài nào',         width: '115px', center: false, placeholder: 'Bài 01' },
-  { key: 'tag',  label: 'Tag gì',          width: '175px', center: false, placeholder: 'danh từ, giao tiếp' },
-  { key: 'date', label: 'Ngày tạo',        width: '118px', center: true,  placeholder: 'YYYY-MM-DD' }
+  { key: "stt",  label: "STT",        w: "58px",  center: true },
+  { key: "fr",   label: "Tiếng Pháp", w: "22%" },
+  { key: "vi",   label: "Nghĩa",      w: "28%" },
+  { key: "bai",  label: "Bài",        w: "105px", center: true },
+  { key: "tag",  label: "Tag",        w: "20%" },
+  { key: "date", label: "Ngày",       w: "102px", center: true }
 ];
 
-const FIELD_ALIASES = {
-  stt:  ['stt', 'so_thu_tu', 'số thứ tự', 'no', '#'],
-  fr:   ['fr', 'french', 'tu_tieng_phap', 'từ tiếng pháp', 'từ vựng', 'từ mới'],
-  vi:   ['vi', 'meaning', 'nghia_tieng_viet', 'nghĩa tiếng việt', 'nghĩa'],
-  bai:  ['bai', 'buoi', 'lesson', 'unit', 'bai_nao', 'bài nào', 'bài'],
-  tag:  ['tag', 'tags', 'tag_gi', 'tag gì', 'chu_de', 'chủ đề', 'nhãn'],
-  date: ['date', 'created', 'ngay_tao', 'ngày tạo', 'ngày']
+const SAMPLE_VOCAB = [
+  { stt: 1, fr: "bonjour", vi: "xin chào (ban ngày)", bai: "Bài 01", tag: ["chào hỏi", "giao tiếp"], date: "2026-12-03" },
+  { stt: 2, fr: "merci beaucoup", vi: "cảm ơn rất nhiều", bai: "Bài 01", tag: ["lịch sự", "giao tiếp"], date: "2026-12-03" },
+  { stt: 3, fr: "un appartement", vi: "căn hộ", bai: "Bài 02", tag: ["danh từ", "nhà cửa"], date: "2026-12-04" },
+  { stt: 4, fr: "manger", vi: "ăn", bai: "Bài 03", tag: ["động từ", "ẩm thực"], date: "2026-12-04" },
+  { stt: 5, fr: "l'eau", vi: "nước", bai: "Bài 03", tag: ["danh từ", "ẩm thực"], date: "2026-12-05" }
+];
+
+const state = {
+  view: "vocab", // 'grammar' | 'vocab' | 'anki'
+  fileName: DEFAULT_JSON,
+  isArrayFile: true, // giữ nguyên định dạng mảng nếu file gốc là JSON từ mới dạng mảng
+  vocab: [],
+  customCols: [], // [{ key, label }]
+  grammar: [],
+  activeDocId: null,
+  selectedIds: new Set(),
+  sort: { key: "stt", dir: 1 },
+  editing: null,
+  // File/Sync handles
+  mode: "local", // 'local' | 'dir' | 'github'
+  dirFiles: [],
+  ghCfg: null,
+  ghFiles: [],
+  ghSha: null,
+  // Anki SRS & session
+  srs: {},
+  anki: {
+    active: false,
+    cram: false,
+    queue: [],
+    current: null,
+    flipped: false,
+    speed: 1.0
+  }
 };
-const KNOWN_ALIASES = new Set(Object.values(FIELD_ALIASES).flat());
 
-const GRAMMAR_KEYS = ['grammar', 'ngu_phap', 'lessons', 'docs', 'notes'];
-const VOCAB_KEYS   = ['vocab', 'vocabulary', 'tu_vung', 'words', 'items', 'data'];
+/* ================= HELPERS ================= */
+const $ = id => document.getElementById(id);
+const todayISO = () => new Date().toISOString().slice(0, 10);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const norm = s => String(s || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+const parseTags = v => Array.isArray(v) ? v.map(x => String(x).trim()).filter(Boolean)
+  : String(v || "").split(/[,;]/).map(x => x.trim()).filter(Boolean);
+const slugKey = s => norm(s).replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || ("col_" + uid().slice(0,4));
+const cardKey = row => norm(row.fr) || row._id;
 
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-
-/* ---------- Trạng thái ứng dụng ---------- */
-let activeView = 'grammar'; // 'grammar' (Chính) | 'vocab' (Phụ)
-let rawWrapperKey = null;
-let rawGrammarKey = 'grammar';
-let rawRootMeta = {};
-let customCols = [];
-let rows = [];          // Bảng từ vựng (Phụ)
-let grammarDocs = [];   // Danh sách trang ngữ pháp (Chính)
-let activeDocId = null;
-let gFilter = { q: '', status: '' };
-let savedSelectionRange = null;
-
-// Nguồn dữ liệu: 'gh' | 'dir' | 'web' | 'local' | 'embedded'
-let sourceMode = 'embedded';
-let scannedFiles = [];
-let activeFilePath = DEFAULT_JSON_FILE;
-
-// Local File System state
-let dirHandle = null;
-let pendingDirHandle = null;
-let activeFileHandle = null;
-let lastKnownModified = 0;
-
-// GitHub API state
-let ghCfg = { owner: '', repo: '', branch: '', token: '', rememberToken: false };
-let ghFileShas = {};
-let ghWriteQueue = Promise.resolve();
-let ghReadOnlyBaseJson = null;
-
-let isWriting = false;
-let saveTimer = null;
-let pendingCommitMsg = '';
-let editingCell = null;
-let committingCell = false;
-let parsedAiPlan = null;
-let aiTarget = 'grammar';
 let toastTimer = null;
-let lastHighlightId = null;
-
-let sortState = { col: null, dir: 1 };
-let filterState = { q: '', bai: '', tag: '', date: '' };
-
-/* =====================================================================
-   TIỆN ÍCH CHUNG
-   ===================================================================== */
-function todayISO() {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-function escHtml(s) {
-  return String(s ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[c]));
-}
-
-function normStr(s) {
-  return String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-}
-
-function slugKey(label) {
-  return String(label || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/[^a-z0-9]+/g, '_')
-    .replace(/^_+|_+$/g, '') || 'cot_moi';
-}
-
-function parseTags(v) {
-  if (Array.isArray(v)) return v.map(x => String(x || '').trim()).filter(Boolean);
-  if (typeof v === 'string') return v.split(/[,;]+/).map(x => x.trim()).filter(Boolean);
-  return [];
-}
-
-function uid(prefix = 'id') {
-  return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
-}
-
-function stripHtml(html) {
-  const tmp = document.createElement('div');
-  tmp.innerHTML = html || '';
-  return (tmp.textContent || tmp.innerText || '').replace(/\s+/g, ' ').trim();
-}
-
-function countWords(text) {
-  const t = String(text || '').trim();
-  return t ? t.split(/\s+/).length : 0;
-}
-
-function setSync(state, text) {
-  const pill = $('#syncPill');
-  pill.className = 'sync-pill' + (state ? ' ' + state : '');
-  $('#syncTxt').textContent = text;
-}
-
-function showNotice(text, opts = {}) {
-  const bar = $('#noticeBar');
-  if (!text) {
-    bar.hidden = true;
-    return;
+function showToast(msg, actionLabel, actionFn) {
+  $("toastMsg").textContent = msg;
+  const btn = $("toastAction");
+  if (actionLabel && actionFn) {
+    btn.textContent = actionLabel;
+    btn.hidden = false;
+    btn.onclick = () => { actionFn(); $("toast").classList.remove("on"); };
+  } else {
+    btn.hidden = true;
   }
-  $('#noticeText').innerHTML = text;
-  $('#btnNoticeGh').hidden = !opts.showGh;
-  $('#btnReconnectDir').hidden = !opts.showReconnect;
-  $('#btnResetGithub').hidden = !opts.showReset;
-  bar.hidden = false;
-}
-
-function showToast(msg, opts = {}) {
-  const el = $('#toast');
+  $("toast").classList.add("on");
   clearTimeout(toastTimer);
-  el.innerHTML = '';
-  const span = document.createElement('span');
-  span.textContent = msg;
-  el.appendChild(span);
-  if (opts.undo) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = 'Hoàn tác';
-    btn.onclick = () => {
-      el.classList.remove('on');
-      opts.undo();
-    };
-    el.appendChild(btn);
-  }
-  el.classList.add('on');
-  toastTimer = setTimeout(() => el.classList.remove('on'), opts.duration || (opts.undo ? 5000 : 2800));
+  toastTimer = setTimeout(() => $("toast").classList.remove("on"), actionFn ? 5500 : 2800);
 }
 
-function speakFrench(text) {
-  const clean = String(text || '').trim();
-  if (!clean) {
-    showToast('Hãy bôi đen đoạn tiếng Pháp cần đọc');
-    return;
-  }
-  if (!('speechSynthesis' in window)) {
-    showToast('Trình duyệt này chưa hỗ trợ đọc phát âm');
-    return;
-  }
-  try {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(clean);
-    u.lang = 'fr-FR';
-    u.rate = 0.92;
-    const voices = window.speechSynthesis.getVoices();
-    const frVoice = voices.find(v => /^fr(-|_|$)/i.test(v.lang));
-    if (frVoice) u.voice = frVoice;
-    window.speechSynthesis.speak(u);
-  } catch {
-    showToast('Không thể phát âm trên trình duyệt này');
-  }
+function setSync(type, text) {
+  const el = $("syncMini");
+  el.className = "sync-mini " + type;
+  $("syncTxt").textContent = text;
 }
 
-async function copyText(text) {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch {}
-    ta.remove();
-    return ok;
-  }
+function speakFr(text, rate = 1.0) {
+  if (!text || !("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(String(text));
+  u.lang = "fr-FR";
+  u.rate = rate;
+  window.speechSynthesis.speak(u);
 }
 
-function b64EncodeUnicode(str) {
-  const bytes = new TextEncoder().encode(str);
-  let bin = '';
-  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-  return btoa(bin);
-}
-
-function b64DecodeUnicode(b64) {
-  const bin = atob(String(b64 || '').replace(/\s/g, ''));
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return new TextDecoder('utf-8').decode(bytes);
-}
-
-/* =====================================================================
-   LƯU TRỮ CỤC BỘ (LOCALSTORAGE + INDEXEDDB)
-   ===================================================================== */
-function getSavedColLabels() {
-  try { return JSON.parse(localStorage.getItem(COL_LABELS_KEY) || '{}'); } catch { return {}; }
-}
-function saveColLabel(key, label) {
-  const map = getSavedColLabels();
-  map[key] = label;
-  try { localStorage.setItem(COL_LABELS_KEY, JSON.stringify(map)); } catch {}
-}
-function getColLabel(key) {
-  return getSavedColLabels()[key] || key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-}
-
-function draftStorageKey(path = activeFilePath) {
-  const prefix = sourceMode === 'gh' && ghCfg.owner && ghCfg.repo
-    ? `gh:${ghCfg.owner}/${ghCfg.repo}:`
-    : `${sourceMode}:`;
-  return DRAFT_KEY_PREFIX + prefix + (path || DEFAULT_JSON_FILE);
-}
-function saveDraftLocal(jsonStr, path = activeFilePath) {
-  try { localStorage.setItem(draftStorageKey(path), jsonStr); } catch {}
-}
-function loadDraftLocal(path = activeFilePath) {
-  try { return localStorage.getItem(draftStorageKey(path)); } catch { return null; }
-}
-function clearDraftLocal(path = activeFilePath) {
-  try { localStorage.removeItem(draftStorageKey(path)); } catch {}
-}
-
-function loadSavedGhCfg() {
-  try {
-    const base = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
-    const tokLocal = localStorage.getItem(GH_TOK_KEY) || '';
-    const tokSess = sessionStorage.getItem(GH_TOK_KEY) || '';
-    ghCfg = {
-      owner: base.owner || '',
-      repo: base.repo || '',
-      branch: base.branch || '',
-      token: tokLocal || tokSess || '',
-      rememberToken: !!tokLocal
-    };
-  } catch {}
-}
-
-function saveGhCfg() {
-  try {
-    localStorage.setItem(GH_CFG_KEY, JSON.stringify({
-      owner: ghCfg.owner,
-      repo: ghCfg.repo,
-      branch: ghCfg.branch
-    }));
-    if (ghCfg.token) {
-      if (ghCfg.rememberToken) {
-        localStorage.setItem(GH_TOK_KEY, ghCfg.token);
-        sessionStorage.removeItem(GH_TOK_KEY);
-      } else {
-        sessionStorage.setItem(GH_TOK_KEY, ghCfg.token);
-        localStorage.removeItem(GH_TOK_KEY);
-      }
-    } else {
-      localStorage.removeItem(GH_TOK_KEY);
-      sessionStorage.removeItem(GH_TOK_KEY);
-    }
-  } catch {}
-}
-
-function clearGhCfg() {
-  ghCfg = { owner: '', repo: '', branch: '', token: '', rememberToken: false };
-  try {
-    localStorage.removeItem(GH_CFG_KEY);
-    localStorage.removeItem(GH_TOK_KEY);
-    sessionStorage.removeItem(GH_TOK_KEY);
-  } catch {}
-}
-
-function openHandleDb() {
-  return new Promise((resolve, reject) => {
-    if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
-    const req = indexedDB.open(IDB_NAME, 1);
-    req.onupgradeneeded = () => {
-      if (!req.result.objectStoreNames.contains(IDB_STORE)) {
-        req.result.createObjectStore(IDB_STORE);
-      }
-    };
-    req.onsuccess = () => resolve(req.result);
-    req.onerror = () => reject(req.error);
-  });
-}
-
-async function idbSetHandle(key, val) {
-  try {
-    const db = await openHandleDb();
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction(IDB_STORE, 'readwrite');
-      tx.objectStore(IDB_STORE).put(val, key);
-      tx.oncomplete = resolve;
-      tx.onerror = () => reject(tx.error);
-    });
-  } catch {}
-}
-
-async function idbGetHandle(key) {
-  try {
-    const db = await openHandleDb();
-    return await new Promise((resolve, reject) => {
-      const tx = db.transaction(IDB_STORE, 'readonly');
-      const req = tx.objectStore(IDB_STORE).get(key);
-      req.onsuccess = () => resolve(req.result || null);
-      req.onerror = () => reject(req.error);
-    });
-  } catch {
-    return null;
-  }
-}
-
-/* =====================================================================
-   CHUẨN HOÁ & XUẤT DỮ LIỆU JSON (HỖ TRỢ NGỮ PHÁP + TỪ VỰNG)
-   ===================================================================== */
-function getAllCols() {
-  return [
-    ...CORE_COLS,
-    ...customCols.map(k => ({
-      key: k,
-      label: getColLabel(k),
-      width: '160px',
-      center: false,
-      placeholder: getColLabel(k) + '…',
-      custom: true
-    }))
-  ];
-}
-
-function normalizeRow(raw, idx) {
-  const src = (raw && typeof raw === 'object') ? raw : {};
-  const mapLower = {};
-  for (const [k, v] of Object.entries(src)) {
-    mapLower[k.toLowerCase().trim()] = v;
-  }
-  const pick = field => {
-    for (const alias of FIELD_ALIASES[field]) {
-      if (mapLower[alias] !== undefined && mapLower[alias] !== null) return mapLower[alias];
-    }
-    return '';
-  };
-
-  const sttRaw = pick('stt');
-  const sttNum = Number(sttRaw);
+/* ================= DATA NORMALIZATION & SERIALIZATION ================= */
+function normalizeVocabRow(raw, idx) {
   const row = {
-    _id: src._id || uid('v'),
-    stt: Number.isFinite(sttNum) && sttNum > 0 ? sttNum : (idx + 1),
-    fr: String(pick('fr') || '').trim(),
-    vi: String(pick('vi') || '').trim(),
-    bai: String(pick('bai') || '').trim(),
-    tag: parseTags(pick('tag')),
-    date: String(pick('date') || '').trim() || todayISO()
+    _id: raw._id || uid(),
+    stt: Number(raw.stt) || (idx + 1),
+    fr: String(raw.fr ?? raw.french ?? raw.word ?? raw.term ?? "").trim(),
+    vi: String(raw.vi ?? raw.nghia ?? raw.meaning ?? raw.vn ?? "").trim(),
+    bai: String(raw.bai ?? raw.lesson ?? raw.unit ?? "").trim(),
+    tag: parseTags(raw.tag ?? raw.tags ?? raw.topic),
+    date: String(raw.date ?? raw.created ?? todayISO()).trim()
   };
-
-  for (const [k, v] of Object.entries(src)) {
-    if (k === '_id') continue;
-    if (KNOWN_ALIASES.has(k.toLowerCase().trim())) continue;
-    row[k] = v == null ? '' : (Array.isArray(v) ? v.join(', ') : String(v));
+  const ignored = new Set(["_id","stt","fr","french","word","term","vi","nghia","meaning","vn","bai","lesson","unit","tag","tags","topic","date","created"]);
+  for (const [k, v] of Object.entries(raw)) {
+    if (!ignored.has(k) && v !== undefined) {
+      row[k] = v;
+      if (!state.customCols.some(c => c.key === k)) {
+        state.customCols.push({ key: k, label: k.replace(/_/g, " ") });
+      }
+    }
   }
   return row;
 }
 
 function normalizeGrammarDoc(raw, idx) {
-  const src = (raw && typeof raw === 'object') ? raw : {};
-  const st = ['todo', 'learning', 'mastered'].includes(src.status) ? src.status : 'todo';
-  let html = '';
-  if (typeof src.html === 'string') html = src.html;
-  else if (typeof src.content === 'string') html = src.content;
-  else if (typeof src.body === 'string') html = src.body;
-  else if (typeof src.text === 'string') html = markdownToHtml(src.text);
-
   return {
-    id: String(src.id || uid('g')),
-    bai: String(src.bai || src.lesson || `Bài ${String(idx + 1).padStart(2, '0')}`).trim(),
-    title: String(src.title || src.name || 'Bài ngữ pháp chưa đặt tên').trim(),
-    status: st,
-    date: String(src.date || todayISO()).trim(),
-    tag: parseTags(src.tag || src.tags),
-    html
+    id: raw.id || uid(),
+    title: String(raw.title || `Bài ngữ pháp ${idx + 1}`),
+    bai: String(raw.bai || ""),
+    status: ["todo","learning","mastered"].includes(raw.status) ? raw.status : "todo",
+    date: String(raw.date || todayISO()),
+    tag: parseTags(raw.tag),
+    html: String(raw.html || raw.content || "")
   };
 }
 
-function loadDataset(parsed) {
-  rawWrapperKey = null;
-  rawGrammarKey = 'grammar';
-  rawRootMeta = {};
-  customCols = [];
-  rows = [];
-  grammarDocs = [];
+function loadDataset(data, fileName) {
+  state.fileName = fileName || state.fileName || DEFAULT_JSON;
+  state.customCols = [];
+  state.selectedIds.clear();
 
-  let rawVocab = [];
-  let rawGrammar = [];
-
-  if (Array.isArray(parsed)) {
-    // Kiểm tra mảng bài ngữ pháp hay mảng từ vựng
-    const isGrammarArr = parsed.length > 0 && parsed.every(x => x && typeof x === 'object' && ('html' in x || 'content' in x) && !('fr' in x));
-    if (isGrammarArr) {
-      rawGrammar = parsed;
-      rawWrapperKey = 'vocab';
-    } else {
-      rawVocab = parsed;
-      rawWrapperKey = null;
-    }
-  } else if (parsed && typeof parsed === 'object') {
-    for (const k of GRAMMAR_KEYS) {
-      if (Array.isArray(parsed[k])) {
-        rawGrammar = parsed[k];
-        rawGrammarKey = k;
-        break;
-      }
-    }
-    for (const k of VOCAB_KEYS) {
-      if (Array.isArray(parsed[k])) {
-        rawVocab = parsed[k];
-        rawWrapperKey = k;
-        break;
-      }
-    }
-    for (const [k, v] of Object.entries(parsed)) {
-      if (k !== rawGrammarKey && k !== rawWrapperKey) {
-        rawRootMeta[k] = v;
-      }
-    }
-    if (!rawWrapperKey) rawWrapperKey = 'vocab';
-  }
-
-  grammarDocs = rawGrammar.map((d, i) => normalizeGrammarDoc(d, i));
-  rows = rawVocab.map((r, i) => normalizeRow(r, i));
-
-  // Thu thập các cột tuỳ biến từ tất cả dòng từ vựng
-  const coreKeys = new Set(CORE_COLS.map(c => c.key));
-  const extraSet = new Set();
-  for (const r of rows) {
-    for (const k of Object.keys(r)) {
-      if (k === '_id' || coreKeys.has(k)) continue;
-      extraSet.add(k);
+  if (Array.isArray(data)) {
+    state.isArrayFile = true;
+    state.vocab = data.map((r, i) => normalizeVocabRow(r, i));
+  } else if (data && typeof data === "object") {
+    state.isArrayFile = false;
+    const vArr = Array.isArray(data.vocab) ? data.vocab : (Array.isArray(data.words) ? data.words : (Array.isArray(data.cards) ? data.cards : []));
+    const gArr = Array.isArray(data.grammar) ? data.grammar : (Array.isArray(data.docs) ? data.docs : []);
+    state.vocab = vArr.map((r, i) => normalizeVocabRow(r, i));
+    if (gArr.length) state.grammar = gArr.map((d, i) => normalizeGrammarDoc(d, i));
+    if (Array.isArray(data.customCols)) {
+      data.customCols.forEach(c => {
+        if (c && c.key && !state.customCols.some(x => x.key === c.key)) state.customCols.push(c);
+      });
     }
   }
-  customCols = [...extraSet];
-
-  if (!grammarDocs.find(d => d.id === activeDocId)) {
-    activeDocId = grammarDocs[0] ? grammarDocs[0].id : null;
-  }
-
+  if (!state.activeDocId && state.grammar.length) state.activeDocId = state.grammar[0].id;
+  saveDraft();
   renderAll();
 }
 
 function serializeDataset() {
-  const cleanVocab = rows.map(r => {
+  const cleanVocab = state.vocab.map((r, idx) => {
     const out = {
-      stt: Number(r.stt) || 0,
-      fr: r.fr || '',
-      vi: r.vi || '',
-      bai: r.bai || '',
+      stt: Number(r.stt) || (idx + 1),
+      fr: r.fr || "",
+      vi: r.vi || "",
+      bai: r.bai || "",
       tag: Array.isArray(r.tag) ? r.tag : parseTags(r.tag),
-      date: r.date || ''
+      date: r.date || todayISO()
     };
-    for (const k of customCols) {
-      out[k] = r[k] ?? '';
-    }
+    state.customCols.forEach(c => {
+      if (r[c.key] !== undefined && r[c.key] !== "") out[c.key] = r[c.key];
+    });
     return out;
   });
 
-  const cleanGrammar = grammarDocs.map(d => ({
-    id: d.id,
-    bai: (d.bai || '').trim(),
-    title: (d.title || '').trim() || 'Bài ngữ pháp chưa đặt tên',
-    status: ['todo', 'learning', 'mastered'].includes(d.status) ? d.status : 'todo',
-    date: (d.date || '').trim() || todayISO(),
-    tag: Array.isArray(d.tag) ? d.tag : parseTags(d.tag),
-    html: d.html || ''
-  }));
-
-  // Nếu file gốc chỉ là mảng từ vựng thuần và chưa có bài ngữ pháp nào thì giữ nguyên dạng mảng
-  if (rawWrapperKey === null && cleanGrammar.length === 0 && Object.keys(rawRootMeta).length === 0) {
-    return JSON.stringify(cleanVocab, null, 2);
+  // Giữ nguyên định dạng mảng JSON từ mới nếu không có trang ngữ pháp
+  if (state.isArrayFile && state.grammar.length === 0) {
+    return cleanVocab;
   }
-
-  const out = { ...rawRootMeta };
-  if (!out.schema) out.schema = 'so-hoc-tieng-phap-v2';
-  out[rawGrammarKey || 'grammar'] = cleanGrammar;
-  out[rawWrapperKey || 'vocab'] = cleanVocab;
-  return JSON.stringify(out, null, 2);
-}
-
-/* =====================================================================
-   CHUYỂN ĐỔI GIAO DIỆN (NGỮ PHÁP <-> TỪ VỰNG)
-   ===================================================================== */
-function switchView(view) {
-  activeView = view === 'vocab' ? 'vocab' : 'grammar';
-  const isGrammar = activeView === 'grammar';
-
-  $('#grammarView').hidden = !isGrammar;
-  $('#vocabView').hidden = isGrammar;
-  document.body.classList.toggle('grammar-mode', isGrammar);
-
-  $('#tabGrammar').classList.toggle('active', isGrammar);
-  $('#tabGrammar').setAttribute('aria-selected', String(isGrammar));
-  $('#tabVocab').classList.toggle('active', !isGrammar);
-  $('#tabVocab').setAttribute('aria-selected', String(!isGrammar));
-
-  if (!isGrammar) renderTable();
-  else renderGrammarWorkspace();
-}
-
-function updateTabCounts() {
-  $('#cntGrammar').textContent = grammarDocs.length;
-  $('#cntVocab').textContent = rows.length;
-}
-
-function renderAll() {
-  updateTabCounts();
-  renderGrammarProgress();
-  renderGrammarList();
-  renderGrammarWorkspace();
-  renderFilterOptions();
-  renderTable();
-  updateFileHint();
-}
-
-/* =====================================================================
-   PHẦN 1: GIAO DIỆN NGỮ PHÁP KIỂU WORD
-   ===================================================================== */
-function getActiveDoc() {
-  return grammarDocs.find(d => d.id === activeDocId) || null;
-}
-
-function renderGrammarProgress() {
-  const total = grammarDocs.length;
-  const done = grammarDocs.filter(d => d.status === 'mastered').length;
-  const learn = grammarDocs.filter(d => d.status === 'learning').length;
-  const todo = total - done - learn;
-  const pct = total ? Math.round((done / total) * 100) : 0;
-
-  $('#progPct').textContent = `${pct}%`;
-  $('#progDoneBar').style.width = total ? `${(done / total) * 100}%` : '0%';
-  $('#progLearnBar').style.width = total ? `${(learn / total) * 100}%` : '0%';
-  $('#cntDone').textContent = done;
-  $('#cntLearn').textContent = learn;
-  $('#cntTodo').textContent = todo;
-}
-
-function getFilteredGrammarDocs() {
-  const q = normStr(gFilter.q.trim());
-  const st = gFilter.status;
-  return grammarDocs.filter(d => {
-    if (st && d.status !== st) return false;
-    if (q) {
-      const hay = normStr([d.bai, d.title, (d.tag || []).join(' '), stripHtml(d.html)].join(' '));
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-}
-
-function statusDotClass(st) {
-  if (st === 'mastered') return 'dot-done';
-  if (st === 'learning') return 'dot-learn';
-  return 'dot-todo';
-}
-
-function renderGrammarList() {
-  const listEl = $('#docList');
-  const docs = getFilteredGrammarDocs();
-  listEl.innerHTML = '';
-
-  if (!docs.length) {
-    const empty = document.createElement('div');
-    empty.style.cssText = 'padding:18px 12px;text-align:center;color:var(--mute);font-size:12.5px;';
-    empty.textContent = grammarDocs.length ? 'Không tìm thấy bài phù hợp.' : 'Chưa có bài ngữ pháp nào.';
-    listEl.appendChild(empty);
-    return;
-  }
-
-  for (const doc of docs) {
-    const item = document.createElement('div');
-    item.className = 'doc-item' + (doc.id === activeDocId ? ' active' : '');
-    item.dataset.id = doc.id;
-
-    const preview = stripHtml(doc.html).slice(0, 56) || 'Trang trống…';
-    item.innerHTML = `
-      <div class="doc-item-top">
-        <span class="dot-sm ${statusDotClass(doc.status)}" style="margin-right:0;flex-shrink:0"></span>
-        ${doc.bai ? `<span class="doc-item-bai">${escHtml(doc.bai)}</span>` : ''}
-        <span class="doc-item-title">${escHtml(doc.title || 'Chưa đặt tên')}</span>
-      </div>
-      <div class="doc-item-sub">
-        <span>${escHtml(preview)}</span>
-        <span class="mono">${escHtml(doc.date || '')}</span>
-      </div>
-      <button type="button" class="doc-del-btn" title="Xoá bài ngữ pháp này">×</button>
-    `;
-
-    item.addEventListener('click', e => {
-      if (e.target.closest('.doc-del-btn')) return;
-      activeDocId = doc.id;
-      renderGrammarList();
-      renderGrammarWorkspace();
-      if (window.innerWidth <= 900) $('#wordSidebar').classList.add('collapsed');
-    });
-
-    item.querySelector('.doc-del-btn').addEventListener('click', e => {
-      e.stopPropagation();
-      deleteGrammarDoc(doc.id);
-    });
-
-    listEl.appendChild(item);
-  }
-}
-
-function renderGrammarWorkspace() {
-  const doc = getActiveDoc();
-  const page = $('#wordPage');
-  const empty = $('#emptyDocState');
-
-  if (!doc) {
-    page.hidden = true;
-    empty.hidden = false;
-    $('#wordStatLeft').textContent = 'Chưa chọn trang ngữ pháp';
-    return;
-  }
-
-  page.hidden = false;
-  empty.hidden = true;
-
-  if ($('#docTitle').value !== (doc.title || '')) $('#docTitle').value = doc.title || '';
-  if ($('#docBai').value !== (doc.bai || '')) $('#docBai').value = doc.bai || '';
-  $('#docStatus').value = doc.status || 'todo';
-  $('#docStatus').className = 'status-select ' + (doc.status || 'todo');
-  if ($('#docDate').value !== (doc.date || '')) $('#docDate').value = doc.date || '';
-  const tagStr = (doc.tag || []).join(', ');
-  if ($('#docTag').value !== tagStr) $('#docTag').value = tagStr;
-
-  const editor = $('#docEditor');
-  if (editor.innerHTML !== (doc.html || '')) {
-    editor.innerHTML = doc.html || '';
-  }
-  updateWordStats();
-}
-
-function updateWordStats() {
-  const doc = getActiveDoc();
-  if (!doc) {
-    $('#wordStatLeft').textContent = 'Trang ngữ pháp · 0 từ';
-    return;
-  }
-  const text = stripHtml($('#docEditor').innerHTML);
-  const wc = countWords(text);
-  const idx = grammarDocs.findIndex(d => d.id === doc.id) + 1;
-  $('#wordStatLeft').textContent = `Bài ${idx}/${grammarDocs.length} · ${wc} từ · ${text.length} ký tự`;
-}
-
-function createNewGrammarDoc(preset = {}) {
-  const nextNum = grammarDocs.length + 1;
-  const doc = {
-    id: uid('g'),
-    bai: preset.bai || `Bài ${String(nextNum).padStart(2, '0')}`,
-    title: preset.title || `Bài ngữ pháp ${nextNum}`,
-    status: preset.status || 'learning',
-    date: preset.date || todayISO(),
-    tag: Array.isArray(preset.tag) ? preset.tag : parseTags(preset.tag),
-    html: preset.html || '<h2>1. Kiến thức trọng tâm</h2><p>Ghi chú nội dung bài học tại đây…</p>'
+  return {
+    vocab: cleanVocab,
+    grammar: state.grammar
   };
-  grammarDocs.push(doc);
-  activeDocId = doc.id;
-  gFilter = { q: '', status: '' };
-  $('#gSearch').value = '';
-  $('#gFilterStatus').value = '';
-
-  updateTabCounts();
-  renderGrammarProgress();
-  renderGrammarList();
-  renderGrammarWorkspace();
-  scheduleSave(`Thêm bài ngữ pháp: ${doc.title}`);
-
-  setTimeout(() => {
-    const ti = $('#docTitle');
-    ti.focus();
-    ti.select();
-  }, 30);
 }
 
-function deleteGrammarDoc(id) {
-  const idx = grammarDocs.findIndex(d => d.id === id);
-  if (idx < 0) return;
-  const [removed] = grammarDocs.splice(idx, 1);
-  if (activeDocId === id) {
-    activeDocId = grammarDocs[idx] ? grammarDocs[idx].id : (grammarDocs[idx - 1] ? grammarDocs[idx - 1].id : null);
-  }
-  updateTabCounts();
-  renderGrammarProgress();
-  renderGrammarList();
-  renderGrammarWorkspace();
-  scheduleSave(`Xoá bài ngữ pháp: ${removed.title}`);
-
-  showToast(`Đã xoá "${removed.title}"`, {
-    undo: () => {
-      grammarDocs.splice(idx, 0, removed);
-      activeDocId = removed.id;
-      updateTabCounts();
-      renderGrammarProgress();
-      renderGrammarList();
-      renderGrammarWorkspace();
-      scheduleSave(`Khôi phục bài ngữ pháp: ${removed.title}`);
-    }
-  });
-}
-
-/* ---------- Thanh công cụ định dạng kiểu Word ---------- */
-function saveEditorSelection() {
-  const sel = window.getSelection();
-  if (!sel || !sel.rangeCount) return;
-  const range = sel.getRangeAt(0);
-  if ($('#docEditor').contains(range.commonAncestorContainer)) {
-    savedSelectionRange = range.cloneRange();
-  }
-}
-
-function restoreEditorSelection() {
-  const editor = $('#docEditor');
-  editor.focus();
-  if (savedSelectionRange && editor.contains(savedSelectionRange.commonAncestorContainer)) {
-    const sel = window.getSelection();
-    sel.removeAllRanges();
-    sel.addRange(savedSelectionRange);
-  }
-}
-
-function execWordCmd(cmd, value = null) {
-  if (!getActiveDoc()) return;
-  restoreEditorSelection();
-  try {
-    document.execCommand(cmd, false, value);
-  } catch {}
-  syncEditorToDoc();
-  updateRibbonActiveState();
-}
-
-function insertHtmlAtCursor(html) {
-  if (!getActiveDoc()) return;
-  restoreEditorSelection();
-  try {
-    document.execCommand('insertHTML', false, html);
-  } catch {
-    $('#docEditor').insertAdjacentHTML('beforeend', html);
-  }
-  syncEditorToDoc();
-}
-
-function updateRibbonActiveState() {
-  const editor = $('#docEditor');
-  const sel = window.getSelection();
-  if (!sel || !sel.rangeCount || !editor.contains(sel.anchorNode)) return;
-  for (const cmd of ['bold', 'italic', 'underline', 'strikeThrough', 'insertUnorderedList', 'insertOrderedList']) {
-    const btn = $(`.ribbon-btn[data-cmd="${cmd}"]`);
-    if (btn) {
-      let active = false;
-      try { active = document.queryCommandState(cmd); } catch {}
-      btn.classList.toggle('active', active);
-    }
-  }
-  try {
-    const block = String(document.queryCommandValue('formatBlock') || 'P').toUpperCase().replace(/[<>]/g, '');
-    if (['P', 'H1', 'H2', 'H3', 'BLOCKQUOTE'].includes(block)) {
-      $('#fmtBlock').value = block;
-    } else {
-      $('#fmtBlock').value = 'P';
-    }
-  } catch {}
-}
-
-function syncEditorToDoc() {
-  const doc = getActiveDoc();
-  if (!doc) return;
-  doc.html = $('#docEditor').innerHTML;
-  updateWordStats();
-  // Cập nhật dòng xem trước trong danh sách trái mà không làm gián đoạn gõ
-  const item = $(`.doc-item[data-id="${CSS.escape(doc.id)}"] .doc-item-sub span:first-child`);
-  if (item) item.textContent = stripHtml(doc.html).slice(0, 56) || 'Trang trống…';
-  scheduleSave(`Cập nhật ngữ pháp: ${doc.title}`);
-}
-
-/* =====================================================================
-   PHẦN 2: BẢNG TỪ VỰNG (PHẦN PHỤ)
-   ===================================================================== */
-function renderFilterOptions() {
-  const fillSelect = (selId, values, defaultLabel, curVal) => {
-    const el = $(selId);
-    el.innerHTML = `<option value="">${defaultLabel}</option>`;
-    for (const v of values) {
-      const opt = document.createElement('option');
-      opt.value = v;
-      opt.textContent = v;
-      el.appendChild(opt);
-    }
-    el.value = values.includes(curVal) ? curVal : '';
-  };
-
-  const bais = [...new Set(rows.map(r => r.bai).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi', { numeric: true }));
-  const tags = [...new Set(rows.flatMap(r => r.tag || []).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
-  const dates = [...new Set(rows.map(r => r.date).filter(Boolean))].sort().reverse();
-
-  fillSelect('#fBai', bais, 'Tất cả bài', filterState.bai);
-  fillSelect('#fTag', tags, 'Tất cả tag', filterState.tag);
-  fillSelect('#fDate', dates, 'Tất cả ngày tạo', filterState.date);
-  filterState.bai = $('#fBai').value;
-  filterState.tag = $('#fTag').value;
-  filterState.date = $('#fDate').value;
-
-  const hasFilter = !!(filterState.q || filterState.bai || filterState.tag || filterState.date);
-  $('#btnClearFilter').hidden = !hasFilter;
-}
-
-function getVisibleRows() {
-  const q = normStr(filterState.q.trim());
-  const cols = getAllCols();
-
-  let list = rows.filter(r => {
-    if (filterState.bai && r.bai !== filterState.bai) return false;
-    if (filterState.tag && !(r.tag || []).includes(filterState.tag)) return false;
-    if (filterState.date && r.date !== filterState.date) return false;
-    if (q) {
-      const hay = normStr(cols.map(c => Array.isArray(r[c.key]) ? r[c.key].join(' ') : String(r[c.key] ?? '')).join(' '));
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  if (sortState.col) {
-    const k = sortState.col;
-    const dir = sortState.dir;
-    list = [...list].sort((a, b) => {
-      if (k === 'stt') return ((Number(a.stt) || 0) - (Number(b.stt) || 0)) * dir;
-      const va = Array.isArray(a[k]) ? a[k].join(', ') : String(a[k] ?? '');
-      const vb = Array.isArray(b[k]) ? b[k].join(', ') : String(b[k] ?? '');
-      return va.localeCompare(vb, 'vi', { numeric: true, sensitivity: 'base' }) * dir;
-    });
-  }
-  return list;
-}
-
-function renderTable() {
-  const cols = getAllCols();
-  const visible = getVisibleRows();
-
-  $('#rowCount').textContent = visible.length === rows.length
-    ? `${rows.length} từ`
-    : `${visible.length} / ${rows.length} từ`;
-
-  // Colgroup
-  const cg = $('#colgroup');
-  cg.innerHTML = cols.map(c => `<col style="width:${c.width}">`).join('') + '<col style="width:44px">';
-
-  // Thead
-  const thead = $('#thead');
-  const trHead = document.createElement('tr');
-  for (const c of cols) {
-    const th = document.createElement('th');
-    if (c.center) th.classList.add('center');
-    const arrow = sortState.col === c.key ? (sortState.dir === 1 ? ' ▲' : ' ▼') : '';
-    th.innerHTML = `
-      <div class="th-inner${c.center ? ' center' : ''}">
-        <span class="th-label">${escHtml(c.label)}${arrow}</span>
-        ${c.custom ? `<button type="button" class="col-del-btn" data-col="${escHtml(c.key)}" title="Xoá cột ${escHtml(c.label)}">×</button>` : ''}
-      </div>
-    `;
-    th.addEventListener('click', e => {
-      if (e.target.closest('.col-del-btn')) return;
-      if (sortState.col === c.key) sortState.dir *= -1;
-      else { sortState.col = c.key; sortState.dir = 1; }
-      renderTable();
-    });
-    const delColBtn = th.querySelector('.col-del-btn');
-    if (delColBtn) {
-      delColBtn.addEventListener('click', e => {
-        e.stopPropagation();
-        deleteCustomColumn(c.key);
-      });
-    }
-    trHead.appendChild(th);
-  }
-  const thAdd = document.createElement('th');
-  thAdd.innerHTML = '<button type="button" class="th-add-btn" title="Thêm cột mới">+</button>';
-  thAdd.querySelector('.th-add-btn').addEventListener('click', openAddColDialog);
-  trHead.appendChild(thAdd);
-  thead.innerHTML = '';
-  thead.appendChild(trHead);
-
-  // Tbody
-  const tbody = $('#tbody');
-  tbody.innerHTML = '';
-  if (!visible.length) {
-    const trEmpty = document.createElement('tr');
-    const td = document.createElement('td');
-    td.colSpan = cols.length + 1;
-    td.style.cssText = 'padding:28px;text-align:center;color:var(--mute);';
-    td.textContent = rows.length ? 'Không có từ nào khớp bộ lọc.' : 'Chưa có từ vựng nào — hãy nhập ở dòng dưới cùng để thêm nhanh.';
-    trEmpty.appendChild(td);
-    tbody.appendChild(trEmpty);
-  } else {
-    for (const row of visible) {
-      const tr = document.createElement('tr');
-      tr.dataset.id = row._id;
-      if (row._id === lastHighlightId) tr.classList.add('new-flash');
-
-      for (const c of cols) {
-        const td = document.createElement('td');
-        td.dataset.id = row._id;
-        td.dataset.key = c.key;
-        td.appendChild(buildCellView(row, c));
-        tr.appendChild(td);
-      }
-
-      const tdDel = document.createElement('td');
-      const delBtn = document.createElement('button');
-      delBtn.type = 'button';
-      delBtn.className = 'del-btn';
-      delBtn.title = 'Xoá dòng này';
-      delBtn.textContent = '×';
-      delBtn.addEventListener('click', () => deleteVocabRow(row._id));
-      tdDel.appendChild(delBtn);
-      tr.appendChild(tdDel);
-
-      tbody.appendChild(tr);
-    }
-  }
-
-  // Tfoot (dòng thêm nhanh)
-  renderTableFoot(cols);
-}
-
-function buildCellView(row, col) {
-  const div = document.createElement('div');
-  div.className = 'cell-view' + (col.center ? ' center' : '') + (col.key === 'stt' ? ' stt' : '') + (col.key === 'fr' ? ' fr' : '') + (col.key === 'date' ? ' date' : '');
-
-  const val = row[col.key];
-  if (col.key === 'bai') {
-    div.innerHTML = val ? `<span class="badge-bai">${escHtml(val)}</span>` : '<span class="placeholder-txt">Bài…</span>';
-  } else if (col.key === 'tag') {
-    const tags = Array.isArray(val) ? val : parseTags(val);
-    if (tags.length) {
-      div.innerHTML = `<div class="tag-list">${tags.map(t => `<span class="tag-chip">${escHtml(t)}</span>`).join('')}</div>`;
-    } else {
-      div.innerHTML = '<span class="placeholder-txt">tag…</span>';
-    }
-  } else if (col.key === 'fr') {
-    const txt = document.createElement('span');
-    if (val) txt.textContent = val;
-    else { txt.className = 'placeholder-txt'; txt.textContent = 'Nhập từ…'; }
-    div.appendChild(txt);
-    if (val) {
-      const spk = document.createElement('button');
-      spk.type = 'button';
-      spk.className = 'spk-btn';
-      spk.title = 'Đọc phát âm tiếng Pháp';
-      spk.textContent = '🔊';
-      spk.addEventListener('click', e => {
-        e.stopPropagation();
-        speakFrench(val);
-      });
-      div.appendChild(spk);
-    }
-  } else {
-    if (val !== undefined && val !== null && String(val).trim() !== '') {
-      div.textContent = String(val);
-    } else {
-      div.innerHTML = '<span class="placeholder-txt">—</span>';
-    }
-  }
-
-  div.addEventListener('click', () => startEditCell(row._id, col.key));
-  return div;
-}
-
-function startEditCell(rowId, colKey) {
-  if (editingCell) commitCellEdit();
-  const row = rows.find(r => r._id === rowId);
-  const col = getAllCols().find(c => c.key === colKey);
-  const td = $(`#tbody td[data-id="${CSS.escape(rowId)}"][data-key="${CSS.escape(colKey)}"]`);
-  if (!row || !col || !td) return;
-
-  editingCell = { rowId, colKey, td };
-  const curVal = colKey === 'tag' ? (row.tag || []).join(', ') : String(row[colKey] ?? '');
-
-  const inp = document.createElement('input');
-  inp.type = 'text';
-  inp.className = 'cell-input' + (col.center ? ' center' : '');
-  inp.value = curVal;
-  inp.placeholder = col.placeholder || '';
-
-  td.innerHTML = '';
-  td.appendChild(inp);
-  inp.focus();
-  inp.select();
-
-  inp.addEventListener('keydown', e => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      const nextTr = td.parentElement.nextElementSibling;
-      commitCellEdit();
-      if (nextTr && nextTr.dataset.id) startEditCell(nextTr.dataset.id, colKey);
-    } else if (e.key === 'Tab') {
-      e.preventDefault();
-      const cols = getAllCols();
-      const ci = cols.findIndex(c => c.key === colKey);
-      const nextCi = e.shiftKey ? ci - 1 : ci + 1;
-      commitCellEdit();
-      if (nextCi >= 0 && nextCi < cols.length) {
-        startEditCell(rowId, cols[nextCi].key);
-      } else {
-        const targetTr = e.shiftKey ? td.parentElement.previousElementSibling : td.parentElement.nextElementSibling;
-        if (targetTr && targetTr.dataset.id) {
-          startEditCell(targetTr.dataset.id, e.shiftKey ? cols[cols.length - 1].key : cols[0].key);
-        }
-      }
-    } else if (e.key === 'Escape') {
-      e.preventDefault();
-      cancelCellEdit();
-    }
-  });
-
-  inp.addEventListener('blur', () => {
-    if (!committingCell) commitCellEdit();
-  });
-}
-
-function cancelCellEdit() {
-  if (!editingCell) return;
-  const { rowId, colKey, td } = editingCell;
-  editingCell = null;
-  const row = rows.find(r => r._id === rowId);
-  const col = getAllCols().find(c => c.key === colKey);
-  if (row && col && td) {
-    td.innerHTML = '';
-    td.appendChild(buildCellView(row, col));
-  }
-}
-
-function commitCellEdit() {
-  if (!editingCell || committingCell) return;
-  committingCell = true;
-  const { rowId, colKey, td } = editingCell;
-  const inp = td.querySelector('input');
-  const rawVal = inp ? inp.value.trim() : '';
-  editingCell = null;
-
-  const row = rows.find(r => r._id === rowId);
-  const col = getAllCols().find(c => c.key === colKey);
-  let changed = false;
-
-  if (row && col) {
-    if (colKey === 'stt') {
-      const n = Number(rawVal);
-      const next = Number.isFinite(n) && n > 0 ? n : row.stt;
-      if (next !== row.stt) { row.stt = next; changed = true; }
-    } else if (colKey === 'tag') {
-      const next = parseTags(rawVal);
-      if (next.join('|') !== (row.tag || []).join('|')) { row.tag = next; changed = true; }
-    } else {
-      if (rawVal !== String(row[colKey] ?? '')) { row[colKey] = rawVal; changed = true; }
-    }
-    td.innerHTML = '';
-    td.appendChild(buildCellView(row, col));
-  }
-
-  committingCell = false;
-  if (changed) {
-    renderFilterOptions();
-    scheduleSave(`Sửa từ vựng: ${row.fr || colKey}`);
-  }
-}
-
-function renderTableFoot(cols) {
-  const tfoot = $('#tfoot');
-  tfoot.innerHTML = '';
-  const tr = document.createElement('tr');
-  const nextStt = rows.reduce((m, r) => Math.max(m, Number(r.stt) || 0), 0) + 1;
-  const defaultBai = filterState.bai || (rows[rows.length - 1]?.bai) || 'Bài 01';
-
-  const inputs = {};
-  for (const c of cols) {
-    const td = document.createElement('td');
-    const inp = document.createElement('input');
-    inp.type = 'text';
-    inp.className = 'add-input' + (c.center ? ' center' : '');
-    inp.placeholder = c.placeholder || '';
-    if (c.key === 'stt') inp.value = String(nextStt);
-    if (c.key === 'bai') inp.value = defaultBai;
-    if (c.key === 'date') inp.value = todayISO();
-
-    inp.addEventListener('keydown', e => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        addRowFromFoot(inputs, cols);
-      }
-    });
-    inputs[c.key] = inp;
-    td.appendChild(inp);
-    tr.appendChild(td);
-  }
-
-  const tdBtn = document.createElement('td');
-  const addBtn = document.createElement('button');
-  addBtn.type = 'button';
-  addBtn.className = 'btn pri sm';
-  addBtn.style.cssText = 'width:100%;justify-content:center;padding:5px 0;';
-  addBtn.textContent = '+';
-  addBtn.title = 'Thêm từ mới';
-  addBtn.addEventListener('click', () => addRowFromFoot(inputs, cols));
-  tdBtn.appendChild(addBtn);
-  tr.appendChild(tdBtn);
-
-  tfoot.appendChild(tr);
-}
-
-function addRowFromFoot(inputs, cols) {
-  const fr = (inputs.fr?.value || '').trim();
-  const vi = (inputs.vi?.value || '').trim();
-  if (!fr && !vi) {
-    inputs.fr?.focus();
-    showToast('Hãy nhập từ tiếng Pháp hoặc nghĩa tiếng Việt');
-    return;
-  }
-
-  const nextStt = Number(inputs.stt?.value) || (rows.reduce((m, r) => Math.max(m, Number(r.stt) || 0), 0) + 1);
-  const newRow = {
-    _id: uid('v'),
-    stt: nextStt,
-    fr,
-    vi,
-    bai: (inputs.bai?.value || '').trim(),
-    tag: parseTags(inputs.tag?.value || ''),
-    date: (inputs.date?.value || '').trim() || todayISO()
-  };
-  for (const c of cols) {
-    if (c.custom) newRow[c.key] = (inputs[c.key]?.value || '').trim();
-  }
-
-  rows.push(newRow);
-  lastHighlightId = newRow._id;
-  setTimeout(() => { lastHighlightId = null; }, 1200);
-
-  updateTabCounts();
-  renderFilterOptions();
-  renderTable();
-  scheduleSave(`Thêm từ vựng: ${newRow.fr || newRow.vi}`);
-
-  const newFrInput = $('#tfoot input[placeholder*="tiếng Pháp"]');
-  if (newFrInput) newFrInput.focus();
-}
-
-function deleteVocabRow(id) {
-  const idx = rows.findIndex(r => r._id === id);
-  if (idx < 0) return;
-  const [removed] = rows.splice(idx, 1);
-  updateTabCounts();
-  renderFilterOptions();
-  renderTable();
-  scheduleSave(`Xoá từ vựng: ${removed.fr || removed.vi}`);
-
-  showToast(`Đã xoá "${removed.fr || removed.vi || 'dòng'}"`, {
-    undo: () => {
-      rows.splice(idx, 0, removed);
-      updateTabCounts();
-      renderFilterOptions();
-      renderTable();
-      scheduleSave(`Khôi phục từ vựng: ${removed.fr}`);
-    }
-  });
-}
-
-function renumberRows() {
-  rows.forEach((r, i) => { r.stt = i + 1; });
-  renderTable();
-  scheduleSave('Đánh lại STT từ vựng');
-  showToast('Đã đánh lại STT từ 1 đến ' + rows.length);
-}
-
-/* ---------- Thêm / Xoá cột bảng từ vựng ---------- */
-function openAddColDialog() {
-  $('#colLabel').value = '';
-  $('#colKey').value = '';
-  $('#colKey').dataset.manual = '';
-  $('#colDefault').value = '';
-  $('#colAllFiles').checked = false;
-  $('#colAllFilesWrap').hidden = scannedFiles.length <= 1;
-  $('#colDialog').showModal();
-  $('#colLabel').focus();
-}
-
-function addCustomColumn() {
-  const label = $('#colLabel').value.trim();
-  const key = slugKey($('#colKey').value.trim() || label);
-  const defVal = $('#colDefault').value.trim();
-
-  if (!label) {
-    showToast('Vui lòng nhập tên cột hiển thị');
-    $('#colLabel').focus();
-    return;
-  }
-  const coreKeys = new Set(CORE_COLS.map(c => c.key));
-  if (coreKeys.has(key) || customCols.includes(key)) {
-    showToast(`Cột "${key}" đã tồn tại`);
-    return;
-  }
-
-  saveColLabel(key, label);
-  customCols.push(key);
-  rows.forEach(r => { r[key] = defVal; });
-
-  $('#colDialog').close();
-  renderTable();
-  scheduleSave(`Thêm cột mới: ${label}`);
-  showToast(`Đã thêm cột "${label}"`);
-}
-
-function deleteCustomColumn(key) {
-  const label = getColLabel(key);
-  if (!confirm(`Xoá cột "${label}" (${key}) khỏi bảng từ vựng?`)) return;
-  customCols = customCols.filter(k => k !== key);
-  rows.forEach(r => { delete r[key]; });
-  renderTable();
-  scheduleSave(`Xoá cột: ${label}`);
-  showToast(`Đã xoá cột "${label}"`);
-}
-
-/* =====================================================================
-   ĐỒNG BỘ & LƯU FILE (GITHUB / THƯ MỤC MÁY / LOCAL DRAFT / TẢI VỀ)
-   ===================================================================== */
-function updateFileSwitchUI() {
-  const wrap = $('#fileSwitchWrap');
-  const sel = $('#fileSelect');
-  if (scannedFiles.length > 1) {
-    wrap.hidden = false;
-    sel.innerHTML = '';
-    for (const f of scannedFiles) {
-      const opt = document.createElement('option');
-      opt.value = f.path;
-      opt.textContent = f.path;
-      sel.appendChild(opt);
-    }
-    sel.value = activeFilePath;
-  } else {
-    wrap.hidden = true;
-  }
-  $('#aiScope').hidden = scannedFiles.length <= 1;
-  updateFileHint();
-}
-
-function updateFileHint() {
-  const hint = $('#fileHint');
-  if (!hint) return;
-  if (sourceMode === 'gh') {
-    hint.textContent = `GitHub: ${ghCfg.owner}/${ghCfg.repo} · ${activeFilePath}`;
-  } else if (sourceMode === 'dir') {
-    hint.textContent = `Thư mục máy: ${activeFilePath}`;
-  } else if (sourceMode === 'local') {
-    hint.textContent = `File đã mở: ${activeFilePath} (lưu tạm trên trình duyệt)`;
-  } else if (sourceMode === 'web') {
-    hint.textContent = `Web: ${activeFilePath}`;
-  } else {
-    hint.textContent = `Chế độ cục bộ · Lưu tự động trên trình duyệt`;
-  }
-}
-
-function scheduleSave(commitMsg = 'Cập nhật Sổ Học Tiếng Pháp') {
-  pendingCommitMsg = commitMsg;
-  const jsonStr = serializeDataset();
-  saveDraftLocal(jsonStr);
-
-  if (sourceMode === 'gh' && ghCfg.token) {
-    setSync('busy', 'Đang chờ lưu lên GitHub…');
-  } else if (sourceMode === 'dir' && activeFileHandle) {
-    setSync('busy', 'Đang lưu vào file…');
-  } else if (sourceMode === 'gh' && !ghCfg.token) {
-    setSync('busy', 'Đã lưu tạm (chưa có Token)');
-    showNotice(
-      `Bạn đang sửa bản <b>chỉ đọc</b> của repo <code>${escHtml(ghCfg.owner)}/${escHtml(ghCfg.repo)}</code>. Thay đổi đã lưu tạm trên trình duyệt.`,
-      { showGh: true, showReset: true }
-    );
-    return;
-  } else {
-    setSync('ok', 'Đã lưu trên trình duyệt');
-    return;
-  }
-
+let saveTimer = null;
+function scheduleSave() {
+  saveDraft();
+  setSync("busy", "Đang lưu…");
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => flushSave(), 700);
+  saveTimer = setTimeout(flushSave, 450);
+}
+
+function saveDraft() {
+  try {
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({
+      fileName: state.fileName,
+      isArrayFile: state.isArrayFile,
+      vocab: state.vocab,
+      customCols: state.customCols,
+      grammar: state.grammar
+    }));
+  } catch (_) {}
 }
 
 async function flushSave() {
-  clearTimeout(saveTimer);
-  const jsonStr = serializeDataset();
-  saveDraftLocal(jsonStr);
-
-  if (sourceMode === 'dir' && activeFileHandle) {
-    try {
-      isWriting = true;
-      setSync('busy', 'Đang ghi file…');
-      const writable = await activeFileHandle.createWritable();
-      await writable.write(jsonStr);
-      await writable.close();
-      const f = await activeFileHandle.getFile();
-      lastKnownModified = f.lastModified;
-      setSync('ok', `Đã lưu: ${activeFilePath}`);
-    } catch (err) {
-      console.error(err);
-      setSync('err', 'Lỗi ghi file');
-      showToast('Không ghi được file — hãy bấm "📁 Thư mục" để cấp quyền lại');
-    } finally {
-      isWriting = false;
+  const text = JSON.stringify(serializeDataset(), null, 2);
+  try {
+    if (state.mode === "dir" && state.currentDirHandle) {
+      const w = await state.currentDirHandle.createWritable();
+      await w.write(text);
+      await w.close();
+      setSync("ok", "Đã lưu thư mục");
+      return;
     }
-    return;
+    if (state.mode === "github" && state.ghCfg && state.ghCfg.token) {
+      const { owner, repo, branch, token } = state.ghCfg;
+      const body = {
+        message: `Update ${state.fileName}`,
+        content: btoa(unescape(encodeURIComponent(text))),
+        branch: branch || "main"
+      };
+      if (state.ghSha) body.sha = state.ghSha;
+      const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${encodeURIComponent(state.fileName)}`, {
+        method: "PUT",
+        headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) throw new Error("GitHub " + res.status);
+      const j = await res.json();
+      state.ghSha = j.content?.sha || state.ghSha;
+      setSync("ok", "Đã lưu GitHub");
+      return;
+    }
+    setSync("ok", "Đã lưu tạm");
+  } catch (e) {
+    setSync("err", "Lỗi đồng bộ");
+    showToast("Lưu tự động lỗi: " + e.message);
   }
-
-  if (sourceMode === 'gh' && ghCfg.owner && ghCfg.repo && ghCfg.token) {
-    const path = activeFilePath;
-    const msg = pendingCommitMsg || `Update ${path}`;
-    ghWriteQueue = ghWriteQueue.then(async () => {
-      try {
-        isWriting = true;
-        setSync('busy', 'Đang đẩy lên GitHub…');
-        const body = {
-          message: msg,
-          content: b64EncodeUnicode(jsonStr)
-        };
-        if (ghCfg.branch) body.branch = ghCfg.branch;
-        if (ghFileShas[path]) body.sha = ghFileShas[path];
-
-        const res = await ghApi(`/repos/${ghCfg.owner}/${ghCfg.repo}/contents/${encodeGhPath(path)}`, {
-          method: 'PUT',
-          body: JSON.stringify(body)
-        });
-        if (res.content && res.content.sha) ghFileShas[path] = res.content.sha;
-        clearDraftLocal(path);
-        setSync('ok', `Đã lưu GitHub · ${path}`);
-      } catch (err) {
-        console.error(err);
-        setSync('err', 'Lỗi lưu GitHub');
-        showToast('Lỗi lưu lên GitHub: ' + err.message);
-      } finally {
-        isWriting = false;
-      }
-    });
-    return;
-  }
-
-  setSync('ok', 'Đã lưu trên trình duyệt');
 }
 
-/* ---------- GitHub API ---------- */
-function encodeGhPath(path) {
-  return String(path || '').split('/').map(encodeURIComponent).join('/');
+/* ================= VIEW SWITCHING ================= */
+function switchView(v) {
+  state.view = v;
+  $("grammarView").hidden = v !== "grammar";
+  $("vocabView").hidden = v !== "vocab";
+  $("ankiView").hidden = v !== "anki";
+  $("tabGrammar").classList.toggle("active", v === "grammar");
+  $("tabVocab").classList.toggle("active", v === "vocab");
+  $("tabAnki").classList.toggle("active", v === "anki");
+  if (v === "anki") renderAnkiOverview();
+  if (v === "vocab") renderVocab();
+  if (v === "grammar") renderGrammar();
 }
 
-function parseRepoInput(raw) {
-  let s = String(raw || '').trim();
-  s = s.replace(/^https?:\/\/(www\.)?github\.com\//i, '').replace(/\.git$/i, '').replace(/^\/+|\/+$/g, '');
-  const parts = s.split('/');
-  if (parts.length >= 2) return { owner: parts[0], repo: parts[1] };
-  return null;
+function updateCounts() {
+  $("cntGrammar").textContent = state.grammar.length;
+  $("cntVocab").textContent = state.vocab.length;
+  const stats = getAnkiStats(state.vocab);
+  $("cntAnki").textContent = stats.newCnt + stats.lrnCnt + stats.revCnt;
 }
 
-async function ghApi(endpoint, opts = {}) {
-  const headers = {
-    'Accept': 'application/vnd.github+json',
-    ...(opts.headers || {})
-  };
-  if (ghCfg.token) headers['Authorization'] = `Bearer ${ghCfg.token}`;
-  if (opts.body) headers['Content-Type'] = 'application/json';
+function renderAll() {
+  updateCounts();
+  renderGrammar();
+  renderVocab();
+  renderAnkiOverview();
+}
 
-  const res = await fetch(`https://api.github.com${endpoint}`, { ...opts, headers });
-  if (!res.ok) {
-    let msg = `HTTP ${res.status}`;
-    try {
-      const errData = await res.json();
-      if (errData.message) msg = errData.message;
-    } catch {}
-    throw new Error(msg);
+/* ================= VIEW 1: NGỮ PHÁP ================= */
+function renderGrammar() {
+  const q = norm($("gSearch").value);
+  const done = state.grammar.filter(d => d.status === "mastered").length;
+  $("gProgTxt").textContent = `${done}/${state.grammar.length} đã thuộc`;
+
+  const list = state.grammar.filter(d => !q || norm(d.title + " " + d.bai + " " + d.tag.join(" ")).includes(q));
+  $("docList").innerHTML = list.map(d => `
+    <div class="doc-item ${d.id === state.activeDocId ? "active" : ""}" data-id="${d.id}">
+      <div class="doc-item-title">${esc(d.title || "Chưa đặt tên")}</div>
+      <div class="doc-item-meta">
+        <span>${esc(d.bai || "Chung")}</span>
+        <span>·</span>
+        <span>${d.status === "mastered" ? "Đã thuộc" : d.status === "learning" ? "Đang học" : "Chưa học"}</span>
+      </div>
+      <button type="button" class="doc-del" data-del="${d.id}" title="Xóa bài">✕</button>
+    </div>
+  `).join("");
+
+  const doc = state.grammar.find(d => d.id === state.activeDocId);
+  $("wordPage").hidden = !doc;
+  $("emptyDocState").hidden = !!doc;
+  if (doc) {
+    if ($("docTitle").value !== doc.title) $("docTitle").value = doc.title;
+    if ($("docBai").value !== doc.bai) $("docBai").value = doc.bai;
+    $("docStatus").value = doc.status;
+    $("docDate").value = doc.date;
+    $("docTag").value = doc.tag.join(", ");
+    if ($("docEditor").innerHTML !== doc.html) $("docEditor").innerHTML = doc.html;
   }
-  return res.json();
 }
 
-async function scanGitHubRepo() {
-  if (!ghCfg.owner || !ghCfg.repo) throw new Error('Thiếu thông tin repo GitHub');
-  setSync('busy', `Đang quét ${ghCfg.owner}/${ghCfg.repo}…`);
+function createGrammarDoc() {
+  const d = normalizeGrammarDoc({ title: "Bài ngữ pháp mới", bai: "Bài 01", status: "learning", html: "<p></p>" }, state.grammar.length);
+  state.grammar.unshift(d);
+  state.activeDocId = d.id;
+  scheduleSave();
+  renderAll();
+  $("docTitle").focus();
+  $("docTitle").select();
+}
 
-  const repoInfo = await ghApi(`/repos/${ghCfg.owner}/${ghCfg.repo}`);
-  if (!ghCfg.branch) {
-    ghCfg.branch = repoInfo.default_branch || 'main';
-    saveGhCfg();
-  }
+/* ================= VIEW 2: TỪ VỰNG & XÓA HÀNG NGANG ================= */
+function getAllCols() {
+  return [...CORE_COLS, ...state.customCols.map(c => ({ key: c.key, label: c.label, w: "160px", custom: true }))];
+}
 
-  const tree = await ghApi(`/repos/${ghCfg.owner}/${ghCfg.repo}/git/trees/${encodeURIComponent(ghCfg.branch)}?recursive=1`);
-  const candidates = (tree.tree || []).filter(item => {
-    if (item.type !== 'blob') return false;
-    if (!item.path.toLowerCase().endsWith('.json')) return false;
-    if (item.size && item.size > MAX_JSON_SIZE) return false;
-    const parts = item.path.split('/');
-    if (parts.some((p, i) => i < parts.length - 1 && SKIP_DIRS.test(p))) return false;
-    if (SKIP_JSON_FILES.test(parts[parts.length - 1])) return false;
+function getFilteredVocab() {
+  const q = norm($("qSearch").value);
+  const bai = $("fBai").value;
+  const tag = $("fTag").value;
+  const cols = getAllCols();
+
+  let rows = state.vocab.filter(r => {
+    if (bai && r.bai !== bai) return false;
+    if (tag && !r.tag.includes(tag)) return false;
+    if (q) {
+      const hay = cols.map(c => Array.isArray(r[c.key]) ? r[c.key].join(" ") : String(r[c.key] ?? "")).join(" ");
+      if (!norm(hay).includes(q)) return false;
+    }
     return true;
   });
 
-  scannedFiles = candidates.map(c => ({ path: c.path, sha: c.sha }));
-  sourceMode = 'gh';
+  const { key, dir } = state.sort;
+  rows.sort((a, b) => {
+    if (key === "stt") return (Number(a.stt) - Number(b.stt)) * dir;
+    const va = Array.isArray(a[key]) ? a[key].join(",") : String(a[key] ?? "");
+    const vb = Array.isArray(b[key]) ? b[key].join(",") : String(b[key] ?? "");
+    return va.localeCompare(vb, "vi") * dir;
+  });
+  return rows;
+}
 
-  if (!scannedFiles.length) {
-    activeFilePath = DEFAULT_JSON_FILE;
-    ghFileShas = {};
-    loadDataset(EMBEDDED_FALLBACK);
-    updateFileSwitchUI();
-    setSync('ok', `GitHub: chưa có .json (dùng mẫu)`);
-    showNotice(
-      `Repo <code>${escHtml(ghCfg.owner)}/${escHtml(ghCfg.repo)}</code> chưa có file <code>.json</code>. Khi bạn sửa và có Token, app sẽ tự tạo file <code>${DEFAULT_JSON_FILE}</code>.`,
-      { showGh: !ghCfg.token }
-    );
+function populateVocabFilters() {
+  const bais = [...new Set(state.vocab.map(r => r.bai).filter(Boolean))].sort((a,b) => a.localeCompare(b, "vi"));
+  const tags = [...new Set(state.vocab.flatMap(r => r.tag).filter(Boolean))].sort((a,b) => a.localeCompare(b, "vi"));
+
+  const curB = $("fBai").value, curT = $("fTag").value;
+  $("fBai").innerHTML = `<option value="">Tất cả bài</option>` + bais.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+  $("fTag").innerHTML = `<option value="">Tất cả tag</option>` + tags.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  $("fBai").value = bais.includes(curB) ? curB : "";
+  $("fTag").value = tags.includes(curT) ? curT : "";
+  $("btnClearFilter").hidden = !($("qSearch").value || $("fBai").value || $("fTag").value);
+}
+
+function updateBulkBar() {
+  const n = state.selectedIds.size;
+  $("bulkBar").hidden = n === 0;
+  $("bulkCount").textContent = n;
+}
+
+function renderVocab() {
+  populateVocabFilters();
+  const cols = getAllCols();
+  const rows = getFilteredVocab();
+
+  $("colgroup").innerHTML = `<col style="width:36px">` + cols.map(c => `<col style="width:${c.w}">`).join("") + `<col style="width:44px">`;
+
+  const allChecked = rows.length > 0 && rows.every(r => state.selectedIds.has(r._id));
+  $("thead").innerHTML = `<tr>
+    <th class="center"><input type="checkbox" id="chkAllRows" ${allChecked ? "checked" : ""} title="Chọn tất cả hàng đang hiện"></th>
+    ${cols.map(c => `
+      <th class="${c.center ? "center" : ""}" data-sort="${esc(c.key)}">
+        ${esc(c.label)}${state.sort.key === c.key ? (state.sort.dir > 0 ? " ↑" : " ↓") : ""}
+        ${c.custom ? `<button type="button" class="th-del" data-delcol="${esc(c.key)}" title="Xóa cột">×</button>` : ""}
+      </th>
+    `).join("")}
+    <th title="Xóa hàng ngang">Xóa</th>
+  </tr>`;
+
+  $("tbody").innerHTML = rows.length ? rows.map(r => {
+    const sel = state.selectedIds.has(r._id);
+    return `<tr data-id="${r._id}" class="${sel ? "selected" : ""}">
+      <td><div class="chk-cell"><input type="checkbox" class="row-chk" data-id="${r._id}" ${sel ? "checked" : ""}></div></td>
+      ${cols.map(c => `<td data-id="${r._id}" data-col="${esc(c.key)}">${renderCellView(r, c)}</td>`).join("")}
+      <td><button type="button" class="row-del-btn" data-delrow="${r._id}" title="Xóa hàng ngang này">✕</button></td>
+    </tr>`;
+  }).join("") : `<tr><td colspan="${cols.length + 2}" style="text-align:center;padding:28px;color:var(--mute)">Chưa có từ vựng nào phù hợp.</td></tr>`;
+
+  $("tfoot").innerHTML = `<tr>
+    <td></td>
+    ${cols.map(c => {
+      if (c.key === "stt") return `<td style="text-align:center;color:var(--mute);font-size:12px">+</td>`;
+      const ph = c.key === "fr" ? "Thêm từ tiếng Pháp…" : c.key === "vi" ? "Nghĩa tiếng Việt…" : c.key === "bai" ? "Bài 01" : c.key === "tag" ? "tag1, tag2" : c.key === "date" ? todayISO() : c.label;
+      return `<td><input type="text" class="add-input" data-add="${esc(c.key)}" placeholder="${esc(ph)}"></td>`;
+    }).join("")}
+    <td style="text-align:center"><button type="button" class="btn sm pri" id="btnAddRow" title="Thêm hàng">+</button></td>
+  </tr>`;
+
+  updateBulkBar();
+}
+
+function renderCellView(row, col) {
+  const v = row[col.key];
+  if (col.key === "stt") return `<div class="cell-view center stt">${esc(v)}</div>`;
+  if (col.key === "fr") {
+    return `<div class="cell-view fr">
+      <span>${v ? esc(v) : '<span class="placeholder-txt">Tiếng Pháp…</span>'}</span>
+      ${v ? `<button type="button" class="spk-btn" data-spk="${esc(v)}" title="Đọc phát âm">🔊</button>` : ""}
+    </div>`;
+  }
+  if (col.key === "bai") {
+    return `<div class="cell-view center">${v ? `<span class="badge-bai">${esc(v)}</span>` : '<span class="placeholder-txt">—</span>'}</div>`;
+  }
+  if (col.key === "tag") {
+    const tags = Array.isArray(v) ? v : parseTags(v);
+    return `<div class="cell-view">${tags.length ? `<div class="tag-list">${tags.map(t => `<span class="tag-chip">${esc(t)}</span>`).join("")}</div>` : '<span class="placeholder-txt">tag…</span>'}</div>`;
+  }
+  if (col.key === "date") return `<div class="cell-view center date">${esc(v || "")}</div>`;
+  return `<div class="cell-view">${v ? esc(v) : '<span class="placeholder-txt">—</span>'}</div>`;
+}
+
+function startEditCell(td) {
+  const id = td.dataset.id, col = td.dataset.col;
+  const row = state.vocab.find(r => r._id === id);
+  if (!row) return;
+  const val = col === "tag" ? row.tag.join(", ") : String(row[col] ?? "");
+  td.innerHTML = `<input type="text" class="cell-input" value="${esc(val)}">`;
+  const inp = td.querySelector("input");
+  inp.focus();
+  inp.select();
+
+  const finish = (save) => {
+    if (save) {
+      const nv = inp.value.trim();
+      row[col] = col === "tag" ? parseTags(nv) : (col === "stt" ? (Number(nv) || row.stt) : nv);
+      scheduleSave();
+      updateCounts();
+    }
+    renderVocab();
+  };
+  inp.addEventListener("blur", () => finish(true));
+  inp.addEventListener("keydown", e => {
+    if (e.key === "Enter") { e.preventDefault(); inp.blur(); }
+    if (e.key === "Escape") { e.preventDefault(); finish(false); }
+  });
+}
+
+function addRowFromFoot() {
+  const inputs = [...document.querySelectorAll("#tfoot .add-input")];
+  const obj = { stt: state.vocab.length + 1, date: todayISO() };
+  inputs.forEach(i => { obj[i.dataset.add] = i.value.trim(); });
+  if (!obj.fr && !obj.vi) return;
+  state.vocab.push(normalizeVocabRow(obj, state.vocab.length));
+  scheduleSave();
+  renderAll();
+  const frInp = document.querySelector('#tfoot input[data-add="fr"]');
+  if (frInp) frInp.focus();
+}
+
+function deleteVocabRows(ids) {
+  const idSet = new Set(ids);
+  const backup = state.vocab.slice();
+  const removed = state.vocab.filter(r => idSet.has(r._id));
+  if (!removed.length) return;
+
+  state.vocab = state.vocab.filter(r => !idSet.has(r._id));
+  ids.forEach(id => state.selectedIds.delete(id));
+  scheduleSave();
+  renderAll();
+
+  const label = removed.length === 1 ? `Đã xóa hàng "${removed[0].fr || removed[0].vi || "trống"}"` : `Đã xóa ${removed.length} hàng ngang`;
+  showToast(label, "Hoàn tác", () => {
+    state.vocab = backup;
+    scheduleSave();
+    renderAll();
+  });
+}
+
+/* ================= VIEW 3: ANKI (SM-2 SPACED REPETITION) ================= */
+function loadAnkiSrs() {
+  try { state.srs = JSON.parse(localStorage.getItem(ANKI_SRS_KEY) || "{}") || {}; }
+  catch (_) { state.srs = {}; }
+}
+function saveAnkiSrs() {
+  try { localStorage.setItem(ANKI_SRS_KEY, JSON.stringify(state.srs)); } catch (_) {}
+}
+function getProgress(row) {
+  const k = cardKey(row);
+  return state.srs[k] || { state: "new", ease: 2.5, interval: 0, reps: 0, due: 0 };
+}
+
+function formatInterval(ms) {
+  if (ms < DAY_MS) {
+    const mins = Math.max(1, Math.round(ms / MIN_MS));
+    return mins < 60 ? `${mins} phút` : `${Math.round(mins / 60)} giờ`;
+  }
+  const days = Math.round(ms / DAY_MS);
+  if (days < 30) return `${days} ngày`;
+  if (days < 365) return `${(days / 30).toFixed(1).replace(/\.0$/, "")} tháng`;
+  return `${(days / 365).toFixed(1).replace(/\.0$/, "")} năm`;
+}
+
+function simulateSM2(p, q) {
+  const now = Date.now();
+  let { state: st, ease, interval, reps } = p;
+  ease = ease || 2.5;
+  let nextMs = 0;
+
+  if (q === 1) { // Lại
+    reps = 0;
+    interval = 0;
+    st = "learning";
+    ease = Math.max(1.3, ease - 0.2);
+    nextMs = 1 * MIN_MS;
+  } else if (st === "new" || st === "learning") {
+    if (q === 2) { st = "learning"; nextMs = 6 * MIN_MS; }
+    else if (q === 3) {
+      if (reps === 0) { st = "learning"; reps = 1; nextMs = 10 * MIN_MS; }
+      else { st = "review"; reps = 2; interval = 1; nextMs = 1 * DAY_MS; }
+    } else { // Dễ
+      st = "review"; reps = 2; interval = 4; ease += 0.15; nextMs = 4 * DAY_MS;
+    }
+  } else { // Review
+    if (q === 2) {
+      interval = Math.max(1, Math.round(interval * 1.2));
+      ease = Math.max(1.3, ease - 0.15);
+      nextMs = interval * DAY_MS;
+    } else if (q === 3) {
+      interval = Math.max(1, Math.round(interval * ease));
+      reps++;
+      nextMs = interval * DAY_MS;
+    } else {
+      interval = Math.max(2, Math.round(interval * ease * 1.3));
+      ease += 0.15;
+      reps++;
+      nextMs = interval * DAY_MS;
+    }
+  }
+  return { state: st, ease, interval, reps, due: now + nextMs, nextMs };
+}
+
+function getAnkiFilteredCards() {
+  const bai = $("ankiBai").value;
+  const tag = $("ankiTag").value;
+  return state.vocab.filter(r => {
+    if (!r.fr && !r.vi) return false;
+    if (bai && r.bai !== bai) return false;
+    if (tag && !r.tag.includes(tag)) return false;
+    return true;
+  });
+}
+
+function getAnkiStats(cards) {
+  const now = Date.now();
+  let newCnt = 0, lrnCnt = 0, revCnt = 0, matCnt = 0;
+  cards.forEach(r => {
+    const p = getProgress(r);
+    if (p.state === "new") newCnt++;
+    else if (p.state === "learning") lrnCnt++;
+    else {
+      if (p.due <= now) revCnt++;
+      if (p.interval >= 7) matCnt++;
+    }
+  });
+  return { newCnt, lrnCnt, revCnt, matCnt };
+}
+
+function renderAnkiOverview() {
+  const bais = [...new Set(state.vocab.map(r => r.bai).filter(Boolean))].sort((a,b) => a.localeCompare(b, "vi"));
+  const tags = [...new Set(state.vocab.flatMap(r => r.tag).filter(Boolean))].sort((a,b) => a.localeCompare(b, "vi"));
+  const curB = $("ankiBai").value, curT = $("ankiTag").value;
+  $("ankiBai").innerHTML = `<option value="">Tất cả bài</option>` + bais.map(b => `<option value="${esc(b)}">${esc(b)}</option>`).join("");
+  $("ankiTag").innerHTML = `<option value="">Tất cả tag</option>` + tags.map(t => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+  $("ankiBai").value = bais.includes(curB) ? curB : "";
+  $("ankiTag").value = tags.includes(curT) ? curT : "";
+
+  const cards = getAnkiFilteredCards();
+  const s = getAnkiStats(cards);
+  $("stNew").textContent = s.newCnt;
+  $("stLrn").textContent = s.lrnCnt;
+  $("stRev").textContent = s.revCnt;
+  $("stMat").textContent = s.matCnt;
+
+  const dueTotal = s.newCnt + s.lrnCnt + s.revCnt;
+  if (!cards.length) {
+    $("ankiOverviewMsg").textContent = "Chưa có từ mới nào. Hãy nhập file JSON từ mới hoặc thêm từ ở tab Từ vựng.";
+    $("btnStartAnki").hidden = true;
+    $("btnCramAnki").hidden = true;
+  } else if (dueTotal > 0) {
+    $("ankiOverviewMsg").textContent = `Có ${dueTotal} thẻ đến hạn ôn tập (trong tổng số ${cards.length} từ).`;
+    $("btnStartAnki").hidden = false;
+    $("btnCramAnki").hidden = false;
+  } else {
+    $("ankiOverviewMsg").textContent = `Bạn đã hoàn thành toàn bộ ${cards.length} thẻ hôm nay!`;
+    $("btnStartAnki").hidden = true;
+    $("btnCramAnki").hidden = false;
+  }
+}
+
+function startAnkiSession(cram = false) {
+  const cards = getAnkiFilteredCards();
+  const now = Date.now();
+  const queue = cram
+    ? [...cards].sort(() => Math.random() - 0.5)
+    : cards.filter(r => {
+        const p = getProgress(r);
+        return p.state === "new" || p.state === "learning" || p.due <= now;
+      });
+
+  if (!queue.length) { showToast("Không có thẻ cần ôn."); return; }
+
+  state.anki.active = true;
+  state.anki.cram = cram;
+  state.anki.queue = queue;
+  $("ankiOverview").hidden = true;
+  $("ankiStudy").hidden = false;
+  nextAnkiCard();
+}
+
+function exitAnkiSession() {
+  state.anki.active = false;
+  state.anki.current = null;
+  $("ankiStudy").hidden = true;
+  $("ankiOverview").hidden = false;
+  updateCounts();
+  renderAnkiOverview();
+}
+
+function nextAnkiCard() {
+  const now = Date.now();
+  const q = state.anki.queue;
+  if (!q.length) {
+    showToast("Hoàn thành phiên ôn tập!");
+    exitAnkiSession();
     return;
   }
 
-  const preferred = scannedFiles.find(f => f.path === activeFilePath)
-    || scannedFiles.find(f => f.path.endsWith(DEFAULT_JSON_FILE))
-    || scannedFiles[0];
+  let nextIdx = 0;
+  if (!state.anki.cram) {
+    const lrnIdx = q.findIndex(r => getProgress(r).state === "learning" && getProgress(r).due <= now);
+    const revIdx = q.findIndex(r => getProgress(r).state === "review");
+    nextIdx = lrnIdx >= 0 ? lrnIdx : (revIdx >= 0 ? revIdx : 0);
+  }
+  state.anki.current = q.splice(nextIdx, 1)[0];
+  state.anki.flipped = false;
+  renderAnkiCard();
+}
 
-  activeFilePath = preferred.path;
-  updateFileSwitchUI();
-  await openGitHubFile(activeFilePath);
+function renderAnkiCard() {
+  const row = state.anki.current;
+  if (!row) return;
+  const dir = $("ankiDir").value;
+  const frontText = dir === "fr-vi" ? row.fr : row.vi;
+  const backText = dir === "fr-vi" ? row.vi : row.fr;
+
+  const remaining = [row, ...state.anki.queue];
+  const st = getAnkiStats(remaining);
+  $("scNew").textContent = st.newCnt;
+  $("scLrn").textContent = st.lrnCnt;
+  $("scRev").textContent = st.revCnt;
+
+  const extraLines = state.customCols
+    .filter(c => row[c.key])
+    .map(c => `<div><b>${esc(c.label)}:</b> ${esc(row[c.key])}</div>`)
+    .join("");
+
+  $("flashcardBox").innerHTML = `
+    <div class="fc-meta">
+      <span>${esc(row.bai || "Từ vựng")}</span>
+      <span>${state.anki.cram ? "Ôn tự do" : (getProgress(row).state === "new" ? "Mới" : "Ôn tập")}</span>
+    </div>
+    <div class="fc-front">${esc(frontText)}</div>
+    ${dir === "fr-vi" ? `<button type="button" class="fc-spk" id="btnCardSpk">🔊 Nghe phát âm</button>` : ""}
+    ${state.anki.flipped ? `
+      <hr class="fc-divider">
+      <div class="fc-back">${esc(backText)}</div>
+      ${dir === "vi-fr" ? `<button type="button" class="fc-spk" id="btnCardSpk">🔊 Nghe tiếng Pháp</button>` : ""}
+      ${extraLines ? `<div class="fc-extras">${extraLines}</div>` : ""}
+      ${row.tag.length ? `<div class="fc-tags">${row.tag.map(t => `<span class="tag-chip">${esc(t)}</span>`).join("")}</div>` : ""}
+    ` : ""}
+  `;
+
+  $("flipArea").hidden = state.anki.flipped;
+  $("rateArea").hidden = !state.anki.flipped;
+
+  if (state.anki.flipped) {
+    const p = getProgress(row);
+    [1,2,3,4].forEach(q => {
+      $(`intv${q}`).textContent = formatInterval(simulateSM2(p, q).nextMs);
+    });
+  }
+
+  const spk = $("btnCardSpk");
+  if (spk) spk.onclick = e => { e.stopPropagation(); speakFr(row.fr, state.anki.speed); };
+}
+
+function flipAnkiCard() {
+  if (!state.anki.active || state.anki.flipped) return;
+  state.anki.flipped = true;
+  renderAnkiCard();
+  if ($("ankiDir").value === "vi-fr" && state.anki.current?.fr) {
+    speakFr(state.anki.current.fr, state.anki.speed);
+  }
+}
+
+function rateAnkiCard(q) {
+  const row = state.anki.current;
+  if (!row || !state.anki.flipped) return;
+  if (!state.anki.cram) {
+    const p = getProgress(row);
+    const res = simulateSM2(p, q);
+    state.srs[cardKey(row)] = { state: res.state, ease: res.ease, interval: res.interval, reps: res.reps, due: res.due };
+    saveAnkiSrs();
+    if (res.state === "learning") state.anki.queue.push(row);
+  } else if (q === 1) {
+    state.anki.queue.push(row);
+  }
+  updateCounts();
+  nextAnkiCard();
+}
+
+/* ================= FILE IMPORT / EXPORT / GITHUB / DIR ================= */
+function importJsonText(text, fileName) {
+  try {
+    const parsed = JSON.parse(text);
+    loadDataset(parsed, fileName);
+    showToast(`Đã nạp ${state.vocab.length} từ mới từ ${fileName}`);
+  } catch (e) {
+    showToast("File JSON không hợp lệ: " + e.message);
+  }
+}
+
+function downloadJsonFile() {
+  const blob = new Blob([JSON.stringify(serializeDataset(), null, 2)], { type: "application/json;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = state.fileName || DEFAULT_JSON;
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Đã tải file " + a.download);
+}
+
+function exportAnkiTsv() {
+  if (!state.vocab.length) { showToast("Chưa có từ vựng để xuất."); return; }
+  const lines = state.vocab.map(r => {
+    const extras = state.customCols.map(c => r[c.key]).filter(Boolean).join(" | ");
+    const back = extras ? `${r.vi} (${extras})` : r.vi;
+    const tags = [r.bai, ...r.tag].filter(Boolean).map(t => t.replace(/\s+/g, "_")).join(" ");
+    return `${r.fr.replace(/\t/g, " ")}\t${back.replace(/\t/g, " ")}\t${tags}`;
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "anki-tu-vung-tieng-phap.txt";
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast("Đã xuất file import cho Anki App (.txt)");
+}
+
+async function openLocalFolder() {
+  if (!window.showDirectoryPicker) {
+    showToast("Trình duyệt chưa hỗ trợ mở thư mục. Hãy dùng nút Nhập JSON.");
+    return;
+  }
+  try {
+    const dir = await window.showDirectoryPicker();
+    const files = [];
+    for await (const [name, handle] of dir.entries()) {
+      if (handle.kind === "file" && name.endsWith(".json")) files.push({ name, handle });
+    }
+    if (!files.length) { showToast("Không thấy file .json trong thư mục này."); return; }
+    state.mode = "dir";
+    state.dirFiles = files;
+    updateFileSelector(files.map(f => f.name));
+    await openDirFile(files[0]);
+  } catch (_) {}
+}
+
+async function openDirFile(item) {
+  state.currentDirHandle = item.handle;
+  const f = await item.handle.getFile();
+  importJsonText(await f.text(), item.name);
+  setSync("ok", "Thư mục máy");
+}
+
+function updateFileSelector(names) {
+  const sel = $("fileSelect");
+  sel.hidden = names.length <= 1;
+  sel.innerHTML = names.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join("");
+  sel.value = state.fileName;
+}
+
+async function connectGitHub() {
+  const raw = $("ghRepo").value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\/+$/, "");
+  const [owner, repo] = raw.split("/");
+  if (!owner || !repo) { showToast("Nhập đúng dạng owner/repo"); return; }
+  const branch = $("ghBranch").value.trim() || "main";
+  const token = $("ghToken").value.trim();
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
+
+  try {
+    setSync("busy", "Đang quét GitHub…");
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${branch}?recursive=1`, { headers });
+    if (!res.ok) throw new Error("GitHub " + res.status);
+    const data = await res.json();
+    const files = (data.tree || []).filter(t => t.type === "blob" && t.path.endsWith(".json")).map(t => t.path);
+    if (!files.length) throw new Error("Không tìm thấy file .json");
+
+    state.ghCfg = { owner, repo, branch, token };
+    localStorage.setItem(GH_CFG_KEY, JSON.stringify({ owner, repo, branch }));
+    state.mode = "github";
+    state.ghFiles = files;
+    updateFileSelector(files);
+    await openGitHubFile(files[0]);
+    $("ghDialog").close();
+  } catch (e) {
+    setSync("err", "Lỗi GitHub");
+    showToast("Không quét được GitHub: " + e.message);
+  }
 }
 
 async function openGitHubFile(path) {
-  setSync('busy', `Đang mở ${path}…`);
-  activeFilePath = path;
-  const refQ = ghCfg.branch ? `?ref=${encodeURIComponent(ghCfg.branch)}` : '';
-  const data = await ghApi(`/repos/${ghCfg.owner}/${ghCfg.repo}/contents/${encodeGhPath(path)}${refQ}`);
-  ghFileShas[path] = data.sha;
-
-  const text = b64DecodeUnicode(data.content || '');
-  ghReadOnlyBaseJson = text;
-
-  const localDraft = loadDraftLocal(path);
-  if (!ghCfg.token && localDraft && localDraft !== text) {
-    loadDataset(JSON.parse(localDraft));
-    setSync('busy', `Bản sửa tạm · ${path}`);
-    showNotice(
-      `Đang hiển thị <b>bản sửa tạm</b> của <code>${escHtml(path)}</code> (chưa có Token GitHub để đồng bộ ngược).`,
-      { showGh: true, showReset: true }
-    );
-  } else {
-    loadDataset(JSON.parse(text));
-    if (ghCfg.token) {
-      setSync('ok', `GitHub · ${path}`);
-      showNotice('');
-    } else {
-      setSync('ok', `Chỉ đọc · ${path}`);
-      showNotice(
-        `Đang xem repo <code>${escHtml(ghCfg.owner)}/${escHtml(ghCfg.repo)}</code> ở chế độ <b>chỉ đọc</b>. Nhập Token nếu muốn tự động lưu lên GitHub.`,
-        { showGh: true }
-      );
-    }
-  }
-  updateFileSwitchUI();
+  const { owner, repo, branch, token } = state.ghCfg;
+  const headers = token ? { Authorization: `Bearer ${token}` } : {};
+  const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${encodeURIComponent(path)}?ref=${branch}`, { headers });
+  if (!res.ok) throw new Error("GitHub " + res.status);
+  const j = await res.json();
+  state.ghSha = j.sha;
+  const text = decodeURIComponent(escape(atob(j.content.replace(/\n/g, ""))));
+  importJsonText(text, path);
+  setSync("ok", token ? "GitHub (2 chiều)" : "GitHub (chỉ đọc)");
 }
 
-/* ---------- Quét Thư mục Máy Tính (File System Access API) ---------- */
-async function collectJsonHandles(dir, prefix = '', out = []) {
-  for await (const entry of dir.values()) {
-    if (entry.kind === 'directory') {
-      if (SKIP_DIRS.test(entry.name)) continue;
-      await collectJsonHandles(entry, prefix ? `${prefix}/${entry.name}` : entry.name, out);
-    } else if (entry.kind === 'file') {
-      if (!entry.name.toLowerCase().endsWith('.json')) continue;
-      if (SKIP_JSON_FILES.test(entry.name)) continue;
-      out.push({ path: prefix ? `${prefix}/${entry.name}` : entry.name, handle: entry });
-    }
-  }
-  return out;
-}
-
-async function scanLocalDirectory(handle) {
-  dirHandle = handle;
-  pendingDirHandle = null;
-  await idbSetHandle('dirHandle', handle);
-
-  setSync('busy', 'Đang quét thư mục…');
-  const files = await collectJsonHandles(handle);
-  files.sort((a, b) => a.path.localeCompare(b.path, 'vi'));
-  scannedFiles = files;
-  sourceMode = 'dir';
-  showNotice('');
-
-  if (!scannedFiles.length) {
-    // Tạo file mặc định trong thư mục
-    const newHandle = await handle.getFileHandle(DEFAULT_JSON_FILE, { create: true });
-    const writable = await newHandle.createWritable();
-    await writable.write(JSON.stringify(EMBEDDED_FALLBACK, null, 2));
-    await writable.close();
-    scannedFiles = [{ path: DEFAULT_JSON_FILE, handle: newHandle }];
-  }
-
-  const target = scannedFiles.find(f => f.path === activeFilePath)
-    || scannedFiles.find(f => f.path.endsWith(DEFAULT_JSON_FILE))
-    || scannedFiles[0];
-
-  await openLocalDirFile(target);
-}
-
-async function openLocalDirFile(item) {
-  activeFilePath = item.path;
-  activeFileHandle = item.handle;
-  const file = await activeFileHandle.getFile();
-  lastKnownModified = file.lastModified;
-  const text = await file.text();
-  const parsed = text.trim() ? JSON.parse(text) : EMBEDDED_FALLBACK;
-  loadDataset(parsed);
-  updateFileSwitchUI();
-  setSync('ok', `Đồng bộ · ${activeFilePath}`);
-}
-
-async function handlePickFolderOrFile() {
-  if (window.showDirectoryPicker) {
-    try {
-      const h = await window.showDirectoryPicker({ mode: 'readwrite' });
-      await scanLocalDirectory(h);
-      showToast(`Đã kết nối thư mục (${scannedFiles.length} file .json)`);
-      return;
-    } catch (err) {
-      if (err && err.name === 'AbortError') return;
-    }
-  }
-  // Fallback cho Firefox / Safari / ngữ cảnh không hỗ trợ showDirectoryPicker
-  $('#fallbackInput').click();
-}
-
-async function openUploadedJsonFile(file) {
-  try {
-    const text = await file.text();
-    const parsed = JSON.parse(text);
-    sourceMode = 'local';
-    activeFilePath = file.name || DEFAULT_JSON_FILE;
-    scannedFiles = [{ path: activeFilePath }];
-    loadDataset(parsed);
-    saveDraftLocal(serializeDataset());
-    updateFileSwitchUI();
-    setSync('ok', `Đã mở: ${activeFilePath}`);
-    showNotice('');
-    showToast(`Đã nạp file "${activeFilePath}"`);
-  } catch (err) {
-    showToast('File JSON không hợp lệ: ' + err.message);
-  }
-}
-
-/* ---------- Khởi tạo dữ liệu ban đầu ---------- */
-async function initApp() {
-  loadSavedGhCfg();
-
-  // 1. Thử khôi phục thư mục cục bộ đã lưu trong IndexedDB
-  const savedDir = await idbGetHandle('dirHandle');
-  if (savedDir && savedDir.queryPermission) {
-    try {
-      const perm = await savedDir.queryPermission({ mode: 'readwrite' });
-      if (perm === 'granted') {
-        await scanLocalDirectory(savedDir);
-        return;
-      } else {
-        pendingDirHandle = savedDir;
-      }
-    } catch {}
-  }
-
-  // 2. Nếu có cấu hình GitHub đã lưu
-  if (ghCfg.owner && ghCfg.repo) {
-    try {
-      await scanGitHubRepo();
-      return;
-    } catch (err) {
-      console.warn('GitHub init failed:', err);
-    }
-  }
-
-  // 3. Tự nhận diện GitHub Pages nếu mở từ *.github.io
-  if (/\.github\.io$/i.test(location.hostname)) {
-    const owner = location.hostname.split('.')[0];
-    const repo = location.pathname.split('/').filter(Boolean)[0];
-    if (owner && repo) {
-      ghCfg.owner = owner;
-      ghCfg.repo = repo;
-      try {
-        await scanGitHubRepo();
-        return;
-      } catch {}
-    }
-  }
-
-  // 4. Nếu đang chạy qua HTTP(S), thử tải file mặc định cùng thư mục
-  if (location.protocol.startsWith('http')) {
-    try {
-      const res = await fetch(`./${DEFAULT_JSON_FILE}?t=${Date.now()}`);
-      if (res.ok) {
-        const data = await res.json();
-        sourceMode = 'web';
-        activeFilePath = DEFAULT_JSON_FILE;
-        const draft = loadDraftLocal();
-        if (draft) {
-          loadDataset(JSON.parse(draft));
-          setSync('ok', 'Đã tải bản lưu trên trình duyệt');
-        } else {
-          loadDataset(data);
-          setSync('ok', `Đã tải ${DEFAULT_JSON_FILE}`);
-        }
-        if (pendingDirHandle) {
-          showNotice('Có thư mục máy tính đã kết nối trước đó.', { showReconnect: true });
-        }
-        return;
-      }
-    } catch {}
-  }
-
-  // 5. Mở bản lưu cục bộ (localStorage) hoặc dữ liệu mẫu tích hợp
-  sourceMode = 'embedded';
-  activeFilePath = DEFAULT_JSON_FILE;
-  const saved = loadDraftLocal();
-  if (saved) {
-    try {
-      loadDataset(JSON.parse(saved));
-      setSync('ok', 'Đã tải bản lưu trên trình duyệt');
-    } catch {
-      loadDataset(EMBEDDED_FALLBACK);
-      setSync('ok', 'Dữ liệu mẫu · Tự lưu trình duyệt');
-    }
-  } else {
-    loadDataset(EMBEDDED_FALLBACK);
-    setSync('ok', 'Dữ liệu mẫu · Tự lưu trình duyệt');
-  }
-
-  if (pendingDirHandle) {
-    showNotice('Có thư mục máy tính đã kết nối lần trước. Bấm để bật lại đồng bộ 2 chiều.', { showReconnect: true });
-  }
-}
-
-/* =====================================================================
-   HỘP THOẠI ⚡ AI SỬA NHANH (NGỮ PHÁP & TỪ VỰNG)
-   ===================================================================== */
-function setAiTarget(target) {
-  aiTarget = target === 'vocab' ? 'vocab' : 'grammar';
-  $('#aiTargetGrammar').classList.toggle('active', aiTarget === 'grammar');
-  $('#aiTargetVocab').classList.toggle('active', aiTarget === 'vocab');
-  $('#aiSyncVocabWrap').hidden = aiTarget !== 'grammar';
-  updateAiPreview();
-}
-
-function buildAiPrompt() {
-  const task = $('#aiTaskInput').value.trim() || (
-    aiTarget === 'grammar'
-      ? 'Soạn thêm 1 bài ngữ pháp tiếng Pháp mới đầy đủ ví dụ và 5 từ vựng liên quan.'
-      : 'Bổ sung thêm 10 từ vựng tiếng Pháp mới kèm nghĩa tiếng Việt, bài và tag.'
-  );
-  const currentJson = serializeDataset();
-
-  if (aiTarget === 'grammar') {
-    return `Bạn là trợ lý học tiếng Pháp. Dưới đây là file JSON hiện tại của tôi ("${activeFilePath}"):
-
-\`\`\`json
-${currentJson}
-\`\`\`
-
-Yêu cầu của tôi: ${task}
-
-Hãy trả về CHỈ MỘT khối JSON hợp lệ theo đúng cấu trúc:
-{
-  "grammar": [
-    {
-      "bai": "Bài 03",
-      "title": "Tiêu đề bài ngữ pháp",
-      "status": "learning",
-      "date": "${todayISO()}",
-      "tag": ["tag1", "tag2"],
-      "html": "<h2>1. Quy tắc</h2><p>...</p><div class=\\"rule-box\\">...</div><div class=\\"example-box\\">...</div>"
-    }
-  ],
-  "vocab": [
-    {
-      "fr": "từ tiếng Pháp",
-      "vi": "nghĩa tiếng Việt",
-      "bai": "Bài 03",
-      "tag": ["loại từ", "chủ đề"],
-      "date": "${todayISO()}"
-    }
-  ]
-}
-Chỉ trả về các bài/từ mới cần thêm hoặc cập nhật (không cần lặp lại phần cũ nếu không sửa).`;
-  }
-
-  return `Bạn là trợ lý học tiếng Pháp. Dưới đây là dữ liệu từ vựng hiện tại của tôi ("${activeFilePath}"):
-
-\`\`\`json
-${currentJson}
-\`\`\`
-
-Yêu cầu của tôi: ${task}
-
-Hãy trả về CHỈ MỘT mảng JSON hợp lệ cho các từ vựng cần thêm/cập nhật:
-[
-  {
-    "fr": "từ tiếng Pháp",
-    "vi": "nghĩa tiếng Việt",
-    "bai": "Bài 03",
-    "tag": ["danh từ", "chủ đề"],
-    "date": "${todayISO()}"
-  }
-]`;
-}
-
-function markdownToHtml(md) {
-  const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
-  let html = '';
-  let inUl = false;
-  let inOl = false;
-
-  const closeLists = () => {
-    if (inUl) { html += '</ul>'; inUl = false; }
-    if (inOl) { html += '</ol>'; inOl = false; }
-  };
-  const inlineFmt = s => escHtml(s)
-    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
-    .replace(/\*(.+?)\*/g, '<i>$1</i>')
-    .replace(/`(.+?)`/g, '<code>$1</code>');
-
-  for (const rawLine of lines) {
-    const line = rawLine.trim();
-    if (!line) {
-      closeLists();
-      continue;
-    }
-    if (/^###\s+/.test(line)) { closeLists(); html += `<h3>${inlineFmt(line.replace(/^###\s+/, ''))}</h3>`; continue; }
-    if (/^##\s+/.test(line))  { closeLists(); html += `<h2>${inlineFmt(line.replace(/^##\s+/, ''))}</h2>`; continue; }
-    if (/^#\s+/.test(line))   { closeLists(); html += `<h1>${inlineFmt(line.replace(/^#\s+/, ''))}</h1>`; continue; }
-    if (/^[-*•]\s+/.test(line)) {
-      if (inOl) { html += '</ol>'; inOl = false; }
-      if (!inUl) { html += '<ul>'; inUl = true; }
-      html += `<li>${inlineFmt(line.replace(/^[-*•]\s+/, ''))}</li>`;
-      continue;
-    }
-    if (/^\d+[.)]\s+/.test(line)) {
-      if (inUl) { html += '</ul>'; inUl = false; }
-      if (!inOl) { html += '<ol>'; inOl = true; }
-      html += `<li>${inlineFmt(line.replace(/^\d+[.)]\s+/, ''))}</li>`;
-      continue;
-    }
-    if (/^>\s+/.test(line)) {
-      closeLists();
-      html += `<blockquote>${inlineFmt(line.replace(/^>\s+/, ''))}</blockquote>`;
-      continue;
-    }
-    closeLists();
-    html += `<p>${inlineFmt(line)}</p>`;
-  }
-  closeLists();
-  return html;
-}
-
-function extractJsonCandidate(raw) {
-  const s = String(raw || '').trim();
-  const fenced = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
-  if (fenced) return fenced[1].trim();
-  return s;
-}
-
-function parseAiInput(raw) {
-  const txt = String(raw || '').trim();
-  if (!txt) return null;
-
-  // 1. Thử đọc JSON
-  try {
-    const candidate = extractJsonCandidate(txt);
-    const parsed = JSON.parse(candidate);
-    let gList = [];
-    let vList = [];
-
-    if (Array.isArray(parsed)) {
-      const looksGrammar = parsed.length > 0 && parsed.some(x => x && typeof x === 'object' && ('html' in x || 'content' in x || 'title' in x) && !('fr' in x));
-      if (looksGrammar) gList = parsed.map((d, i) => normalizeGrammarDoc(d, grammarDocs.length + i));
-      else vList = parsed.map((r, i) => normalizeRow(r, rows.length + i));
-    } else if (parsed && typeof parsed === 'object') {
-      for (const k of GRAMMAR_KEYS) {
-        if (Array.isArray(parsed[k])) { gList = parsed[k].map((d, i) => normalizeGrammarDoc(d, grammarDocs.length + i)); break; }
-      }
-      for (const k of VOCAB_KEYS) {
-        if (Array.isArray(parsed[k])) { vList = parsed[k].map((r, i) => normalizeRow(r, rows.length + i)); break; }
-      }
-      if (!gList.length && !vList.length) {
-        if ('title' in parsed || 'html' in parsed || 'content' in parsed) {
-          gList = [normalizeGrammarDoc(parsed, grammarDocs.length)];
-        } else if ('fr' in parsed || 'vi' in parsed) {
-          vList = [normalizeRow(parsed, rows.length)];
-        }
-      }
-    }
-
-    if (gList.length || vList.length) {
-      return { kind: 'json', grammar: gList, vocab: vList };
-    }
-  } catch {}
-
-  // 2. Nếu không phải JSON: xử lý theo mục tiêu
-  if (aiTarget === 'vocab') {
-    const lines = txt.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-    const vList = [];
-    for (const line of lines) {
-      const parts = line.split(/\t|\s+[-–—:]\s+|\s*\|\s*/).map(p => p.trim()).filter(Boolean);
-      if (parts.length >= 2) {
-        vList.push(normalizeRow({
-          fr: parts[0].replace(/^[-*•\d.)\s]+/, ''),
-          vi: parts[1],
-          bai: parts[2] || (getActiveDoc()?.bai || 'Bài 01'),
-          tag: parts[3] || ''
-        }, rows.length + vList.length));
-      }
-    }
-    if (vList.length) return { kind: 'text-vocab', grammar: [], vocab: vList };
-    return { error: 'Không nhận diện được dữ liệu từ vựng. Hãy dán JSON mảng [...] hoặc mỗi dòng theo dạng: "từ tiếng Pháp - nghĩa tiếng Việt".' };
-  }
-
-  // Ngữ pháp từ HTML hoặc Markdown/văn bản thường
-  const isHtml = /<(h[1-6]|p|div|table|ul|ol|blockquote)\b/i.test(txt);
-  const html = isHtml ? txt.replace(/^```html\s*|\s*```$/gi, '').trim() : markdownToHtml(txt);
-  const firstHeading = txt.match(/^#+\s+(.+)$/m);
-  const title = firstHeading ? firstHeading[1].trim() : (stripHtml(html).slice(0, 60) || 'Ghi chú ngữ pháp từ AI');
-  const doc = normalizeGrammarDoc({
-    bai: `Bài ${String(grammarDocs.length + 1).padStart(2, '0')}`,
-    title,
-    status: 'learning',
-    date: todayISO(),
-    tag: ['AI'],
-    html
-  }, grammarDocs.length);
-  return { kind: 'text-grammar', grammar: [doc], vocab: [] };
-}
-
-function updateAiPreview() {
-  const box = $('#aiPreview');
-  const applyBtn = $('#btnAiApply');
-  const raw = $('#aiPasteInput').value;
-
-  if (!raw.trim()) {
-    box.hidden = true;
-    applyBtn.disabled = true;
-    parsedAiPlan = null;
-    return;
-  }
-
-  const plan = parseAiInput(raw);
-  parsedAiPlan = plan;
-  box.hidden = false;
-
-  if (!plan || plan.error) {
-    box.className = 'ai-preview err';
-    box.textContent = plan?.error || 'Chưa nhận diện được dữ liệu hợp lệ.';
-    applyBtn.disabled = true;
-    return;
-  }
-
-  box.className = 'ai-preview';
-  applyBtn.disabled = false;
-  const summary = [];
-  if (plan.grammar.length) summary.push(`<b>${plan.grammar.length} bài ngữ pháp</b>`);
-  if (plan.vocab.length) summary.push(`<b>${plan.vocab.length} từ vựng</b>`);
-  const listItems = [
-    ...plan.grammar.slice(0, 3).map(g => `<li>📝 ${escHtml(g.bai ? g.bai + ': ' : '')}${escHtml(g.title)}</li>`),
-    ...plan.vocab.slice(0, 3).map(v => `<li>📊 ${escHtml(v.fr)} — ${escHtml(v.vi)}</li>`)
-  ].join('');
-  box.innerHTML = `Nhận diện thành công: ${summary.join(' và ')}.${listItems ? `<ul>${listItems}</ul>` : ''}`;
-}
-
-function applyAiPlan() {
-  if (!parsedAiPlan || parsedAiPlan.error) return;
-  const mode = $('#aiMode').value;
-  const syncVocab = $('#aiSyncVocab').checked;
-  const { grammar: gList, vocab: vList } = parsedAiPlan;
-
-  let addedG = 0, updatedG = 0, addedV = 0, updatedV = 0;
-
-  // Áp dụng Ngữ pháp
-  if (aiTarget === 'grammar') {
-    if (gList.length) {
-      if (mode === 'replace') {
-        grammarDocs = gList;
-        activeDocId = grammarDocs[0]?.id || null;
-        addedG = gList.length;
-      } else if (mode === 'append' && getActiveDoc()) {
-        const cur = getActiveDoc();
-        cur.html = (cur.html || '') + '<hr>' + gList.map(g => g.html).join('<hr>');
-        updatedG = 1;
-      } else {
-        for (const g of gList) {
-          const existing = grammarDocs.find(x =>
-            x.id === g.id || (normStr(x.title) === normStr(g.title) && normStr(x.bai) === normStr(g.bai))
-          );
-          if (existing) {
-            existing.html = g.html;
-            existing.date = g.date || existing.date;
-            if (g.tag.length) existing.tag = [...new Set([...existing.tag, ...g.tag])];
-            activeDocId = existing.id;
-            updatedG++;
-          } else {
-            grammarDocs.push(g);
-            activeDocId = g.id;
-            addedG++;
-          }
-        }
-      }
-    } else if (vList.length) {
-      // Nếu AI chỉ trả từ vựng nhưng đang ở mục tiêu Ngữ pháp -> chèn bảng từ vào trang đang mở
-      const tableHtml = `<div class="ai-vocab-block"><h3>Từ mới bổ sung</h3><table><thead><tr><th>Tiếng Pháp</th><th>Nghĩa tiếng Việt</th><th>Tag</th></tr></thead><tbody>${
-        vList.map(v => `<tr><td><b>${escHtml(v.fr)}</b></td><td>${escHtml(v.vi)}</td><td>${escHtml((v.tag || []).join(', '))}</td></tr>`).join('')
-      }</tbody></table></div>`;
-      if (getActiveDoc()) {
-        getActiveDoc().html = (getActiveDoc().html || '') + tableHtml;
-        updatedG = 1;
-      } else {
-        createNewGrammarDoc({ title: 'Từ vựng mới từ AI', html: tableHtml });
-        addedG = 1;
-      }
-    }
-  }
-
-  // Áp dụng Từ vựng
-  if (vList.length && (aiTarget === 'vocab' || syncVocab)) {
-    const coreKeys = new Set(CORE_COLS.map(c => c.key));
-    for (const v of vList) {
-      for (const k of Object.keys(v)) {
-        if (k !== '_id' && !coreKeys.has(k) && !customCols.includes(k)) customCols.push(k);
-      }
-    }
-
-    if (mode === 'replace' && aiTarget === 'vocab') {
-      rows = vList;
-      addedV = vList.length;
-    } else {
-      for (const v of vList) {
-        const existing = rows.find(r => normStr(r.fr) && normStr(r.fr) === normStr(v.fr));
-        if (existing && mode === 'merge') {
-          if (v.vi) existing.vi = v.vi;
-          if (v.bai) existing.bai = v.bai;
-          if (v.tag.length) existing.tag = [...new Set([...(existing.tag || []), ...v.tag])];
-          for (const k of customCols) { if (v[k]) existing[k] = v[k]; }
-          updatedV++;
-        } else {
-          v.stt = rows.reduce((m, r) => Math.max(m, Number(r.stt) || 0), 0) + 1;
-          rows.push(v);
-          addedV++;
-        }
-      }
-    }
-  }
-
-  $('#autoEditDialog').close();
-  $('#aiPasteInput').value = '';
-  updateAiPreview();
-  renderAll();
-  scheduleSave('Cập nhật dữ liệu từ AI');
-
-  const msgParts = [];
-  if (addedG) msgParts.push(`+${addedG} bài ngữ pháp`);
-  if (updatedG) msgParts.push(`cập nhật ${updatedG} bài ngữ pháp`);
-  if (addedV) msgParts.push(`+${addedV} từ vựng`);
-  if (updatedV) msgParts.push(`cập nhật ${updatedV} từ vựng`);
-  showToast('Đã áp dụng: ' + (msgParts.join(', ') || 'hoàn tất'));
-}
-
-/* =====================================================================
-   GẮN TOÀN BỘ SỰ KIỆN CHO CÁC NÚT & PHÍM TẮT
-   ===================================================================== */
+/* ================= EVENTS & INIT ================= */
 function bindEvents() {
-  // 1. Chuyển tab Ngữ pháp <-> Từ vựng
-  $('#tabGrammar').addEventListener('click', () => switchView('grammar'));
-  $('#tabVocab').addEventListener('click', () => switchView('vocab'));
+  $("tabGrammar").onclick = () => switchView("grammar");
+  $("tabVocab").onclick = () => switchView("vocab");
+  $("tabAnki").onclick = () => switchView("anki");
 
-  // 2. Chuyển file JSON đã quét
-  $('#fileSelect').addEventListener('change', async e => {
-    const path = e.target.value;
-    if (!path || path === activeFilePath) return;
+  // Header actions & dropdown
+  $("btnImportJson").onclick = () => $("inpJsonFile").click();
+  $("btnAnkiImport").onclick = () => $("inpJsonFile").click();
+  $("inpJsonFile").onchange = async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    importJsonText(await f.text(), f.name);
+    e.target.value = "";
+  };
+  $("btnDownload").onclick = downloadJsonFile;
+
+  $("btnMoreMenu").onclick = e => {
+    e.stopPropagation();
+    $("moreMenu").hidden = !$("moreMenu").hidden;
+  };
+  document.addEventListener("click", () => { $("moreMenu").hidden = true; });
+
+  $("miGitHub").onclick = () => {
+    const saved = JSON.parse(localStorage.getItem(GH_CFG_KEY) || "null");
+    if (saved) { $("ghRepo").value = `${saved.owner}/${saved.repo}`; $("ghBranch").value = saved.branch; }
+    $("btnGhDisconnect").hidden = state.mode !== "github";
+    $("ghDialog").showModal();
+  };
+  $("btnGhConnect").onclick = connectGitHub;
+  $("btnGhDisconnect").onclick = () => {
+    state.mode = "local"; state.ghCfg = null; $("fileSelect").hidden = true;
+    setSync("ok", "Sẵn sàng"); $("ghDialog").close();
+  };
+
+  $("miFolder").onclick = openLocalFolder;
+  $("miAi").onclick = () => { $("aiPasteInput").value = ""; $("aiDialog").showModal(); };
+  $("btnAiApply").onclick = () => {
     try {
-      if (sourceMode === 'gh') {
-        await openGitHubFile(path);
-      } else if (sourceMode === 'dir') {
-        const item = scannedFiles.find(f => f.path === path);
-        if (item) await openLocalDirFile(item);
-      }
-    } catch (err) {
-      showToast('Không mở được file: ' + err.message);
-    }
-  });
-
-  // 3. Các nút trên Header
-  $('#btnGitHub').addEventListener('click', () => {
-    $('#ghRepo').value = ghCfg.owner && ghCfg.repo ? `${ghCfg.owner}/${ghCfg.repo}` : '';
-    $('#ghBranch').value = ghCfg.branch || '';
-    $('#ghToken').value = ghCfg.token || '';
-    $('#ghRememberToken').checked = !!ghCfg.rememberToken;
-    $('#btnGhDisconnect').hidden = !(ghCfg.owner && ghCfg.repo);
-    $('#ghDialog').showModal();
-  });
-
-  $('#btnScanDir').addEventListener('click', handlePickFolderOrFile);
-  $('#fallbackInput').addEventListener('change', e => {
-    const f = e.target.files?.[0];
-    if (f) openUploadedJsonFile(f);
-    e.target.value = '';
-  });
-
-  $('#btnAutoEdit').addEventListener('click', () => {
-    setAiTarget(activeView === 'vocab' ? 'vocab' : 'grammar');
-    $('#autoEditDialog').showModal();
-  });
-
-  $('#btnReload').addEventListener('click', async () => {
-    try {
-      if (sourceMode === 'gh' && ghCfg.owner && ghCfg.repo) {
-        await scanGitHubRepo();
-        showToast('Đã tải lại từ GitHub');
-      } else if (sourceMode === 'dir' && dirHandle) {
-        await scanLocalDirectory(dirHandle);
-        showToast('Đã quét lại thư mục máy tính');
+      const parsed = JSON.parse($("aiPasteInput").value.trim());
+      if ($("aiMergeMode").checked) {
+        const arr = Array.isArray(parsed) ? parsed : (parsed.vocab || []);
+        arr.forEach(item => state.vocab.push(normalizeVocabRow(item, state.vocab.length)));
+        if (parsed.grammar) parsed.grammar.forEach(g => state.grammar.push(normalizeGrammarDoc(g, state.grammar.length)));
+        scheduleSave(); renderAll();
+        showToast(`Đã gộp thêm ${arr.length} từ mới`);
       } else {
-        await initApp();
-        showToast('Đã làm mới dữ liệu');
+        loadDataset(parsed, state.fileName);
+        showToast(`Đã thay thế bằng ${state.vocab.length} từ mới`);
       }
-    } catch (err) {
-      showToast('Lỗi tải lại: ' + err.message);
+      $("aiDialog").close();
+    } catch (e) { showToast("JSON không hợp lệ: " + e.message); }
+  };
+
+  $("miRaw").onclick = () => {
+    $("rawTitle").textContent = state.fileName;
+    $("rawPre").textContent = JSON.stringify(serializeDataset(), null, 2);
+    $("rawDialog").showModal();
+  };
+  $("btnCopyJson").onclick = () => {
+    navigator.clipboard.writeText($("rawPre").textContent);
+    showToast("Đã copy mã JSON");
+  };
+  $("miExportTsv").onclick = exportAnkiTsv;
+  $("miResetAnki").onclick = () => {
+    if (!confirm("Đặt lại toàn bộ tiến độ ôn tập Anki về ban đầu?")) return;
+    state.srs = {};
+    saveAnkiSrs();
+    updateCounts();
+    renderAnkiOverview();
+    showToast("Đã đặt lại tiến độ Anki");
+  };
+
+  $("fileSelect").onchange = async e => {
+    const name = e.target.value;
+    if (state.mode === "dir") {
+      const f = state.dirFiles.find(x => x.name === name);
+      if (f) await openDirFile(f);
+    } else if (state.mode === "github") {
+      await openGitHubFile(name);
     }
+  };
+
+  // Drag & Drop JSON anywhere
+  document.addEventListener("dragover", e => { e.preventDefault(); document.body.classList.add("drag-over"); });
+  document.addEventListener("dragleave", e => { if (!e.relatedTarget) document.body.classList.remove("drag-over"); });
+  document.addEventListener("drop", async e => {
+    e.preventDefault(); document.body.classList.remove("drag-over");
+    const f = [...e.dataTransfer.files].find(x => x.name.endsWith(".json"));
+    if (f) importJsonText(await f.text(), f.name);
   });
 
-  $('#btnViewRaw').addEventListener('click', () => {
-    $('#rawDlgTitle').textContent = `Nội dung file: ${activeFilePath}`;
-    $('#rawJsonPre').textContent = serializeDataset();
-    $('#rawDialog').showModal();
-  });
+  // Grammar events
+  $("btnToggleSide").onclick = () => $("wordSidebar").classList.toggle("collapsed");
+  $("btnNewDoc").onclick = createGrammarDoc;
+  $("btnNewDocEmpty").onclick = createGrammarDoc;
+  $("gSearch").oninput = renderGrammar;
 
-  $('#btnDownload').addEventListener('click', () => {
-    const blob = new Blob([serializeDataset()], { type: 'application/json;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = (activeFilePath.split('/').pop()) || DEFAULT_JSON_FILE;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    URL.revokeObjectURL(url);
-    showToast(`Đã tải xuống ${a.download}`);
-  });
-
-  // 4. Các nút trên Notice Bar
-  $('#btnNoticeGh').addEventListener('click', () => $('#btnGitHub').click());
-  $('#btnReconnectDir').addEventListener('click', async () => {
-    if (!pendingDirHandle) return handlePickFolderOrFile();
-    try {
-      const perm = await pendingDirHandle.requestPermission({ mode: 'readwrite' });
-      if (perm === 'granted') {
-        await scanLocalDirectory(pendingDirHandle);
-        showToast('Đã kết nối lại thư mục thành công');
-      }
-    } catch {
-      handlePickFolderOrFile();
+  $("docList").onclick = e => {
+    const del = e.target.closest("[data-del]");
+    if (del) {
+      const id = del.dataset.del;
+      state.grammar = state.grammar.filter(d => d.id !== id);
+      if (state.activeDocId === id) state.activeDocId = state.grammar[0]?.id || null;
+      scheduleSave(); renderAll(); return;
     }
-  });
-  $('#btnResetGithub').addEventListener('click', () => {
-    if (!ghReadOnlyBaseJson) return;
-    clearDraftLocal(activeFilePath);
-    loadDataset(JSON.parse(ghReadOnlyBaseJson));
-    setSync('ok', `Chỉ đọc · ${activeFilePath}`);
-    showNotice(
-      `Đang xem repo <code>${escHtml(ghCfg.owner)}/${escHtml(ghCfg.repo)}</code> ở chế độ <b>chỉ đọc</b>. Nhập Token nếu muốn tự động lưu lên GitHub.`,
-      { showGh: true }
-    );
-    showToast('Đã khôi phục bản gốc từ GitHub');
-  });
+    const item = e.target.closest(".doc-item");
+    if (item) { state.activeDocId = item.dataset.id; renderGrammar(); }
+  };
 
-  // 5. Thanh Ribbon Word (Ngữ pháp)
-  $('#btnToggleSidebar').addEventListener('click', () => {
-    $('#wordSidebar').classList.toggle('collapsed');
+  ["docTitle","docBai","docStatus","docDate","docTag"].forEach(id => {
+    $(id).oninput = () => {
+      const doc = state.grammar.find(d => d.id === state.activeDocId);
+      if (!doc) return;
+      doc.title = $("docTitle").value;
+      doc.bai = $("docBai").value;
+      doc.status = $("docStatus").value;
+      doc.date = $("docDate").value;
+      doc.tag = parseTags($("docTag").value);
+      scheduleSave();
+      renderGrammar();
+    };
   });
+  $("docEditor").oninput = () => {
+    const doc = state.grammar.find(d => d.id === state.activeDocId);
+    if (!doc) return;
+    doc.html = $("docEditor").innerHTML;
+    scheduleSave();
+  };
 
-  // Ngăn mất vùng chọn khi bấm các nút định dạng trên thanh Ribbon
-  $$('#wordRibbon .ribbon-btn').forEach(btn => {
-    btn.addEventListener('mousedown', e => e.preventDefault());
+  document.querySelectorAll(".g-toolbar [data-cmd]").forEach(b => {
+    b.onclick = () => { $("docEditor").focus(); document.execCommand(b.dataset.cmd); };
   });
-
-  $$('#wordRibbon .ribbon-btn[data-cmd]').forEach(btn => {
-    btn.addEventListener('click', () => execWordCmd(btn.dataset.cmd));
-  });
-
-  $('#fmtBlock').addEventListener('change', e => {
-    execWordCmd('formatBlock', e.target.value);
-  });
-
-  $('#fmtColor').addEventListener('change', e => {
-    if (e.target.value) {
-      execWordCmd('foreColor', e.target.value);
-      e.target.value = '';
-    }
-  });
-
-  $('#btnHighlight').addEventListener('click', () => {
-    if (!getActiveDoc()) return;
-    restoreEditorSelection();
+  $("fmtBlock").onchange = e => { $("docEditor").focus(); document.execCommand("formatBlock", false, e.target.value); };
+  $("btnHighlight").onclick = () => {
+    $("docEditor").focus();
     const sel = window.getSelection();
-    if (sel && !sel.isCollapsed) {
-      const curBg = document.queryCommandValue('hiliteColor') || document.queryCommandValue('backColor') || '';
-      const isYellow = /254,\s*240,\s*138|fef08a/i.test(curBg);
-      execWordCmd('hiliteColor', isYellow ? 'transparent' : '#fef08a');
-    } else {
-      showToast('Hãy bôi đen đoạn chữ cần tô sáng');
+    if (sel && !sel.isCollapsed) document.execCommand("insertHTML", false, `<mark>${esc(sel.toString())}</mark>`);
+  };
+  $("btnInsertTable").onclick = () => {
+    $("docEditor").focus();
+    document.execCommand("insertHTML", false, `<table><tr><th>Chủ ngữ</th><th>Chia động từ</th></tr><tr><td>Je</td><td>…</td></tr><tr><td>Tu</td><td>…</td></tr></table><p></p>`);
+  };
+  $("btnInsertRule").onclick = () => {
+    $("docEditor").focus();
+    document.execCommand("insertHTML", false, `<div class="rule-box"><b>Quy tắc:</b> Nhập công thức tại đây…</div><p></p>`);
+  };
+  $("btnSpeakSel").onclick = () => {
+    const sel = window.getSelection()?.toString().trim();
+    speakFr(sel || $("docTitle").value);
+  };
+
+  // Vocab events (filter, edit, add, delete horizontal rows)
+  $("qSearch").oninput = renderVocab;
+  $("fBai").onchange = renderVocab;
+  $("fTag").onchange = renderVocab;
+  $("btnClearFilter").onclick = () => { $("qSearch").value = ""; $("fBai").value = ""; $("fTag").value = ""; renderVocab(); };
+
+  $("btnRenumber").onclick = () => {
+    state.vocab.forEach((r, i) => { r.stt = i + 1; });
+    scheduleSave(); renderVocab(); showToast("Đã đánh lại STT từ 1");
+  };
+
+  $("btnAddCol").onclick = () => { $("colLabel").value = ""; $("colKey").value = ""; $("colDialog").showModal(); };
+  $("colLabel").oninput = () => { $("colKey").value = slugKey($("colLabel").value); };
+  $("btnColSave").onclick = () => {
+    const label = $("colLabel").value.trim();
+    const key = slugKey($("colKey").value || label);
+    if (!label) return;
+    if (!getAllCols().some(c => c.key === key)) {
+      state.customCols.push({ key, label });
+      scheduleSave(); renderVocab();
     }
-  });
+    $("colDialog").close();
+  };
 
-  $('#btnInsertTable').addEventListener('click', () => {
-    insertHtmlAtCursor(`
-      <table>
-        <thead><tr><th>Đại từ / Mục</th><th>Tiếng Pháp</th><th>Nghĩa / Ghi chú</th></tr></thead>
-        <tbody>
-          <tr><td>Je</td><td>…</td><td>…</td></tr>
-          <tr><td>Tu</td><td>…</td><td>…</td></tr>
-          <tr><td>Il / Elle</td><td>…</td><td>…</td></tr>
-        </tbody>
-      </table><p><br></p>
-    `);
-  });
+  $("btnCancelSelect").onclick = () => { state.selectedIds.clear(); renderVocab(); };
+  $("btnDeleteSelected").onclick = () => deleteVocabRows([...state.selectedIds]);
 
-  $('#btnInsertRule').addEventListener('click', () => {
-    insertHtmlAtCursor('<div class="rule-box"><b>💡 Quy tắc:</b> Nhập công thức hoặc quy tắc ngữ pháp tại đây…</div><p><br></p>');
-  });
-
-  $('#btnInsertExample').addEventListener('click', () => {
-    insertHtmlAtCursor('<div class="example-box"><b>💬 Ví dụ:</b> <i>Câu tiếng Pháp…</i> — Nghĩa tiếng Việt…</div><p><br></p>');
-  });
-
-  $('#btnSpeakSel').addEventListener('click', () => {
-    const selText = window.getSelection()?.toString().trim();
-    if (selText) {
-      speakFrench(selText);
-    } else if (getActiveDoc()) {
-      speakFrench(getActiveDoc().title);
-    } else {
-      showToast('Hãy bôi đen đoạn tiếng Pháp cần đọc');
+  $("thead").onclick = e => {
+    if (e.target.id === "chkAllRows") {
+      const visible = getFilteredVocab();
+      if (e.target.checked) visible.forEach(r => state.selectedIds.add(r._id));
+      else visible.forEach(r => state.selectedIds.delete(r._id));
+      renderVocab(); return;
     }
-  });
-
-  $('#btnPrintDoc').addEventListener('click', () => window.print());
-
-  // 6. Cột Mục lục & Trình soạn thảo Ngữ pháp
-  $('#gSearch').addEventListener('input', e => {
-    gFilter.q = e.target.value;
-    renderGrammarList();
-  });
-  $('#gFilterStatus').addEventListener('change', e => {
-    gFilter.status = e.target.value;
-    renderGrammarList();
-  });
-  $('#btnNewDoc').addEventListener('click', () => createNewGrammarDoc());
-  $('#btnNewDocEmpty').addEventListener('click', () => createNewGrammarDoc());
-
-  $('#docTitle').addEventListener('input', e => {
-    const doc = getActiveDoc();
-    if (!doc) return;
-    doc.title = e.target.value;
-    const itemTitle = $(`.doc-item[data-id="${CSS.escape(doc.id)}"] .doc-item-title`);
-    if (itemTitle) itemTitle.textContent = doc.title.trim() || 'Chưa đặt tên';
-    scheduleSave(`Đổi tiêu đề: ${doc.title.trim()}`);
-  });
-  $('#docTitle').addEventListener('blur', e => {
-    const doc = getActiveDoc();
-    if (!doc) return;
-    doc.title = e.target.value.trim();
-    e.target.value = doc.title;
-  });
-
-  $('#docBai').addEventListener('input', e => {
-    const doc = getActiveDoc();
-    if (!doc) return;
-    doc.bai = e.target.value;
-    renderGrammarList();
-    scheduleSave(`Cập nhật bài: ${doc.bai}`);
-  });
-
-  $('#docStatus').addEventListener('change', e => {
-    const doc = getActiveDoc();
-    if (!doc) return;
-    doc.status = e.target.value;
-    e.target.className = 'status-select ' + doc.status;
-    renderGrammarProgress();
-    renderGrammarList();
-    scheduleSave(`Cập nhật tiến trình: ${doc.title}`);
-  });
-
-  $('#docDate').addEventListener('input', e => {
-    const doc = getActiveDoc();
-    if (!doc) return;
-    doc.date = e.target.value.trim();
-    renderGrammarList();
-    scheduleSave(`Cập nhật ngày: ${doc.title}`);
-  });
-
-  $('#docTag').addEventListener('input', e => {
-    const doc = getActiveDoc();
-    if (!doc) return;
-    doc.tag = parseTags(e.target.value);
-    scheduleSave(`Cập nhật tag: ${doc.title}`);
-  });
-
-  const editor = $('#docEditor');
-  editor.addEventListener('input', syncEditorToDoc);
-  editor.addEventListener('keyup', () => { saveEditorSelection(); updateRibbonActiveState(); });
-  editor.addEventListener('mouseup', () => { saveEditorSelection(); updateRibbonActiveState(); });
-  document.addEventListener('selectionchange', () => {
-    if (activeView === 'grammar') {
-      saveEditorSelection();
-      updateRibbonActiveState();
+    const delCol = e.target.closest("[data-delcol]");
+    if (delCol) {
+      const k = delCol.dataset.delcol;
+      state.customCols = state.customCols.filter(c => c.key !== k);
+      state.vocab.forEach(r => delete r[k]);
+      scheduleSave(); renderVocab(); return;
     }
-  });
-
-  // 7. Bộ lọc & nút của Bảng Từ Vựng
-  $('#qSearch').addEventListener('input', e => {
-    filterState.q = e.target.value;
-    $('#btnClearFilter').hidden = !(filterState.q || filterState.bai || filterState.tag || filterState.date);
-    renderTable();
-  });
-  $('#fBai').addEventListener('change', e => { filterState.bai = e.target.value; renderFilterOptions(); renderTable(); });
-  $('#fTag').addEventListener('change', e => { filterState.tag = e.target.value; renderFilterOptions(); renderTable(); });
-  $('#fDate').addEventListener('change', e => { filterState.date = e.target.value; renderFilterOptions(); renderTable(); });
-  $('#btnClearFilter').addEventListener('click', () => {
-    filterState = { q: '', bai: '', tag: '', date: '' };
-    $('#qSearch').value = '';
-    renderFilterOptions();
-    renderTable();
-  });
-  $('#btnAddCol').addEventListener('click', openAddColDialog);
-  $('#btnRenumber').addEventListener('click', renumberRows);
-
-  // 8. Dialog GitHub
-  $('#btnGhX').addEventListener('click', () => $('#ghDialog').close());
-  $('#btnGhCancel').addEventListener('click', () => $('#ghDialog').close());
-  $('#btnGhDisconnect').addEventListener('click', () => {
-    clearGhCfg();
-    sourceMode = 'embedded';
-    scannedFiles = [];
-    updateFileSwitchUI();
-    showNotice('');
-    setSync('ok', 'Đã ngắt GitHub · Lưu trình duyệt');
-    $('#ghDialog').close();
-    showToast('Đã ngắt kết nối GitHub');
-  });
-  $('#btnGhConnect').addEventListener('click', async () => {
-    const parsed = parseRepoInput($('#ghRepo').value);
-    if (!parsed) {
-      showToast('Hãy nhập đúng dạng owner/repo (VD: ten-ban/so-tu-vung)');
-      $('#ghRepo').focus();
-      return;
+    const th = e.target.closest("th[data-sort]");
+    if (th) {
+      const k = th.dataset.sort;
+      state.sort = state.sort.key === k ? { key: k, dir: -state.sort.dir } : { key: k, dir: 1 };
+      renderVocab();
     }
-    ghCfg.owner = parsed.owner;
-    ghCfg.repo = parsed.repo;
-    ghCfg.branch = $('#ghBranch').value.trim();
-    ghCfg.token = $('#ghToken').value.trim();
-    ghCfg.rememberToken = $('#ghRememberToken').checked;
-    saveGhCfg();
+  };
 
-    $('#btnGhConnect').disabled = true;
-    try {
-      await scanGitHubRepo();
-      $('#ghDialog').close();
-      showToast(`Đã kết nối GitHub (${scannedFiles.length} file .json)`);
-    } catch (err) {
-      setSync('err', 'Lỗi kết nối GitHub');
-      showToast('Lỗi GitHub: ' + err.message);
-    } finally {
-      $('#btnGhConnect').disabled = false;
+  $("tbody").onclick = e => {
+    const spk = e.target.closest("[data-spk]");
+    if (spk) { e.stopPropagation(); speakFr(spk.dataset.spk); return; }
+
+    const del = e.target.closest("[data-delrow]");
+    if (del) { deleteVocabRows([del.dataset.delrow]); return; }
+
+    if (e.target.classList.contains("row-chk")) {
+      const id = e.target.dataset.id;
+      if (e.target.checked) state.selectedIds.add(id);
+      else state.selectedIds.delete(id);
+      e.target.closest("tr").classList.toggle("selected", e.target.checked);
+      updateBulkBar(); return;
     }
+
+    const td = e.target.closest("td[data-col]");
+    if (td && !td.querySelector("input")) startEditCell(td);
+  };
+
+  $("tfoot").onclick = e => { if (e.target.id === "btnAddRow") addRowFromFoot(); };
+  $("tfoot").onkeydown = e => { if (e.key === "Enter" && e.target.classList.contains("add-input")) { e.preventDefault(); addRowFromFoot(); } };
+
+  // Anki events
+  $("ankiBai").onchange = renderAnkiOverview;
+  $("ankiTag").onchange = renderAnkiOverview;
+  $("btnStartAnki").onclick = () => startAnkiSession(false);
+  $("btnCramAnki").onclick = () => startAnkiSession(true);
+  $("btnBackOverview").onclick = exitAnkiSession;
+  $("btnFlip").onclick = flipAnkiCard;
+  $("flashcardBox").onclick = () => { if (!state.anki.flipped) flipAnkiCard(); };
+  $("btnSpeed").onclick = () => {
+    state.anki.speed = state.anki.speed === 1.0 ? 0.8 : 1.0;
+    $("btnSpeed").textContent = state.anki.speed.toFixed(1) + "x";
+  };
+  document.querySelectorAll(".rate-btn").forEach(b => {
+    b.onclick = () => rateAnkiCard(Number(b.dataset.q));
   });
 
-  // 9. Dialog Xem JSON
-  $('#btnCloseJson').addEventListener('click', () => $('#rawDialog').close());
-  $('#btnCopyJson').addEventListener('click', async () => {
-    const ok = await copyText($('#rawJsonPre').textContent);
-    showToast(ok ? 'Đã copy mã JSON' : 'Không copy được, hãy chọn thủ công');
-  });
-
-  // 10. Dialog Thêm Cột
-  $('#btnColX').addEventListener('click', () => $('#colDialog').close());
-  $('#btnColCancel').addEventListener('click', () => $('#colDialog').close());
-  $('#colLabel').addEventListener('input', e => {
-    if (!$('#colKey').dataset.manual) {
-      $('#colKey').value = slugKey(e.target.value);
+  // Keyboard shortcuts
+  document.addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+      e.preventDefault(); flushSave(); showToast("Đã lưu"); return;
     }
-  });
-  $('#colKey').addEventListener('input', () => { $('#colKey').dataset.manual = '1'; });
-  $('#btnColSave').addEventListener('click', addCustomColumn);
+    if (state.view !== "anki" || !state.anki.active) return;
+    if (["INPUT","TEXTAREA","SELECT"].includes(document.activeElement.tagName)) return;
 
-  // 11. Dialog AI Sửa Nhanh
-  $('#btnAiX').addEventListener('click', () => $('#autoEditDialog').close());
-  $('#btnAiCancel').addEventListener('click', () => $('#autoEditDialog').close());
-  $('#aiTargetGrammar').addEventListener('click', () => setAiTarget('grammar'));
-  $('#aiTargetVocab').addEventListener('click', () => setAiTarget('vocab'));
-  $('#btnCopyAiPrompt').addEventListener('click', async () => {
-    const ok = await copyText(buildAiPrompt());
-    showToast(ok ? 'Đã copy prompt + dữ liệu cho AI' : 'Không copy được');
-  });
-  $('#aiPasteInput').addEventListener('input', updateAiPreview);
-  $('#btnAiApply').addEventListener('click', applyAiPlan);
-
-  // 12. Phím tắt toàn cục Ctrl+S / Cmd+S
-  document.addEventListener('keydown', e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
-      e.preventDefault();
-      flushSave();
-      showToast('Đã lưu ngay!');
-    }
-  });
-
-  // 13. Kéo thả file .json vào trang
-  let dragDepth = 0;
-  window.addEventListener('dragenter', e => {
-    e.preventDefault();
-    dragDepth++;
-    document.body.classList.add('drag-over');
-  });
-  window.addEventListener('dragover', e => e.preventDefault());
-  window.addEventListener('dragleave', () => {
-    dragDepth = Math.max(0, dragDepth - 1);
-    if (!dragDepth) document.body.classList.remove('drag-over');
-  });
-  window.addEventListener('drop', e => {
-    e.preventDefault();
-    dragDepth = 0;
-    document.body.classList.remove('drag-over');
-    const file = e.dataTransfer?.files?.[0];
-    if (file && /\.json$/i.test(file.name)) {
-      openUploadedJsonFile(file);
-    } else if (file) {
-      showToast('Chỉ hỗ trợ thả file .json');
-    }
+    if (e.code === "Space") { e.preventDefault(); if (!state.anki.flipped) flipAnkiCard(); }
+    else if (state.anki.flipped && ["1","2","3","4"].includes(e.key)) { e.preventDefault(); rateAnkiCard(Number(e.key)); }
+    else if (e.key.toLowerCase() === "r" && state.anki.current?.fr) { speakFr(state.anki.current.fr, state.anki.speed); }
   });
 }
 
-/* ---------- Khởi chạy ---------- */
-document.addEventListener('DOMContentLoaded', () => {
+async function initApp() {
+  loadAnkiSrs();
   bindEvents();
-  initApp();
-});
+
+  // 1. Ưu tiên đọc file JSON cùng thư mục (khi chạy trên GitHub Pages / server)
+  try {
+    const res = await fetch(DEFAULT_JSON, { cache: "no-store" });
+    if (res.ok) {
+      loadDataset(await res.json(), DEFAULT_JSON);
+      setSync("ok", DEFAULT_JSON);
+      return;
+    }
+  } catch (_) {}
+
+  // 2. Fallback: bản lưu tạm trong trình duyệt
+  try {
+    const draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null");
+    if (draft && Array.isArray(draft.vocab) && draft.vocab.length) {
+      state.fileName = draft.fileName || DEFAULT_JSON;
+      state.isArrayFile = draft.isArrayFile !== false;
+      state.customCols = draft.customCols || [];
+      state.vocab = draft.vocab;
+      state.grammar = draft.grammar || [];
+      state.activeDocId = state.grammar[0]?.id || null;
+      renderAll();
+      setSync("ok", "Bản lưu trình duyệt");
+      return;
+    }
+  } catch (_) {}
+
+  // 3. Dữ liệu mẫu đúng định dạng JSON từ mới
+  loadDataset(SAMPLE_VOCAB, DEFAULT_JSON);
+  setSync("ok", "Dữ liệu mẫu");
+}
+
+initApp();
 </script>
 </body>
 </html>
