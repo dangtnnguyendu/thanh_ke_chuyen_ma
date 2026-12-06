@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sổ Từ Vựng Tiếng Pháp</title>
+<title>Sổ Học Tiếng Pháp — Ngữ pháp & Từ vựng</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f6f4ef;
+  --paper-bg: #ebe7de;
   --surface: #ffffff;
   --surface-sub: #fbfaf7;
   --ink: #1e1d1a;
@@ -26,6 +27,7 @@
   --red-soft: #fee2e2;
   --red-ink: #b91c1c;
   --shadow: 0 1px 3px rgba(30,29,26,.06), 0 6px 18px rgba(30,29,26,.04);
+  --paper-shadow: 0 2px 6px rgba(30,29,26,.07), 0 14px 36px rgba(30,29,26,.08);
 }
 * { box-sizing: border-box; }
 body {
@@ -36,23 +38,24 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+[hidden] { display: none !important; }
 
-/* Top Bar */
+/* ================= TOP HEADER ================= */
 header {
   background: var(--surface);
   border-bottom: 1px solid var(--line);
-  padding: 12px 24px;
+  padding: 10px 20px;
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 40;
 }
 .head-inner {
-  max-width: 1420px;
+  max-width: 1480px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
 }
 .brand {
@@ -63,16 +66,54 @@ header {
 }
 .brand h1 {
   margin: 0;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
-.file-switch {
+
+/* View Switcher (Ngữ pháp Chính <-> Từ vựng Phụ) */
+.view-switch {
+  display: inline-flex;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+.view-tab {
+  border: 0;
+  background: transparent;
+  color: var(--ink-soft);
+  padding: 5px 11px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  transition: background .15s, color .15s;
 }
-.file-switch[hidden] { display: none; }
+.view-tab:hover { color: var(--ink); }
+.view-tab.active {
+  background: var(--acc);
+  color: #fff;
+  box-shadow: 0 1px 2px rgba(0,0,0,.1);
+}
+.view-tab .tab-cnt {
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgba(30,29,26,.09);
+  font-weight: 600;
+}
+.view-tab.active .tab-cnt {
+  background: rgba(255,255,255,.22);
+  color: #fff;
+}
+
+.file-switch { display: inline-flex; align-items: center; gap: 6px; }
 .file-switch select {
   padding: 4px 9px;
   border: 1px solid #bfe0d4;
@@ -82,23 +123,23 @@ header {
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  max-width: 260px;
+  max-width: 240px;
 }
 .sync-pill {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 4px 11px;
+  padding: 4px 10px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
   background: var(--bg);
   color: var(--ink-soft);
   border: 1px solid var(--line);
 }
 .sync-pill .dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--mute);
   flex-shrink: 0;
@@ -110,23 +151,18 @@ header {
 .sync-pill.err { background: var(--red-soft); color: var(--red-ink); border-color: #fecaca; }
 .sync-pill.err .dot { background: var(--red-ink); }
 
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-}
+.actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 button, select, input, textarea { font: inherit; }
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
+  gap: 5px;
+  padding: 6px 10px;
   border-radius: 7px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
   color: var(--ink);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   cursor: pointer;
   transition: background .15s, border-color .15s;
@@ -138,39 +174,418 @@ button, select, input, textarea { font: inherit; }
 .btn.soft { background: var(--acc-soft); border-color: #bfe0d4; color: var(--acc); }
 .btn.soft:hover { background: #d8ebe4; }
 .btn.danger { background: var(--red-soft); border-color: #fecaca; color: var(--red-ink); }
-.btn.sm { padding: 5px 10px; font-size: 12.5px; }
+.btn.sm { padding: 4px 9px; font-size: 12px; }
 
-/* Main container */
-main {
-  max-width: 1420px;
-  margin: 18px auto 48px;
-  padding: 0 24px;
+/* Notice Strip */
+.notice-wrap {
+  max-width: 1480px;
+  margin: 10px auto 0;
+  padding: 0 20px;
 }
-
-/* Info Strip */
 .notice-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 9px 14px;
+  padding: 8px 14px;
   border-radius: 8px;
-  margin-bottom: 14px;
-  font-size: 13px;
+  font-size: 12.5px;
   background: var(--amber-soft);
   color: var(--amber-ink);
   border: 1px solid #fde68a;
 }
-.notice-bar[hidden] { display: none; }
-.notice-bar .n-actions {
+.notice-bar .n-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* ================================================================
+   VIEW 1: NGỮ PHÁP KIỂU WORD (PHẦN CHÍNH)
+   ================================================================ */
+#grammarView {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 57px);
+}
+.word-ribbon {
+  background: var(--surface-sub);
+  border-bottom: 1px solid var(--line);
+  padding: 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  z-index: 25;
+}
+.ribbon-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-right: 8px;
+  margin-right: 2px;
+  border-right: 1px solid var(--line);
+}
+.ribbon-group:last-child { border-right: 0; padding-right: 0; }
+.ribbon-btn {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  min-width: 28px;
+  height: 28px;
+  padding: 0 7px;
+  border-radius: 5px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.ribbon-btn:hover { background: #ece8de; border-color: var(--line-strong); }
+.ribbon-btn.active { background: var(--acc-soft); color: var(--acc); border-color: #bfe0d4; }
+.ribbon-select {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 12px;
+  cursor: pointer;
+}
+.ribbon-right {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.word-shell {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Left Navigation Pane (Mục lục + Tiến trình học) */
+.word-sidebar {
+  width: 300px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.word-sidebar.collapsed { display: none; }
+
+.progress-box {
+  padding: 13px 14px 11px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface-sub);
+}
+.prog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.prog-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-soft); }
+.prog-pct { font-size: 13px; font-weight: 700; color: var(--acc); }
+.prog-bar {
+  height: 7px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+  display: flex;
+}
+.prog-fill-done { background: var(--acc); transition: width .25s; }
+.prog-fill-learn { background: #f59e0b; transition: width .25s; }
+.prog-meta {
+  margin-top: 7px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+.dot-sm { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.dot-done { background: var(--acc); }
+.dot-learn { background: #f59e0b; }
+.dot-todo { background: #b8b2a5; }
+
+.side-tools {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.side-search-row { display: flex; gap: 6px; }
+.side-search-row input {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-size: 12.5px;
+  background: #fff;
+}
+.side-search-row input:focus, .side-search-row select:focus { outline: none; border-color: var(--acc); }
+.side-search-row select {
+  padding: 5px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  font-size: 12px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.doc-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.doc-item {
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+  transition: background .12s, border-color .12s;
+}
+.doc-item:hover { background: var(--bg); }
+.doc-item.active {
+  background: var(--acc-soft);
+  border-color: #bfe0d4;
+}
+.doc-item-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 20px;
+}
+.doc-item-bai {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--blue-soft);
+  color: var(--blue-ink);
+  flex-shrink: 0;
+}
+.doc-item-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.doc-item-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--mute);
+}
+.doc-del-btn {
+  position: absolute;
+  top: 7px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--mute);
+  cursor: pointer;
+  opacity: 0;
+  font-size: 14px;
+  line-height: 1;
+}
+.doc-item:hover .doc-del-btn { opacity: 1; }
+.doc-del-btn:hover { background: var(--red-soft); color: var(--red-ink); }
+
+/* Right Word Document Canvas */
+.word-workspace {
+  flex: 1;
+  background: var(--paper-bg);
+  overflow-y: auto;
+  padding: 26px 24px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.word-page {
+  width: 100%;
+  max-width: 850px;
+  min-height: 780px;
+  background: var(--surface);
+  border: 1px solid #dad4c8;
+  border-radius: 4px;
+  box-shadow: var(--paper-shadow);
+  padding: 44px 56px 64px;
+  display: flex;
+  flex-direction: column;
+}
+.doc-meta-header {
+  border-bottom: 1.5px solid var(--line);
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+.doc-title-input {
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  padding: 2px 0 8px;
+}
+.doc-title-input::placeholder { color: #c4beb2; }
+.doc-meta-row {
   display: flex;
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
 }
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-sub);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.meta-chip input, .meta-chip select {
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 500;
+}
+.meta-chip input.w-bai { width: 78px; color: var(--blue-ink); font-weight: 600; }
+.meta-chip input.w-date { width: 92px; }
+.meta-chip input.w-tag { width: 150px; }
+.status-select.mastered { color: var(--acc); font-weight: 700; }
+.status-select.learning { color: var(--amber-ink); font-weight: 700; }
+.status-select.todo { color: var(--ink-soft); font-weight: 600; }
 
-/* Toolbar */
+/* Word Rich Editor Area */
+.word-editor {
+  flex: 1;
+  outline: none;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #22211d;
+  word-break: break-word;
+}
+.word-editor:empty::before {
+  content: attr(data-placeholder);
+  color: #b7b1a5;
+  pointer-events: none;
+}
+.word-editor h1 { font-size: 22px; margin: 20px 0 10px; color: var(--acc); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+.word-editor h2 { font-size: 18px; margin: 18px 0 8px; color: #194b3a; }
+.word-editor h3 { font-size: 15.5px; margin: 14px 0 6px; color: var(--ink); }
+.word-editor p { margin: 0 0 10px; }
+.word-editor ul, .word-editor ol { margin: 6px 0 12px 22px; padding: 0; }
+.word-editor li { margin-bottom: 4px; }
+.word-editor blockquote {
+  margin: 12px 0;
+  padding: 10px 14px;
+  border-left: 4px solid var(--acc);
+  background: var(--surface-sub);
+  border-radius: 0 6px 6px 0;
+  color: var(--ink-soft);
+}
+.word-editor mark {
+  background: #fef08a;
+  color: inherit;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+.word-editor hr { border: 0; border-top: 1px solid var(--line-strong); margin: 18px 0; }
+.word-editor table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0 16px;
+  font-size: 14px;
+  table-layout: auto;
+  min-width: 0;
+}
+.word-editor th, .word-editor td {
+  border: 1px solid var(--line-strong);
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.word-editor th {
+  background: var(--surface-sub);
+  font-weight: 600;
+  color: var(--ink);
+}
+.word-editor .rule-box {
+  margin: 12px 0;
+  padding: 12px 15px;
+  border: 1px solid #bfe0d4;
+  border-left: 4px solid var(--acc);
+  background: var(--acc-soft);
+  border-radius: 6px;
+}
+.word-editor .example-box {
+  margin: 12px 0;
+  padding: 11px 15px;
+  border: 1px solid #dbeafe;
+  border-left: 4px solid var(--blue-ink);
+  background: #f5f9ff;
+  border-radius: 6px;
+}
+.word-editor .ai-vocab-block {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-sub);
+  border-radius: 8px;
+}
+
+.word-statusbar {
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding: 5px 18px;
+  font-size: 11.5px;
+  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.empty-doc-state {
+  text-align: center;
+  padding: 70px 20px;
+  color: var(--mute);
+}
+
+/* ================================================================
+   VIEW 2: BẢNG TỪ VỰNG (PHẦN PHỤ)
+   ================================================================ */
+#vocabView {
+  max-width: 1440px;
+  margin: 14px auto 48px;
+  padding: 0 20px;
+}
 .toolbar {
   display: flex;
   align-items: center;
@@ -179,19 +594,8 @@ main {
   flex-wrap: wrap;
   margin-bottom: 12px;
 }
-.filters {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  flex: 1;
-}
-.search-box {
-  position: relative;
-  min-width: 220px;
-  flex: 1;
-  max-width: 340px;
-}
+.filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; }
+.search-box { position: relative; min-width: 220px; flex: 1; max-width: 340px; }
 .search-box input {
   width: 100%;
   padding: 7px 12px 7px 32px;
@@ -220,16 +624,8 @@ main {
   font-size: 13px;
   cursor: pointer;
 }
-.stats {
-  font-size: 12.5px;
-  color: var(--ink-soft);
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-}
+.stats { font-size: 12.5px; color: var(--ink-soft); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
-/* Table Card */
 .card {
   background: var(--surface);
   border: 1px solid var(--line);
@@ -237,17 +633,9 @@ main {
   box-shadow: var(--shadow);
   overflow: hidden;
 }
-.table-wrap {
-  overflow-x: auto;
-  max-height: calc(100vh - 235px);
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: fixed;
-  min-width: 820px;
-}
-thead th {
+.table-wrap { overflow-x: auto; max-height: calc(100vh - 235px); }
+#mainTable { width: 100%; border-collapse: collapse; table-layout: fixed; min-width: 820px; }
+#mainTable thead th {
   position: sticky;
   top: 0;
   z-index: 10;
@@ -265,9 +653,9 @@ thead th {
   cursor: pointer;
   white-space: nowrap;
 }
-thead th:hover { background: #f1eee6; color: var(--ink); }
-thead th:last-child { border-right: 0; cursor: default; padding: 6px; text-align: center; }
-thead th.center { text-align: center; }
+#mainTable thead th:hover { background: #f1eee6; color: var(--ink); }
+#mainTable thead th:last-child { border-right: 0; cursor: default; padding: 6px; text-align: center; }
+#mainTable thead th.center { text-align: center; }
 .th-inner { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .th-inner.center { justify-content: center; }
 .th-label { overflow: hidden; text-overflow: ellipsis; }
@@ -283,7 +671,7 @@ thead th.center { text-align: center; }
   cursor: pointer;
   flex-shrink: 0;
 }
-thead th:hover .col-del-btn { opacity: 1; }
+#mainTable thead th:hover .col-del-btn { opacity: 1; }
 .col-del-btn:hover { background: var(--red-soft); color: var(--red-ink); }
 .th-add-btn {
   width: 28px;
@@ -299,47 +687,21 @@ thead th:hover .col-del-btn { opacity: 1; }
 }
 .th-add-btn:hover { background: var(--acc-soft); border-color: var(--acc); }
 
-tbody tr { border-bottom: 1px solid var(--line); transition: background .1s; }
-tbody tr:hover { background: #faf8f3; }
-tbody tr.new-flash { background: var(--acc-soft); }
+#mainTable tbody tr { border-bottom: 1px solid var(--line); transition: background .1s; }
+#mainTable tbody tr:hover { background: #faf8f3; }
+#mainTable tbody tr.new-flash { background: var(--acc-soft); }
+#mainTable td { padding: 0; border-right: 1px solid var(--line); vertical-align: middle; position: relative; }
+#mainTable td:last-child { border-right: 0; }
 
-td { padding: 0; border-right: 1px solid var(--line); vertical-align: middle; position: relative; }
-td:last-child { border-right: 0; }
-
-.cell-view {
-  min-height: 40px;
-  padding: 8px 12px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: text;
-  word-break: break-word;
-}
+.cell-view { min-height: 40px; padding: 8px 12px; display: flex; align-items: center; gap: 6px; cursor: text; word-break: break-word; }
 .cell-view.center { justify-content: center; }
 .cell-view.stt { color: var(--mute); font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
 .cell-view.fr { font-weight: 600; color: var(--ink); font-size: 14.5px; }
 .cell-view.date { color: var(--ink-soft); font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
 .placeholder-txt { color: #c2bcb0; font-weight: 400; font-style: italic; font-size: 12.5px; }
-
-.badge-bai {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 5px;
-  background: var(--blue-soft);
-  color: var(--blue-ink);
-  font-size: 12px;
-  font-weight: 500;
-}
+.badge-bai { display: inline-block; padding: 2px 8px; border-radius: 5px; background: var(--blue-soft); color: var(--blue-ink); font-size: 12px; font-weight: 500; }
 .tag-list { display: flex; flex-wrap: wrap; gap: 4px; }
-.tag-chip {
-  display: inline-block;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: #f0ede4;
-  color: var(--ink-soft);
-  font-size: 12px;
-}
-
+.tag-chip { display: inline-block; padding: 2px 8px; border-radius: 999px; background: #f0ede4; color: var(--ink-soft); font-size: 12px; }
 .spk-btn {
   opacity: 0;
   border: 0;
@@ -352,9 +714,8 @@ td:last-child { border-right: 0; }
   margin-left: auto;
   flex-shrink: 0;
 }
-tbody tr:hover .spk-btn { opacity: 1; }
+#mainTable tbody tr:hover .spk-btn { opacity: 1; }
 .spk-btn:hover { background: var(--line); color: var(--ink); }
-
 .del-btn {
   opacity: 0;
   width: 100%;
@@ -365,9 +726,8 @@ tbody tr:hover .spk-btn { opacity: 1; }
   font-size: 16px;
   cursor: pointer;
 }
-tbody tr:hover .del-btn { opacity: 1; }
+#mainTable tbody tr:hover .del-btn { opacity: 1; }
 .del-btn:hover { color: var(--red-ink); background: var(--red-soft); }
-
 .cell-input {
   width: 100%;
   min-height: 40px;
@@ -381,21 +741,8 @@ tbody tr:hover .del-btn { opacity: 1; }
   border-radius: 0;
 }
 .cell-input.center { text-align: center; }
-
-tfoot td {
-  background: var(--surface-sub);
-  border-top: 1.5px solid var(--line-strong);
-  padding: 6px 8px;
-}
-.add-input {
-  width: 100%;
-  padding: 6px 8px;
-  border: 1px solid var(--line);
-  border-radius: 5px;
-  background: #fff;
-  color: var(--ink);
-  font-size: 13px;
-}
+#mainTable tfoot td { background: var(--surface-sub); border-top: 1.5px solid var(--line-strong); padding: 6px 8px; }
+.add-input { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; background: #fff; color: var(--ink); font-size: 13px; }
 .add-input:focus { outline: none; border-color: var(--acc); }
 .add-input.center { text-align: center; }
 
@@ -419,17 +766,17 @@ kbd {
   color: var(--ink-soft);
 }
 
-/* Dialogs */
+/* ================= DIALOGS ================= */
 dialog {
   border: 1px solid var(--line-strong);
   border-radius: 12px;
   padding: 0;
-  width: min(720px, 94vw);
+  width: min(740px, 95vw);
   background: var(--surface);
   color: var(--ink);
   box-shadow: 0 20px 50px rgba(0,0,0,.22);
 }
-dialog.narrow { width: min(490px, 94vw); }
+dialog.narrow { width: min(500px, 95vw); }
 dialog::backdrop { background: rgba(30,29,26,.38); }
 .dlg-head {
   padding: 13px 18px;
@@ -477,7 +824,32 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
 .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--acc); }
 .field small { font-size: 11.5px; color: var(--mute); line-height: 1.45; }
 .grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
-.chk-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); cursor: pointer; }
+.chk-row { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink-soft); cursor: pointer; }
+
+.ai-target-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ai-target-opt {
+  flex: 1;
+  min-width: 210px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+}
+.ai-target-opt.active {
+  border-color: var(--acc);
+  background: var(--acc-soft);
+}
+.ai-target-opt strong { display: block; font-size: 13px; color: var(--ink); }
+.ai-target-opt span { font-size: 11.5px; color: var(--ink-soft); }
 
 .ai-step {
   padding: 12px 14px;
@@ -496,6 +868,7 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
 }
 .ai-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .ai-row input { flex: 1; min-width: 180px; }
@@ -508,7 +881,6 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
   border: 1px solid #bfe0d4;
 }
 .ai-preview.err { background: var(--red-soft); color: var(--red-ink); border-color: #fecaca; }
-.ai-preview[hidden] { display: none; }
 .ai-preview ul { margin: 5px 0 0 18px; padding: 0; font-size: 12px; }
 
 #toast {
@@ -541,6 +913,19 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
   cursor: pointer;
 }
 #toast button:hover { background: rgba(255,255,255,.28); }
+
+/* Responsive & Print (In trang Word sạch sẽ) */
+@media (max-width: 900px) {
+  .word-sidebar { position: absolute; left: 0; top: 105px; bottom: 0; z-index: 30; box-shadow: 4px 0 20px rgba(0,0,0,.12); }
+  .word-page { padding: 26px 22px 44px; }
+}
+@media print {
+  header, .notice-wrap, .word-ribbon, .word-sidebar, .word-statusbar, #vocabView, #toast { display: none !important; }
+  #grammarView { display: block !important; height: auto !important; }
+  .word-workspace { padding: 0 !important; background: #fff !important; overflow: visible !important; }
+  .word-page { box-shadow: none !important; border: 0 !important; max-width: 100% !important; padding: 0 !important; }
+  .meta-chip button { display: none !important; }
+}
 </style>
 </head>
 <body>
@@ -548,7 +933,15 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
 <header>
   <div class="head-inner">
     <div class="brand">
-      <h1>Sổ Từ Vựng Tiếng Pháp</h1>
+      <h1>Sổ Học Tiếng Pháp</h1>
+      <div class="view-switch" role="tablist" aria-label="Chuyển đổi giao diện">
+        <button class="view-tab active" id="tabGrammar" role="tab" aria-selected="true">
+          📝 Ngữ pháp <span class="tab-cnt" id="cntGrammar">0</span>
+        </button>
+        <button class="view-tab" id="tabVocab" role="tab" aria-selected="false">
+          📊 Từ vựng <span class="tab-cnt" id="cntVocab">0</span>
+        </button>
+      </div>
       <div id="fileSwitchWrap" class="file-switch" hidden>
         <select id="fileSelect" title="Chuyển file JSON dữ liệu đã quét"></select>
       </div>
@@ -557,15 +950,15 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
     <div class="actions">
       <button class="btn soft" id="btnGitHub" title="Quét toàn bộ file .json trực tiếp trên GitHub và tự động lưu lên repo">☁️ GitHub</button>
       <button class="btn" id="btnScanDir" title="Quét thư mục trên máy tính để đồng bộ 2 chiều">📁 Thư mục</button>
-      <button class="btn soft" id="btnAutoEdit" title="Copy dữ liệu cho AI hoặc dán kết quả AI để tự động cập nhật file gốc">⚡ AI sửa nhanh</button>
+      <button class="btn pri" id="btnAutoEdit" title="Copy dữ liệu cho AI hoặc dán kết quả AI để tự động lưu vào Ngữ pháp & Từ vựng">⚡ AI sửa nhanh</button>
       <button class="btn" id="btnReload" title="Quét lại danh sách file và tải bản mới nhất">⟳</button>
       <button class="btn" id="btnViewRaw" title="Xem hoặc copy mã JSON">{ }</button>
-      <button class="btn pri" id="btnDownload" title="Tải file JSON hiện tại về máy">⬇ Tải về</button>
+      <button class="btn" id="btnDownload" title="Tải file JSON hiện tại về máy">⬇ Tải về</button>
     </div>
   </div>
 </header>
 
-<main>
+<div class="notice-wrap">
   <div id="noticeBar" class="notice-bar" hidden>
     <span id="noticeText"></span>
     <div class="n-actions">
@@ -574,7 +967,140 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
       <button class="btn sm" id="btnResetGithub" hidden>↺ Bỏ sửa tạm, lấy lại bản gốc</button>
     </div>
   </div>
+</div>
 
+<!-- =================================================================
+     GIAO DIỆN CHÍNH: NGỮ PHÁP KIỂU WORD & THEO DÕI TIẾN TRÌNH HỌC
+     ================================================================= -->
+<section id="grammarView">
+  <!-- Ribbon kiểu Microsoft Word -->
+  <div class="word-ribbon" id="wordRibbon">
+    <div class="ribbon-group">
+      <button class="ribbon-btn" id="btnToggleSidebar" title="Ẩn / hiện cột mục lục tiến trình">☰ Mục lục</button>
+    </div>
+
+    <div class="ribbon-group">
+      <select class="ribbon-select" id="fmtBlock" title="Kiểu đoạn văn">
+        <option value="P">Văn bản thường</option>
+        <option value="H1">Tiêu đề 1</option>
+        <option value="H2">Tiêu đề 2</option>
+        <option value="H3">Tiêu đề 3</option>
+        <option value="BLOCKQUOTE">Trích dẫn / Ghi chú</option>
+      </select>
+    </div>
+
+    <div class="ribbon-group">
+      <button class="ribbon-btn" data-cmd="bold" title="In đậm (Ctrl+B)"><b>B</b></button>
+      <button class="ribbon-btn" data-cmd="italic" title="In nghiêng (Ctrl+I)"><i>I</i></button>
+      <button class="ribbon-btn" data-cmd="underline" title="Gạch chân (Ctrl+U)"><u>U</u></button>
+      <button class="ribbon-btn" data-cmd="strikeThrough" title="Gạch ngang"><s>S</s></button>
+      <button class="ribbon-btn" id="btnHighlight" title="Tô sáng vàng (Highlight)">🖍</button>
+      <select class="ribbon-select" id="fmtColor" title="Màu chữ">
+        <option value="">Màu chữ</option>
+        <option value="#1e1d1a">Đen mặc định</option>
+        <option value="#1f5f4a">Xanh lá nhấn</option>
+        <option value="#1d4ed8">Xanh dương</option>
+        <option value="#b91c1c">Đỏ lưu ý</option>
+        <option value="#b45309">Cam đậm</option>
+      </select>
+    </div>
+
+    <div class="ribbon-group">
+      <button class="ribbon-btn" data-cmd="insertUnorderedList" title="Danh sách gạch đầu dòng">• List</button>
+      <button class="ribbon-btn" data-cmd="insertOrderedList" title="Danh sách đánh số">1. List</button>
+      <button class="ribbon-btn" data-cmd="justifyLeft" title="Căn trái">≡</button>
+      <button class="ribbon-btn" data-cmd="justifyCenter" title="Căn giữa">≣</button>
+    </div>
+
+    <div class="ribbon-group">
+      <button class="ribbon-btn" id="btnInsertTable" title="Chèn bảng chia động từ / so sánh">⊞ Bảng</button>
+      <button class="ribbon-btn" id="btnInsertRule" title="Chèn khung công thức / quy tắc ngữ pháp">💡 Quy tắc</button>
+      <button class="ribbon-btn" id="btnInsertExample" title="Chèn khung ví dụ tiếng Pháp - Việt">💬 Ví dụ</button>
+      <button class="ribbon-btn" data-cmd="insertHorizontalRule" title="Chèn đường kẻ ngang">—</button>
+      <button class="ribbon-btn" data-cmd="removeFormat" title="Xoá định dạng chữ">✕</button>
+    </div>
+
+    <div class="ribbon-right">
+      <button class="ribbon-btn" id="btnSpeakSel" title="Đọc phát âm tiếng Pháp đoạn đang bôi đen">🔊 Đọc FR</button>
+      <button class="ribbon-btn" id="btnPrintDoc" title="In hoặc lưu trang ngữ pháp thành PDF">🖨 In / PDF</button>
+    </div>
+  </div>
+
+  <!-- Khung làm việc Word: Cột Mục lục trái + Trang giấy phải -->
+  <div class="word-shell">
+    <aside class="word-sidebar" id="wordSidebar">
+      <div class="progress-box">
+        <div class="prog-head">
+          <span class="prog-title">Tiến trình học ngữ pháp</span>
+          <span class="prog-pct" id="progPct">0%</span>
+        </div>
+        <div class="prog-bar">
+          <div class="prog-fill-done" id="progDoneBar" style="width:0%"></div>
+          <div class="prog-fill-learn" id="progLearnBar" style="width:0%"></div>
+        </div>
+        <div class="prog-meta">
+          <span><span class="dot-sm dot-done"></span><b id="cntDone">0</b> thuộc</span>
+          <span><span class="dot-sm dot-learn"></span><b id="cntLearn">0</b> đang học</span>
+          <span><span class="dot-sm dot-todo"></span><b id="cntTodo">0</b> chưa học</span>
+        </div>
+      </div>
+
+      <div class="side-tools">
+        <div class="side-search-row">
+          <input type="text" id="gSearch" placeholder="🔍 Tìm bài ngữ pháp…">
+          <select id="gFilterStatus" title="Lọc theo tiến trình">
+            <option value="">Tất cả</option>
+            <option value="learning">Đang học</option>
+            <option value="todo">Chưa học</option>
+            <option value="mastered">Đã thuộc</option>
+          </select>
+        </div>
+        <button class="btn pri sm" id="btnNewDoc" style="justify-content:center;width:100%">+ Thêm trang ngữ pháp mới</button>
+      </div>
+
+      <div class="doc-list" id="docList"></div>
+    </aside>
+
+    <div class="word-workspace" id="wordWorkspace">
+      <div class="word-page" id="wordPage">
+        <div class="doc-meta-header" id="docMetaHeader">
+          <input type="text" id="docTitle" class="doc-title-input" placeholder="Nhập tiêu đề bài ngữ pháp…">
+          <div class="doc-meta-row">
+            <label class="meta-chip">📚 <input type="text" id="docBai" class="w-bai" placeholder="Bài 01"></label>
+            <label class="meta-chip">
+              🎯
+              <select id="docStatus" class="status-select">
+                <option value="todo">⚪ Chưa học</option>
+                <option value="learning">🟡 Đang học</option>
+                <option value="mastered">🟢 Đã thuộc</option>
+              </select>
+            </label>
+            <label class="meta-chip">📅 <input type="text" id="docDate" class="w-date mono" placeholder="YYYY-MM-DD"></label>
+            <label class="meta-chip">🏷 <input type="text" id="docTag" class="w-tag" placeholder="mạo từ, thì hiện tại…"></label>
+          </div>
+        </div>
+
+        <div id="docEditor" class="word-editor" contenteditable="true" spellcheck="false"
+             data-placeholder="Bắt đầu ghi chép ngữ pháp như trong Word, hoặc bấm ⚡ AI sửa nhanh ở góc trên để AI tự thêm bài học và từ mới vào đây…"></div>
+      </div>
+
+      <div class="word-page empty-doc-state" id="emptyDocState" hidden>
+        <p style="font-size:15px;margin-bottom:14px">Chưa có trang ngữ pháp nào.</p>
+        <button class="btn pri" id="btnNewDocEmpty">+ Tạo bài ngữ pháp đầu tiên</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="word-statusbar">
+    <span id="wordStatLeft">Trang ngữ pháp · 0 từ</span>
+    <span id="wordStatRight">Tự động lưu · Nhấn <kbd>Ctrl+S</kbd> để lưu ngay · Đổi sang <b>📊 Từ vựng</b> bất cứ lúc nào</span>
+  </div>
+</section>
+
+<!-- =================================================================
+     GIAO DIỆN PHỤ: BẢNG XEM & QUẢN LÝ TỪ VỰNG
+     ================================================================= -->
+<main id="vocabView" hidden>
   <div class="toolbar">
     <div class="filters">
       <div class="search-box">
@@ -663,10 +1189,10 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
   </div>
 </dialog>
 
-<!-- Dialog: Thêm cột mới cho file gốc -->
+<!-- Dialog: Thêm cột mới cho bảng từ vựng -->
 <dialog id="colDialog" class="narrow">
   <div class="dlg-head">
-    <h3>Thêm cột mới vào file gốc</h3>
+    <h3>Thêm cột mới vào bảng từ vựng</h3>
     <button class="btn sm" id="btnColX">✕</button>
   </div>
   <div class="dlg-body">
@@ -696,13 +1222,30 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
   </div>
 </dialog>
 
-<!-- Dialog: Tối giản AI / Tự động chỉnh sửa file dữ liệu -->
+<!-- Dialog: ⚡ Tự động chỉnh sửa file dữ liệu (AI) — Mặc định lưu vào Ngữ pháp (Chính) -->
 <dialog id="autoEditDialog">
   <div class="dlg-head">
     <h3>⚡ Tự động chỉnh sửa file dữ liệu (AI)</h3>
     <button class="btn sm" id="btnAiX">✕</button>
   </div>
   <div class="dlg-body">
+    <div class="ai-target-bar">
+      <button type="button" class="ai-target-opt active" id="aiTargetGrammar">
+        <span>📝</span>
+        <div>
+          <strong>Lưu vào phần Ngữ pháp (Chính)</strong>
+          <span>Lưu bài ngữ pháp, ghi chú & từ mới dạng trang Word (mặc định)</span>
+        </div>
+      </button>
+      <button type="button" class="ai-target-opt" id="aiTargetVocab">
+        <span>📊</span>
+        <div>
+          <strong>Chỉ cập nhật Bảng từ vựng (Phụ)</strong>
+          <span>Chỉnh sửa trực tiếp các dòng/cột của bảng từ vựng</span>
+        </div>
+      </button>
+    </div>
+
     <div class="ai-step">
       <div class="ai-step-title">
         <span>1 · Gửi dữ liệu hiện tại cho AI</span>
@@ -712,20 +1255,25 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
         </select>
       </div>
       <div class="ai-row">
-        <input type="text" id="aiTaskInput" placeholder="VD: Điền cột phiên âm và ví dụ cho các từ đang trống / Thêm 10 từ Bài 05…">
+        <input type="text" id="aiTaskInput" placeholder="VD: Soạn Bài 03 về động từ nhóm 1 (-er) kèm 8 từ mới và ví dụ…">
         <button class="btn pri sm" id="btnCopyAiPrompt">📋 Copy gửi AI</button>
       </div>
     </div>
 
     <div class="ai-step">
       <div class="ai-step-title">
-        <span>2 · Dán câu trả lời của AI để tự động ghi vào file gốc</span>
+        <span>2 · Dán câu trả lời của AI để tự động lưu vào file gốc</span>
         <select id="aiMode" style="padding:3px 8px;border:1px solid var(--line-strong);border-radius:6px;font-size:12px;background:#fff">
-          <option value="merge">Tự gộp theo stt / từ (khuyên dùng)</option>
-          <option value="replace">Ghi đè toàn bộ bảng</option>
+          <option value="merge">Tự gộp / tạo bài mới (khuyên dùng)</option>
+          <option value="append">Chèn tiếp vào cuối bài đang mở</option>
+          <option value="replace">Ghi đè toàn bộ</option>
         </select>
       </div>
-      <textarea id="aiPasteInput" class="mono" rows="7" placeholder='Dán nguyên câu trả lời của AI vào đây (chấp nhận mảng JSON [...], khối ```json```, { "upsert": [...], "delete": [...] } hoặc === FILE: ten.json === ... === END ===)'></textarea>
+      <textarea id="aiPasteInput" class="mono" rows="7" placeholder="Dán câu trả lời của AI vào đây: chấp nhận JSON bài ngữ pháp, JSON gồm cả grammar + vocab, mảng từ mới [...], hoặc văn bản Markdown / HTML thông thường…"></textarea>
+      <label class="chk-row" id="aiSyncVocabWrap">
+        <input type="checkbox" id="aiSyncVocab" checked>
+        <span>Nếu kết quả AI có <b>từ mới</b>, đồng thời lưu sang <b>Bảng từ vựng (Phụ)</b></span>
+      </label>
       <div id="aiPreview" class="ai-preview" hidden></div>
     </div>
   </div>
@@ -742,7 +1290,7 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
 
 <script>
 /* =====================================================================
-   CẤU HÌNH CỐ ĐỊNH & HẰNG SỐ
+   CẤU HÌNH CỐ ĐỊNH & DỮ LIỆU MẪU
    ===================================================================== */
 const DEFAULT_JSON_FILE = 'tu-vung-tieng-phap.json';
 const DRAFT_KEY_PREFIX = 'so-tu-vung.draft.';
@@ -754,18 +1302,72 @@ const SKIP_DIRS = /^(\.|node_modules|__pycache__|dist|build|out|target|venv|vend
 const SKIP_JSON_FILES = /^(package(-lock)?|tsconfig|jsconfig|composer|bower|manifest|\.eslintrc.*)\.json$/i;
 const MAX_JSON_SIZE = 2 * 1024 * 1024;
 
-const EMBEDDED_FALLBACK = [
-  {"stt": 1, "fr": "bonjour", "vi": "xin chào (ban ngày)", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"},
-  {"stt": 2, "fr": "bonsoir", "vi": "chào buổi tối", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"},
-  {"stt": 3, "fr": "au revoir", "vi": "tạm biệt", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"},
-  {"stt": 4, "fr": "merci beaucoup", "vi": "cảm ơn rất nhiều", "bai": "Bài 01", "tag": ["lịch sự", "giao tiếp"], "date": "2026-12-03"},
-  {"stt": 5, "fr": "s'il vous plaît", "vi": "làm ơn / vui lòng", "bai": "Bài 01", "tag": ["lịch sự", "giao tiếp"], "date": "2026-12-03"},
-  {"stt": 6, "fr": "un appartement", "vi": "căn hộ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
-  {"stt": 7, "fr": "une maison", "vi": "ngôi nhà", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
-  {"stt": 8, "fr": "la cuisine", "vi": "nhà bếp / ẩm thực", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
-  {"stt": 9, "fr": "une chambre", "vi": "phòng ngủ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
-  {"stt": 10, "fr": "la fenêtre", "vi": "cửa sổ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"}
-];
+const EMBEDDED_FALLBACK = {
+  schema: 'so-hoc-tieng-phap-v2',
+  grammar: [
+    {
+      id: 'g_1',
+      bai: 'Bài 01',
+      title: 'Mạo từ trong tiếng Pháp (Les articles)',
+      status: 'mastered',
+      date: '2026-12-03',
+      tag: ['mạo từ', 'cơ bản'],
+      html: `<h2>1. Mạo từ không xác định (Articles indéfinis)</h2>
+<p>Dùng khi nhắc đến một sự vật, con người <b>lần đầu tiên</b> hoặc chưa xác định rõ.</p>
+<table>
+  <thead><tr><th>Giống / Số</th><th>Mạo từ</th><th>Ví dụ</th><th>Nghĩa</th></tr></thead>
+  <tbody>
+    <tr><td>Giống đực số ít</td><td><b>un</b></td><td>un appartement</td><td>một căn hộ</td></tr>
+    <tr><td>Giống cái số ít</td><td><b>une</b></td><td>une maison</td><td>một ngôi nhà</td></tr>
+    <tr><td>Số nhiều (đực & cái)</td><td><b>des</b></td><td>des amis</td><td>những người bạn</td></tr>
+  </tbody>
+</table>
+<h2>2. Mạo từ xác định (Articles définis)</h2>
+<div class="rule-box"><b>💡 Quy tắc nhớ nhanh:</b> Dùng <b>le</b> (giống đực), <b>la</b> (giống cái), <b>l'</b> (trước nguyên âm a, e, i, o, u, y hoặc h câm), và <b>les</b> (số nhiều).</div>
+<div class="example-box">
+  <p><b>💬 Ví dụ:</b></p>
+  <ul>
+    <li><b>La cuisine</b> française est célèbre. — <i>Ẩm thực Pháp rất nổi tiếng.</i></li>
+    <li>J'ouvre <b>la fenêtre</b> de <b>l'appartement</b>. — <i>Tôi mở cửa sổ của căn hộ.</i></li>
+  </ul>
+</div>`
+    },
+    {
+      id: 'g_2',
+      bai: 'Bài 02',
+      title: 'Động từ Être & Avoir ở thì hiện tại (Présent)',
+      status: 'learning',
+      date: '2026-12-04',
+      tag: ['động từ', 'thì hiện tại'],
+      html: `<h2>1. Bảng chia động từ cốt lõi</h2>
+<p>Hai động từ bất quy tắc quan trọng nhất trong tiếng Pháp, vừa mang nghĩa độc lập vừa làm trợ động từ cho thì quá khứ.</p>
+<table>
+  <thead><tr><th>Đại từ</th><th>Être (thì, là, ở)</th><th>Avoir (có)</th></tr></thead>
+  <tbody>
+    <tr><td><b>Je / J'</b></td><td>je suis</td><td>j'ai</td></tr>
+    <tr><td><b>Tu</b></td><td>tu es</td><td>tu as</td></tr>
+    <tr><td><b>Il / Elle / On</b></td><td>il / elle est</td><td>il / elle a</td></tr>
+    <tr><td><b>Nous</b></td><td>nous sommes</td><td>nous avons</td></tr>
+    <tr><td><b>Vous</b></td><td>vous êtes</td><td>vous avez</td></tr>
+    <tr><td><b>Ils / Elles</b></td><td>ils / elles sont</td><td>ils / elles ont</td></tr>
+  </tbody>
+</table>
+<div class="rule-box"><b>💡 Lưu ý hay nhầm:</b> Nói tuổi trong tiếng Pháp dùng <b>avoir</b> (không dùng être). VD: <i>J'ai 25 ans.</i> (Tôi 25 tuổi).</div>`
+    }
+  ],
+  vocab: [
+    {"stt": 1, "fr": "bonjour", "vi": "xin chào (ban ngày)", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"},
+    {"stt": 2, "fr": "bonsoir", "vi": "chào buổi tối", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"},
+    {"stt": 3, "fr": "au revoir", "vi": "tạm biệt", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"},
+    {"stt": 4, "fr": "merci beaucoup", "vi": "cảm ơn rất nhiều", "bai": "Bài 01", "tag": ["lịch sự", "giao tiếp"], "date": "2026-12-03"},
+    {"stt": 5, "fr": "s'il vous plaît", "vi": "làm ơn / vui lòng", "bai": "Bài 01", "tag": ["lịch sự", "giao tiếp"], "date": "2026-12-03"},
+    {"stt": 6, "fr": "un appartement", "vi": "căn hộ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
+    {"stt": 7, "fr": "une maison", "vi": "ngôi nhà", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
+    {"stt": 8, "fr": "la cuisine", "vi": "nhà bếp / ẩm thực", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
+    {"stt": 9, "fr": "une chambre", "vi": "phòng ngủ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"},
+    {"stt": 10, "fr": "la fenêtre", "vi": "cửa sổ", "bai": "Bài 02", "tag": ["danh từ", "nhà cửa"], "date": "2026-12-04"}
+  ]
+};
 
 const CORE_COLS = [
   { key: 'stt',  label: 'Số thứ tự',       width: '78px',  center: true,  placeholder: 'STT' },
@@ -786,18 +1388,27 @@ const FIELD_ALIASES = {
 };
 const KNOWN_ALIASES = new Set(Object.values(FIELD_ALIASES).flat());
 
+const GRAMMAR_KEYS = ['grammar', 'ngu_phap', 'lessons', 'docs', 'notes'];
+const VOCAB_KEYS   = ['vocab', 'vocabulary', 'tu_vung', 'words', 'items', 'data'];
+
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 /* ---------- Trạng thái ứng dụng ---------- */
+let activeView = 'grammar'; // 'grammar' (Chính) | 'vocab' (Phụ)
 let rawWrapperKey = null;
+let rawGrammarKey = 'grammar';
 let rawRootMeta = {};
 let customCols = [];
-let rows = [];
+let rows = [];          // Bảng từ vựng (Phụ)
+let grammarDocs = [];   // Danh sách trang ngữ pháp (Chính)
+let activeDocId = null;
+let gFilter = { q: '', status: '' };
+let savedSelectionRange = null;
 
-// Nguồn dữ liệu: 'gh' (GitHub API), 'dir' (thư mục máy tính), 'web' (fetch ./json), 'embedded'
+// Nguồn dữ liệu: 'gh' | 'dir' | 'web' | 'embedded'
 let sourceMode = 'embedded';
-let scannedFiles = []; // [{ path, name, handle?, sha? }]
+let scannedFiles = [];
 let activeFilePath = DEFAULT_JSON_FILE;
 
 // Local File System state
@@ -817,6 +1428,7 @@ let pendingCommitMsg = '';
 let editingCell = null;
 let lastDeleted = null;
 let parsedAiPlan = null;
+let aiTarget = 'grammar'; // Mặc định lưu vào Ngữ pháp (Chính)
 
 let sortState = { col: null, dir: 1 };
 let filterState = { q: '', bai: '', tag: '', date: '' };
@@ -905,7 +1517,7 @@ const timeNow = () => new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', 
 const draftKey = () => DRAFT_KEY_PREFIX + (sourceMode === 'gh' ? `${ghCfg.owner}/${ghCfg.repo}/${activeFilePath}` : activeFilePath);
 
 let uidCounter = 1;
-const nextUid = () => 'r_' + (uidCounter++);
+const nextUid = (p = 'r_') => p + (uidCounter++);
 
 function slugifyKey(str) {
   return String(str || '')
@@ -916,32 +1528,23 @@ function slugifyKey(str) {
     .replace(/^_+|_+$/g, '') || 'cot_moi';
 }
 
-function encodeGhPath(path) {
-  return path.split('/').map(encodeURIComponent).join('/');
-}
-
+function encodeGhPath(path) { return path.split('/').map(encodeURIComponent).join('/'); }
 function b64ToUtf8(b64) {
   const bin = atob(b64.replace(/\s/g, ''));
-  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
+  return new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
 }
-
 function utf8ToB64(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) {
-    bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  }
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
   return btoa(bin);
 }
-
 function detectGitHubPagesRepo() {
   if (!location.hostname.endsWith('.github.io')) return null;
   const owner = location.hostname.replace(/\.github\.io$/, '');
   const seg = location.pathname.split('/').filter(Boolean)[0];
   return { owner, repo: seg || `${owner}.github.io` };
 }
-
 function parseRepoInput(raw) {
   const s = (raw || '').trim().replace(/\.git$/i, '').replace(/\/+$/, '');
   const m = s.match(/github\.com\/([^/\s]+)\/([^/\s]+)/i);
@@ -949,6 +1552,117 @@ function parseRepoInput(raw) {
   const parts = s.split('/').filter(Boolean);
   if (parts.length === 2) return { owner: parts[0], repo: parts[1] };
   return null;
+}
+
+function sanitizeHtml(html) {
+  const tpl = document.createElement('template');
+  tpl.innerHTML = String(html || '');
+  tpl.content.querySelectorAll('script, iframe, object, embed').forEach(n => n.remove());
+  tpl.content.querySelectorAll('*').forEach(el => {
+    [...el.attributes].forEach(attr => {
+      if (/^on/i.test(attr.name) || /^javascript:/i.test(attr.value)) el.removeAttribute(attr.name);
+    });
+  });
+  return tpl.innerHTML;
+}
+
+function htmlToPlainText(html) {
+  const d = document.createElement('div');
+  d.innerHTML = html || '';
+  return (d.textContent || '').replace(/\s+/g, ' ').trim();
+}
+
+function markdownToHtml(md) {
+  const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+  let out = [], inUl = false, inOl = false, inTable = false, tableRows = [];
+
+  const flushLists = () => {
+    if (inUl) { out.push('</ul>'); inUl = false; }
+    if (inOl) { out.push('</ol>'); inOl = false; }
+  };
+  const inlineFmt = s => esc(s)
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/__(.+?)__/g, '<b>$1</b>')
+    .replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<i>$1</i>')
+    .replace(/==(.+?)==/g, '<mark>$1</mark>')
+    .replace(/`([^`]+)`/g, '<code class="mono">$1</code>');
+
+  const flushTable = () => {
+    if (!inTable) return;
+    const valid = tableRows.filter(r => !/^[\s|:-]+$/.test(r));
+    if (valid.length) {
+      const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+      const head = cells(valid[0]);
+      const body = valid.slice(1).map(cells);
+      out.push(`<table><thead><tr>${head.map(c => `<th>${inlineFmt(c)}</th>`).join('')}</tr></thead><tbody>${
+        body.map(row => `<tr>${row.map(c => `<td>${inlineFmt(c)}</td>`).join('')}</tr>`).join('')
+      }</tbody></table>`);
+    }
+    inTable = false;
+    tableRows = [];
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (/^\|.*\|$/.test(line)) {
+      flushLists();
+      inTable = true;
+      tableRows.push(line);
+      continue;
+    } else {
+      flushTable();
+    }
+
+    if (!line) { flushLists(); continue; }
+    if (/^---+$/.test(line)) { flushLists(); out.push('<hr>'); continue; }
+    const h = line.match(/^(#{1,3})\s+(.*)$/);
+    if (h) {
+      flushLists();
+      const lvl = h[1].length;
+      out.push(`<h${lvl}>${inlineFmt(h[2])}</h${lvl}>`);
+      continue;
+    }
+    const bq = line.match(/^>\s?(.*)$/);
+    if (bq) {
+      flushLists();
+      out.push(`<blockquote>${inlineFmt(bq[1])}</blockquote>`);
+      continue;
+    }
+    const ul = line.match(/^[-*•]\s+(.*)$/);
+    if (ul) {
+      if (inOl) { out.push('</ol>'); inOl = false; }
+      if (!inUl) { out.push('<ul>'); inUl = true; }
+      out.push(`<li>${inlineFmt(ul[1])}</li>`);
+      continue;
+    }
+    const ol = line.match(/^\d+\.\s+(.*)$/);
+    if (ol) {
+      if (inUl) { out.push('</ul>'); inUl = false; }
+      if (!inOl) { out.push('<ol>'); inOl = true; }
+      out.push(`<li>${inlineFmt(ol[1])}</li>`);
+      continue;
+    }
+    flushLists();
+    out.push(`<p>${inlineFmt(line)}</p>`);
+  }
+  flushLists();
+  flushTable();
+  return out.join('\n');
+}
+
+function vocabItemsToWordHtml(items, heading = '') {
+  const title = heading || `Từ mới bổ sung (${todayISO()})`;
+  const trs = items.map(it => {
+    const extra = Object.entries(it)
+      .filter(([k, v]) => !KNOWN_ALIASES.has(k.toLowerCase()) && v)
+      .map(([k, v]) => `<small style="color:#5c584f"><b>${esc(getColLabel(k))}:</b> ${esc(formatCustomVal(v))}</small>`)
+      .join('<br>');
+    const fr = it.fr || it.french || it.tu_tieng_phap || '';
+    const vi = it.vi || it.meaning || it.nghia_tieng_viet || '';
+    const tag = normalizeTagToString(it.tag || it.tags || '');
+    return `<tr><td><b>${esc(fr)}</b></td><td>${esc(vi)}${extra ? '<br>' + extra : ''}</td><td>${esc(tag || it.bai || '')}</td></tr>`;
+  }).join('');
+  return `<div class="ai-vocab-block"><h3>✨ ${esc(title)}</h3><table><thead><tr><th>Từ tiếng Pháp</th><th>Nghĩa & Ghi chú</th><th>Tag / Bài</th></tr></thead><tbody>${trs}</tbody></table></div><p></p>`;
 }
 
 let toastTimer;
@@ -997,7 +1711,9 @@ async function copyText(txt) {
   }
 }
 
-/* ---------- Đọc / Xuất JSON (hỗ trợ cột động) ---------- */
+/* =====================================================================
+   ĐỌC / XUẤT JSON THỐNG NHẤT (NGỮ PHÁP + TỪ VỰNG, TƯƠNG THÍCH NGƯỢC)
+   ===================================================================== */
 function findMatchingKey(item, candidates) {
   for (const k of candidates) if (Object.prototype.hasOwnProperty.call(item, k)) return k;
   for (const actualKey of Object.keys(item)) {
@@ -1018,25 +1734,39 @@ function formatCustomVal(v) {
   return String(v);
 }
 
-function parseJsonStructure(parsed) {
-  let wrapperKey = null, rootMeta = {}, list = [];
-  if (Array.isArray(parsed)) {
-    list = parsed;
-  } else if (parsed && typeof parsed === 'object') {
-    const arrayKey = Object.keys(parsed).find(k => Array.isArray(parsed[k]));
-    if (!arrayKey) throw new Error('File JSON không chứa mảng danh sách từ vựng.');
-    wrapperKey = arrayKey;
-    rootMeta = { ...parsed };
-    delete rootMeta[arrayKey];
-    list = parsed[arrayKey];
-  } else {
-    throw new Error('Định dạng JSON không hợp lệ.');
-  }
+function normalizeStatus(raw) {
+  const s = String(raw || '').trim().toLowerCase();
+  if (['mastered', 'done', 'da_thuoc', 'đã thuộc', 'hoan_thanh', 'hoàn thành'].includes(s)) return 'mastered';
+  if (['learning', 'in_progress', 'dang_hoc', 'đang học'].includes(s)) return 'learning';
+  return 'todo';
+}
 
+function normalizeGrammarDoc(item, idx = 0) {
+  const rawContent = item.html ?? item.content ?? item.body ?? item.noi_dung ?? '';
+  const looksHtml = /<[a-z][\s\S]*>/i.test(rawContent);
+  return {
+    id: String(item.id || nextUid('g_')),
+    bai: String(item.bai ?? item.lesson ?? item.chapter ?? `Bài ${String(idx + 1).padStart(2, '0')}`).trim(),
+    title: String(item.title ?? item.tieu_de ?? item.name ?? 'Bài ngữ pháp chưa đặt tên').trim(),
+    status: normalizeStatus(item.status ?? item.trang_thai ?? 'learning'),
+    date: String(item.date ?? item.updated ?? item.ngay ?? todayISO()).trim(),
+    tag: normalizeTagToString(item.tag ?? item.tags ?? ''),
+    html: sanitizeHtml(looksHtml ? rawContent : markdownToHtml(rawContent))
+  };
+}
+
+function looksLikeGrammarArray(arr) {
+  if (!Array.isArray(arr) || !arr.length) return false;
+  const sample = arr[0];
+  if (!sample || typeof sample !== 'object') return false;
+  return ('title' in sample || 'tieu_de' in sample) && ('html' in sample || 'content' in sample || 'noi_dung' in sample) && !('fr' in sample);
+}
+
+function parseVocabList(list) {
   const foundCustomKeys = [];
   const seenCustom = new Set();
 
-  const parsedRows = list.map((item, idx) => {
+  const parsedRows = (list || []).map((item, idx) => {
     if (!item || typeof item !== 'object') {
       return { _id: nextUid(), stt: String(idx + 1), fr: String(item ?? ''), vi: '', bai: '', tag: '', date: '' };
     }
@@ -1074,17 +1804,68 @@ function parseJsonStructure(parsed) {
   });
 
   parsedRows.forEach(r => foundCustomKeys.forEach(k => { if (r[k] === undefined) r[k] = ''; }));
-
   return {
-    wrapperKey,
-    rootMeta,
     customCols: foundCustomKeys.map(k => ({ key: k, label: getColLabel(k) })),
     rows: parsedRows
   };
 }
 
-function serializeStructure(dataRows, dataCustomCols, wrapperKey, rootMeta) {
-  const items = dataRows.map((r, idx) => {
+function parseJsonStructure(parsed) {
+  let wrapperKey = null, grammarKey = 'grammar', rootMeta = {};
+  let vocabList = [], grammarList = [];
+
+  if (Array.isArray(parsed)) {
+    if (looksLikeGrammarArray(parsed)) {
+      grammarList = parsed;
+    } else {
+      vocabList = parsed;
+    }
+  } else if (parsed && typeof parsed === 'object') {
+    rootMeta = { ...parsed };
+    const foundGKey = Object.keys(parsed).find(k => GRAMMAR_KEYS.includes(k.toLowerCase()) && Array.isArray(parsed[k]));
+    const foundVKey = Object.keys(parsed).find(k => VOCAB_KEYS.includes(k.toLowerCase()) && Array.isArray(parsed[k]));
+
+    if (foundGKey) {
+      grammarKey = foundGKey;
+      grammarList = parsed[foundGKey];
+      delete rootMeta[foundGKey];
+    }
+    if (foundVKey) {
+      wrapperKey = foundVKey;
+      vocabList = parsed[foundVKey];
+      delete rootMeta[foundVKey];
+    } else if (!foundGKey) {
+      const anyArrKey = Object.keys(parsed).find(k => Array.isArray(parsed[k]));
+      if (anyArrKey) {
+        if (looksLikeGrammarArray(parsed[anyArrKey])) {
+          grammarKey = anyArrKey;
+          grammarList = parsed[anyArrKey];
+        } else {
+          wrapperKey = anyArrKey;
+          vocabList = parsed[anyArrKey];
+        }
+        delete rootMeta[anyArrKey];
+      }
+    }
+  } else {
+    throw new Error('Định dạng JSON không hợp lệ.');
+  }
+
+  const vRes = parseVocabList(vocabList);
+  const gDocs = grammarList.map((g, i) => normalizeGrammarDoc(g, i));
+
+  return {
+    wrapperKey,
+    grammarKey,
+    rootMeta,
+    customCols: vRes.customCols,
+    rows: vRes.rows,
+    grammarDocs: gDocs
+  };
+}
+
+function serializeStructure(dataRows, dataCustomCols, dataGrammarDocs, wrapperKey, grammarKey, rootMeta) {
+  const vocabItems = dataRows.map((r, idx) => {
     const sttNum = Number(r.stt);
     const sttVal = (!isNaN(sttNum) && r.stt !== '') ? sttNum : (r.stt || idx + 1);
     const tagArr = r.tag ? r.tag.split(/[,;]+/).map(t => t.trim()).filter(Boolean) : [];
@@ -1092,16 +1873,40 @@ function serializeStructure(dataRows, dataCustomCols, wrapperKey, rootMeta) {
     for (const col of dataCustomCols) obj[col.key] = r[col.key] ?? '';
     return obj;
   });
-  const output = wrapperKey ? { ...rootMeta, [wrapperKey]: items } : items;
-  return JSON.stringify(output, null, 2) + '\n';
+
+  const grammarItems = (dataGrammarDocs || []).map(g => ({
+    id: g.id,
+    bai: g.bai || '',
+    title: g.title || '',
+    status: g.status || 'todo',
+    date: g.date || '',
+    tag: g.tag ? g.tag.split(/[,;]+/).map(t => t.trim()).filter(Boolean) : [],
+    html: g.html || ''
+  }));
+
+  // Nếu file gốc là mảng thuần và hoàn toàn chưa có bài ngữ pháp nào thì giữ mảng thuần
+  if (!grammarItems.length && !wrapperKey && !Object.keys(rootMeta || {}).length) {
+    return JSON.stringify(vocabItems, null, 2) + '\n';
+  }
+
+  const out = {
+    ...(rootMeta || {}),
+    schema: (rootMeta && rootMeta.schema) || 'so-hoc-tieng-phap-v2',
+    [grammarKey || 'grammar']: grammarItems,
+    [wrapperKey || 'vocab']: vocabItems
+  };
+  return JSON.stringify(out, null, 2) + '\n';
 }
 
 function loadFromData(parsed) {
   const res = parseJsonStructure(parsed);
   rawWrapperKey = res.wrapperKey;
+  rawGrammarKey = res.grammarKey;
   rawRootMeta = res.rootMeta;
   customCols = res.customCols;
   rows = res.rows;
+  grammarDocs = res.grammarDocs;
+  activeDocId = grammarDocs.find(g => g.id === activeDocId)?.id || grammarDocs[0]?.id || null;
   editingCell = null;
   renderAll(true);
 }
@@ -1112,7 +1917,236 @@ function loadFromJsonText(text) {
 }
 
 function buildJsonString() {
-  return serializeStructure(rows, customCols, rawWrapperKey, rawRootMeta);
+  syncActiveDocFromDom(false);
+  return serializeStructure(rows, customCols, grammarDocs, rawWrapperKey, rawGrammarKey, rawRootMeta);
+}
+
+/* =====================================================================
+   CHUYỂN ĐỔI GIAO DIỆN (NGỮ PHÁP CHÍNH <-> TỪ VỰNG PHỤ)
+   ===================================================================== */
+function switchView(view) {
+  if (activeView === view) return;
+  if (activeView === 'vocab') commitEdit(false);
+  if (activeView === 'grammar') syncActiveDocFromDom(false);
+
+  activeView = view;
+  const isG = view === 'grammar';
+  $('#grammarView').hidden = !isG;
+  $('#vocabView').hidden = isG;
+  $('#tabGrammar').classList.toggle('active', isG);
+  $('#tabGrammar').setAttribute('aria-selected', String(isG));
+  $('#tabVocab').classList.toggle('active', !isG);
+  $('#tabVocab').setAttribute('aria-selected', String(!isG));
+
+  if (isG) renderGrammarView();
+  else renderTable();
+}
+
+function updateTabCounters() {
+  $('#cntGrammar').textContent = grammarDocs.length;
+  $('#cntVocab').textContent = rows.length;
+}
+
+/* =====================================================================
+   PHẦN NGỮ PHÁP KIỂU WORD & TIẾN TRÌNH HỌC
+   ===================================================================== */
+function getActiveDoc() {
+  return grammarDocs.find(d => d.id === activeDocId) || null;
+}
+
+function syncActiveDocFromDom(triggerSave = false) {
+  const doc = getActiveDoc();
+  if (!doc) return false;
+  const nextTitle = $('#docTitle').value.trim();
+  const nextBai = $('#docBai').value.trim();
+  const nextStatus = $('#docStatus').value;
+  const nextDate = $('#docDate').value.trim();
+  const nextTag = $('#docTag').value.trim();
+  const nextHtml = sanitizeHtml($('#docEditor').innerHTML);
+
+  const changed =
+    doc.title !== nextTitle ||
+    doc.bai !== nextBai ||
+    doc.status !== nextStatus ||
+    doc.date !== nextDate ||
+    doc.tag !== nextTag ||
+    doc.html !== nextHtml;
+
+  if (changed) {
+    doc.title = nextTitle;
+    doc.bai = nextBai;
+    doc.status = nextStatus;
+    doc.date = nextDate;
+    doc.tag = nextTag;
+    doc.html = nextHtml;
+    if (triggerSave) {
+      updateProgressUI();
+      renderDocList();
+      updateWordStatusBar();
+      scheduleSave(`Cập nhật ngữ pháp: ${doc.title || doc.bai}`);
+    }
+  }
+  return changed;
+}
+
+function updateProgressUI() {
+  const total = grammarDocs.length;
+  const done = grammarDocs.filter(d => d.status === 'mastered').length;
+  const learn = grammarDocs.filter(d => d.status === 'learning').length;
+  const todo = total - done - learn;
+  const pct = total ? Math.round((done / total) * 100) : 0;
+
+  $('#progPct').textContent = `${pct}%`;
+  $('#progDoneBar').style.width = total ? `${(done / total) * 100}%` : '0%';
+  $('#progLearnBar').style.width = total ? `${(learn / total) * 100}%` : '0%';
+  $('#cntDone').textContent = done;
+  $('#cntLearn').textContent = learn;
+  $('#cntTodo').textContent = todo;
+}
+
+function updateWordStatusBar() {
+  const doc = getActiveDoc();
+  if (!doc) {
+    $('#wordStatLeft').textContent = 'Chưa chọn trang ngữ pháp';
+    return;
+  }
+  const plain = htmlToPlainText($('#docEditor').innerHTML);
+  const words = plain ? plain.split(/\s+/).length : 0;
+  const statusMap = { mastered: '🟢 Đã thuộc', learning: '🟡 Đang học', todo: '⚪ Chưa học' };
+  $('#wordStatLeft').textContent = `${doc.bai || 'Chưa gắn bài'} · ${statusMap[doc.status] || ''} · ${words} từ · Tổng ${grammarDocs.length} trang ngữ pháp`;
+}
+
+function renderDocList() {
+  const q = gFilter.q.trim().toLowerCase();
+  const filtered = grammarDocs.filter(d => {
+    if (gFilter.status && d.status !== gFilter.status) return false;
+    if (q) {
+      const hay = `${d.bai} ${d.title} ${d.tag} ${htmlToPlainText(d.html)}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const box = $('#docList');
+  if (!filtered.length) {
+    box.innerHTML = `<div style="padding:24px 10px;text-align:center;color:var(--mute);font-size:12.5px">${
+      grammarDocs.length ? 'Không tìm thấy bài phù hợp.' : 'Chưa có bài ngữ pháp nào.'
+    }</div>`;
+    return;
+  }
+
+  const dotCls = s => s === 'mastered' ? 'dot-done' : (s === 'learning' ? 'dot-learn' : 'dot-todo');
+  box.innerHTML = filtered.map(d => `
+    <div class="doc-item${d.id === activeDocId ? ' active' : ''}" data-docid="${esc(d.id)}">
+      <div class="doc-item-top">
+        <span class="dot-sm ${dotCls(d.status)}" style="margin:0;flex-shrink:0"></span>
+        ${d.bai ? `<span class="doc-item-bai">${esc(d.bai)}</span>` : ''}
+        <span class="doc-item-title">${esc(d.title || 'Chưa đặt tiêu đề')}</span>
+      </div>
+      <div class="doc-item-sub">
+        <span>${esc(d.tag || 'Ghi chú ngữ pháp')}</span>
+        <span class="mono">${esc(d.date || '')}</span>
+      </div>
+      <button class="doc-del-btn" data-deldoc="${esc(d.id)}" title="Xoá trang này">×</button>
+    </div>
+  `).join('');
+}
+
+function renderActiveDocEditor() {
+  const doc = getActiveDoc();
+  const page = $('#wordPage');
+  const empty = $('#emptyDocState');
+  if (!doc) {
+    page.hidden = true;
+    empty.hidden = false;
+    updateWordStatusBar();
+    return;
+  }
+  page.hidden = false;
+  empty.hidden = true;
+
+  $('#docTitle').value = doc.title || '';
+  $('#docBai').value = doc.bai || '';
+  $('#docStatus').value = doc.status || 'todo';
+  $('#docStatus').className = 'status-select ' + (doc.status || 'todo');
+  $('#docDate').value = doc.date || '';
+  $('#docTag').value = doc.tag || '';
+  $('#docEditor').innerHTML = doc.html || '<p></p>';
+  updateWordStatusBar();
+}
+
+function renderGrammarView() {
+  updateProgressUI();
+  renderDocList();
+  renderActiveDocEditor();
+  updateTabCounters();
+}
+
+function createNewGrammarDoc(initial = {}) {
+  syncActiveDocFromDom(false);
+  const nextNum = grammarDocs.length + 1;
+  const doc = {
+    id: nextUid('g_'),
+    bai: initial.bai || `Bài ${String(nextNum).padStart(2, '0')}`,
+    title: initial.title || `Ngữ pháp bài ${nextNum}`,
+    status: initial.status || 'learning',
+    date: initial.date || todayISO(),
+    tag: initial.tag || '',
+    html: initial.html || '<h2>1. Trọng tâm bài học</h2><p></p><h2>2. Ví dụ & Từ mới</h2><p></p>'
+  };
+  grammarDocs.push(doc);
+  activeDocId = doc.id;
+  renderGrammarView();
+  scheduleSave(`Thêm bài ngữ pháp "${doc.title}"`);
+  $('#docTitle').focus();
+  $('#docTitle').select();
+  return doc;
+}
+
+function deleteGrammarDoc(id) {
+  const idx = grammarDocs.findIndex(d => d.id === id);
+  if (idx < 0) return;
+  const [removed] = grammarDocs.splice(idx, 1);
+  if (activeDocId === id) activeDocId = grammarDocs[Math.max(0, idx - 1)]?.id || null;
+  renderGrammarView();
+  scheduleSave(`Xoá bài ngữ pháp "${removed.title}"`);
+  toast(`Đã xoá "${removed.title || 'bài ngữ pháp'}"`, () => {
+    grammarDocs.splice(idx, 0, removed);
+    activeDocId = removed.id;
+    renderGrammarView();
+    scheduleSave(`Khôi phục bài ngữ pháp`);
+  });
+}
+
+/* ---------- Thanh công cụ định dạng kiểu Word ---------- */
+function saveEditorSelection() {
+  const sel = window.getSelection();
+  if (sel && sel.rangeCount > 0) {
+    const r = sel.getRangeAt(0);
+    if ($('#docEditor').contains(r.commonAncestorContainer)) savedSelectionRange = r.cloneRange();
+  }
+}
+function restoreEditorSelection() {
+  $('#docEditor').focus();
+  if (savedSelectionRange) {
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(savedSelectionRange);
+  }
+}
+
+function execWordCmd(cmd, val = null) {
+  restoreEditorSelection();
+  document.execCommand(cmd, false, val);
+  saveEditorSelection();
+  syncActiveDocFromDom(true);
+}
+
+function insertHtmlAtCursor(html) {
+  restoreEditorSelection();
+  document.execCommand('insertHTML', false, html);
+  saveEditorSelection();
+  syncActiveDocFromDom(true);
 }
 
 /* =====================================================================
@@ -1188,9 +2222,7 @@ function ghPutFileQueued(path, text, commitMsg, isCurrent = false) {
       };
 
       await attempt(true);
-      if (isCurrent) {
-        setSyncStatus('ok', `☁️ Đã lưu GitHub: ${path} (${timeNow()})`);
-      }
+      if (isCurrent) setSyncStatus('ok', `☁️ Đã lưu GitHub: ${path} (${timeNow()})`);
       return true;
     } catch (err) {
       if (isCurrent) setSyncStatus('err', '⚠ Không lưu được lên GitHub');
@@ -1217,8 +2249,7 @@ async function scanGitHubRepo(silent = false) {
     const treeData = await ghFetchJson(`/git/trees/${encodeURIComponent(ghCfg.branch)}?recursive=1`);
     const list = (treeData.tree || [])
       .filter(it => {
-        if (it.type !== 'blob') return false;
-        if (it.size > MAX_JSON_SIZE) return false;
+        if (it.type !== 'blob' || it.size > MAX_JSON_SIZE) return false;
         const parts = it.path.split('/');
         const name = parts[parts.length - 1];
         if (!/\.json$/i.test(name) || SKIP_JSON_FILES.test(name)) return false;
@@ -1262,7 +2293,6 @@ async function openGitHubFile(path, silent = false, ignoreDraft = false) {
     $('#fileHint').textContent = `GitHub: ${ghCfg.owner}/${ghCfg.repo} (${ghCfg.branch}) · ${scannedFiles.length} file JSON` +
       (ghCfg.token ? ' · Tự động lưu bật' : ' · Chế độ chỉ đọc');
 
-    // Nếu không có token, kiểm tra xem có bản sửa tạm trên trình duyệt không
     if (!ghCfg.token && !ignoreDraft) {
       const draft = localStorage.getItem(draftKey());
       if (draft && draft.trim() !== text.trim()) {
@@ -1392,6 +2422,7 @@ async function writeLocalHandleText(handle, text, isCurrent = false) {
 
 async function checkExternalLocalChange() {
   if (sourceMode !== 'dir' || !activeFileHandle || isWriting || editingCell) return;
+  if (document.activeElement === $('#docEditor')) return;
   try {
     const f = await activeFileHandle.getFile();
     if (f.lastModified > lastKnownModified) {
@@ -1402,7 +2433,7 @@ async function checkExternalLocalChange() {
 }
 
 /* =====================================================================
-   3. BỘ ĐIỀU PHỐI LƯU & ĐỌC CHUNG (GitHub / Thư mục máy / Web)
+   3. BỘ ĐIỀU PHỐI LƯU & ĐỌC CHUNG
    ===================================================================== */
 function updateFileSwitcher() {
   const wrap = $('#fileSwitchWrap');
@@ -1427,12 +2458,8 @@ async function readAnyScannedFileText(item) {
 
 async function writeAnyScannedFileText(item, text, commitMsg) {
   const isCurrent = item.path === activeFilePath;
-  if (sourceMode === 'gh' && ghCfg.token) {
-    return ghPutFileQueued(item.path, text, commitMsg, isCurrent);
-  }
-  if (sourceMode === 'dir' && item.handle) {
-    return writeLocalHandleText(item.handle, text, isCurrent);
-  }
+  if (sourceMode === 'gh' && ghCfg.token) return ghPutFileQueued(item.path, text, commitMsg, isCurrent);
+  if (sourceMode === 'dir' && item.handle) return writeLocalHandleText(item.handle, text, isCurrent);
   return false;
 }
 
@@ -1452,7 +2479,7 @@ function scheduleSave(commitMsg = '') {
 
   if (sourceMode === 'dir' && activeFileHandle) {
     setSyncStatus('busy', `Đang lưu ${activeFilePath}…`);
-    saveTimer = setTimeout(() => writeLocalHandleText(activeFileHandle, buildJsonString(), true), 220);
+    saveTimer = setTimeout(() => writeLocalHandleText(activeFileHandle, buildJsonString(), true), 260);
     return;
   }
 
@@ -1467,6 +2494,7 @@ function scheduleSave(commitMsg = '') {
 }
 
 async function flushPendingSave() {
+  syncActiveDocFromDom(false);
   if (!saveTimer) return;
   clearTimeout(saveTimer);
   saveTimer = null;
@@ -1514,7 +2542,9 @@ function downloadJsonFile() {
   toast(`Đã tải ${a.download} ✓`);
 }
 
-/* ---------- Lọc & Sắp xếp ---------- */
+/* =====================================================================
+   BẢNG TỪ VỰNG (PHẦN PHỤ) — LỌC, SẮP XẾP, SỬA Ô, THÊM/XOÁ CỘT
+   ===================================================================== */
 function getVisibleRows() {
   const q = filterState.q.trim().toLowerCase();
   const cols = allCols();
@@ -1562,7 +2592,6 @@ function rebuildFilterOptions() {
   $('#btnClearFilter').hidden = !(filterState.q || filterState.bai || filterState.tag || filterState.date);
 }
 
-/* ---------- Dựng cấu trúc bảng động ---------- */
 function renderTableStructure() {
   const cols = allCols();
   $('#mainTable').style.minWidth = (920 + customCols.length * 170) + 'px';
@@ -1621,6 +2650,7 @@ function renderTable() {
   }
 
   $('#rowCount').textContent = visible.length === rows.length ? `${rows.length} từ` : `Hiển thị ${visible.length} / ${rows.length} từ`;
+  updateTabCounters();
 
   $$('#thead th[data-col]').forEach(th => {
     const col = th.dataset.col;
@@ -1646,9 +2676,9 @@ function renderAll(rebuildStructure = false) {
   if (rebuildStructure) renderTableStructure();
   rebuildFilterOptions();
   renderTable();
+  renderGrammarView();
 }
 
-/* ---------- Sửa ô, Thêm / Xoá dòng ---------- */
 function startEdit(id, key) {
   if (editingCell && editingCell.id === id && editingCell.key === key) return;
   commitEdit(false);
@@ -1719,7 +2749,7 @@ function deleteRow(id) {
   });
 }
 
-/* ---------- Thêm / Xoá cột cho file gốc ---------- */
+/* ---------- Thêm / Xoá cột cho bảng từ vựng ---------- */
 let colKeyTouched = false;
 function openAddColDialog() {
   commitEdit(true);
@@ -1765,7 +2795,7 @@ async function saveNewColumn() {
         if (!struct.customCols.some(c => c.key === key)) {
           struct.customCols.push({ key, label });
           struct.rows.forEach(r => { r[key] = defVal; });
-          const out = serializeStructure(struct.rows, struct.customCols, struct.wrapperKey, struct.rootMeta);
+          const out = serializeStructure(struct.rows, struct.customCols, struct.grammarDocs, struct.wrapperKey, struct.grammarKey, struct.rootMeta);
           if (await writeAnyScannedFileText(item, out, `Thêm cột "${label}" (${key})`)) extraCount++;
         }
       } catch {}
@@ -1799,21 +2829,81 @@ function deleteCustomColumn(key) {
   });
 }
 
-/* ---------- AI sửa nhanh (1 file hoặc toàn bộ file trên GitHub / máy) ---------- */
+/* =====================================================================
+   ⚡ TỰ ĐỘNG CHỈNH SỬA FILE DỮ LIỆU (AI) — MẶC ĐỊNH LƯU VÀO NGỮ PHÁP (CHÍNH)
+   ===================================================================== */
+function setAiTarget(target) {
+  aiTarget = target;
+  const isG = target === 'grammar';
+  $('#aiTargetGrammar').classList.toggle('active', isG);
+  $('#aiTargetVocab').classList.toggle('active', !isG);
+  $('#aiSyncVocabWrap').hidden = !isG;
+  $('#aiScope').hidden = isG || !(scannedFiles.length > 1 && (sourceMode === 'dir' || sourceMode === 'gh'));
+  $('#aiTaskInput').placeholder = isG
+    ? 'VD: Soạn Bài 03 về động từ nhóm 1 (-er) kèm 8 từ mới và bảng chia…'
+    : 'VD: Điền cột phiên âm và ví dụ cho các từ đang trống / Thêm 10 từ Bài 05…';
+
+  const modeSel = $('#aiMode');
+  modeSel.innerHTML = isG
+    ? `<option value="merge">Tự gộp / tạo bài mới (khuyên dùng)</option>
+       <option value="append">Chèn thêm vào cuối bài đang mở</option>
+       <option value="replace">Ghi đè toàn bộ mục ngữ pháp</option>`
+    : `<option value="merge">Tự gộp theo stt / từ (khuyên dùng)</option>
+       <option value="replace">Ghi đè toàn bộ bảng từ vựng</option>`;
+  previewAiPaste();
+}
+
 function openAutoEditDialog() {
-  commitEdit(true);
-  $('#aiScope').hidden = !(scannedFiles.length > 1 && (sourceMode === 'dir' || sourceMode === 'gh'));
+  commitEdit(false);
+  syncActiveDocFromDom(false);
   $('#aiPasteInput').value = '';
   $('#aiPreview').hidden = true;
   $('#btnAiApply').disabled = true;
   parsedAiPlan = null;
+  setAiTarget('grammar'); // Luôn mặc định lưu vào Ngữ pháp (phần chính)
   $('#autoEditDialog').showModal();
 }
 
 async function buildAiPrompt() {
-  const task = $('#aiTaskInput').value.trim() || 'Bổ sung hoặc chỉnh sửa dữ liệu từ vựng theo yêu cầu';
-  const scopeAll = !$('#aiScope').hidden && $('#aiScope').value === 'all';
+  const task = $('#aiTaskInput').value.trim() || (aiTarget === 'grammar'
+    ? 'Soạn bài ngữ pháp mới và tổng hợp từ mới kèm ví dụ tiếng Pháp - Việt'
+    : 'Bổ sung hoặc chỉnh sửa dữ liệu từ vựng theo yêu cầu');
+
+  if (aiTarget === 'grammar') {
+    const curDoc = getActiveDoc();
+    const outline = grammarDocs.map(d => `- ${d.bai} | ${d.title} [${d.status}] (${d.date})`).join('\n') || '(Chưa có bài nào)';
+    return [
+      `File dữ liệu: ${activeFilePath}`,
+      `YÊU CẦU: ${task}`,
+      ``,
+      `QUY TẮC TRẢ LỜI (chỉ trả về 1 khối JSON để hệ thống tự lưu vào trang Ngữ pháp kiểu Word):`,
+      `{`,
+      `  "grammar": [`,
+      `    {`,
+      `      "bai": "Bài XX",`,
+      `      "title": "Tiêu đề bài ngữ pháp",`,
+      `      "status": "learning",`,
+      `      "date": "${todayISO()}",`,
+      `      "tag": ["ngữ pháp", "từ mới"],`,
+      `      "html": "<h2>1. Quy tắc</h2><p>...</p><table>...</table><div class=\\"rule-box\\">...</div><div class=\\"example-box\\">...</div>"`,
+      `    }`,
+      `  ],`,
+      `  "vocab": [`,
+      `    { "fr": "từ tiếng Pháp", "vi": "nghĩa tiếng Việt", "bai": "Bài XX", "tag": ["danh từ"], "date": "${todayISO()}" }`,
+      `  ]`,
+      `}`,
+      `- Nếu chỉ cần bổ sung từ mới, vẫn có thể điền vào "vocab" (hệ thống sẽ tự chèn bảng từ mới vào trang Ngữ pháp và đồng bộ bảng Từ vựng).`,
+      `- Hoặc trả về văn bản Markdown chuẩn, hệ thống cũng tự định dạng sang trang Word.`,
+      ``,
+      `TIẾN TRÌNH NGỮ PHÁP HIỆN CÓ (${grammarDocs.length} bài):`,
+      outline,
+      curDoc ? `\nBÀI ĐANG MỞ (${curDoc.bai} — ${curDoc.title}):\n${curDoc.html}` : ''
+    ].join('\n');
+  }
+
+  // Luồng Bảng từ vựng (Phụ)
   const colsDesc = allCols().map(c => `${c.key} (${c.label})`).join(', ');
+  const scopeAll = !$('#aiScope').hidden && $('#aiScope').value === 'all';
 
   if (scopeAll && scannedFiles.length > 1) {
     toast('Đang gom dữ liệu các file…');
@@ -1825,9 +2915,9 @@ async function buildAiPrompt() {
     return [
       `YÊU CẦU: ${task}`,
       ``,
-      `QUY TẮC TRẢ LỜI (chỉ cần xuất các file có thay đổi):`,
+      `QUY TẮC TRẢ LỜI (chỉ xuất các file có thay đổi):`,
       `=== FILE: <đường dẫn file> ===`,
-      `[mảng JSON các dòng thêm mới hoặc cần sửa — có thể chỉ ghi "stt" hoặc "fr" kèm các cột cần cập nhật]`,
+      `[mảng JSON các dòng thêm mới hoặc cần sửa]`,
       `=== END ===`,
       ``,
       `DỮ LIỆU HIỆN TẠI (${scannedFiles.length} file):`,
@@ -1837,29 +2927,34 @@ async function buildAiPrompt() {
 
   return [
     `File đang mở: ${activeFilePath}`,
-    `Các cột hiện có: ${colsDesc}`,
+    `Các cột bảng từ vựng: ${colsDesc}`,
     `YÊU CẦU: ${task}`,
     ``,
     `QUY TẮC TRẢ LỜI:`,
     `- Chỉ trả về 1 khối JSON mảng [...] (hoặc {"upsert":[...], "delete":[stt hoặc từ cần xoá]}).`,
-    `- Để sửa/điền thêm cột cho từ đã có: chỉ cần ghi đúng "stt" hoặc "fr" kèm các trường muốn cập nhật.`,
-    `- Nếu cần thêm cột mới, cứ thêm key mới vào từng object.`,
+    `- Để sửa/điền thêm cột cho từ đã có: ghi đúng "stt" hoặc "fr" kèm các trường cần cập nhật.`,
     ``,
-    `DỮ LIỆU HIỆN TẠI:`,
-    buildJsonString().trim()
+    `DỮ LIỆU TỪ VỰNG HIỆN TẠI:`,
+    JSON.stringify(rows.map(r => { const o = { ...r }; delete o._id; return o; }), null, 2)
   ].join('\n');
 }
 
-function extractJsonBlock(text) {
+function tryExtractJson(text) {
   const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
   const src = (fenced ? fenced[1] : text).trim();
   const firstArr = src.indexOf('[');
   const firstObj = src.indexOf('{');
   const start = (firstArr >= 0 && firstObj >= 0) ? Math.min(firstArr, firstObj) : Math.max(firstArr, firstObj);
-  if (start < 0) throw new Error('Không tìm thấy khối JSON hợp lệ.');
+  if (start < 0) return null;
   const end = src.lastIndexOf(src[start] === '[' ? ']' : '}');
-  if (end <= start) throw new Error('Khối JSON chưa đóng ngoặc đầy đủ.');
-  return JSON.parse(src.slice(start, end + 1));
+  if (end <= start) return null;
+  try { return JSON.parse(src.slice(start, end + 1)); } catch { return null; }
+}
+
+function extractJsonBlock(text) {
+  const res = tryExtractJson(text);
+  if (res === null) throw new Error('Không tìm thấy khối JSON hợp lệ.');
+  return res;
 }
 
 function simulatePatchOnRows(baseRows, baseCustomCols, payload, mode) {
@@ -1868,9 +2963,9 @@ function simulatePatchOnRows(baseRows, baseCustomCols, payload, mode) {
   const colSet = new Set(nextCols.map(c => c.key));
 
   if (mode === 'replace') {
-    const arr = Array.isArray(payload) ? payload : (payload.upsert || payload.items || payload.data);
+    const arr = Array.isArray(payload) ? payload : (payload.upsert || payload.vocab || payload.items || payload.data);
     if (!Array.isArray(arr)) throw new Error('Chế độ ghi đè cần một mảng JSON [...].');
-    const struct = parseJsonStructure(arr);
+    const struct = parseVocabList(arr);
     return {
       rows: struct.rows,
       customCols: struct.customCols,
@@ -1885,9 +2980,10 @@ function simulatePatchOnRows(baseRows, baseCustomCols, payload, mode) {
   const upsertList = Array.isArray(payload)
     ? payload
     : (Array.isArray(payload.upsert) ? payload.upsert
-      : (Array.isArray(payload.add) || Array.isArray(payload.update)
-        ? [...(payload.update || []), ...(payload.add || [])]
-        : (Array.isArray(payload.items) ? payload.items : [])));
+      : (Array.isArray(payload.vocab) ? payload.vocab
+        : (Array.isArray(payload.add) || Array.isArray(payload.update)
+          ? [...(payload.update || []), ...(payload.add || [])]
+          : (Array.isArray(payload.items) ? payload.items : []))));
   const deleteList = (!Array.isArray(payload) && Array.isArray(payload.delete)) ? payload.delete : [];
 
   const nextRows = baseRows.map(r => ({ ...r }));
@@ -1899,7 +2995,7 @@ function simulatePatchOnRows(baseRows, baseCustomCols, payload, mode) {
     for (let i = nextRows.length - 1; i >= 0; i--) {
       const r = nextRows[i];
       if (delSet.has(String(r.stt).trim().toLowerCase()) || delSet.has(String(r.fr).trim().toLowerCase())) {
-        samples.push(`− Xoá: ${r.fr || '#' + r.stt}`);
+        samples.push(`− Xoá từ: ${r.fr || '#' + r.stt}`);
         nextRows.splice(i, 1);
         deleted++;
       }
@@ -1943,7 +3039,7 @@ function simulatePatchOnRows(baseRows, baseCustomCols, payload, mode) {
       }
       if (changed) {
         updated++;
-        if (samples.length < 5) samples.push(`✏️ Sửa: ${target.fr || '#' + target.stt}`);
+        if (samples.length < 5) samples.push(`✏️ Sửa từ: ${target.fr || '#' + target.stt}`);
       }
     } else {
       const maxStt = nextRows.reduce((m, r) => !isNaN(Number(r.stt)) ? Math.max(m, Number(r.stt)) : m, 0);
@@ -1959,11 +3055,149 @@ function simulatePatchOnRows(baseRows, baseCustomCols, payload, mode) {
       nextCols.forEach(c => { created[c.key] = patch[c.key] ?? ''; });
       nextRows.push(created);
       added++;
-      if (samples.length < 5) samples.push(`+ Thêm: ${created.fr || created.vi || '#' + created.stt}`);
+      if (samples.length < 5) samples.push(`+ Từ mới: ${created.fr || created.vi || '#' + created.stt}`);
     }
   }
 
   return { rows: nextRows, customCols: nextCols, added, updated, deleted, newCols, samples };
+}
+
+function simulateGrammarAiPlan(raw, mode, syncVocab) {
+  const json = tryExtractJson(raw);
+  let incomingDocs = [];
+  let incomingVocab = [];
+  let appendHtmlOnly = '';
+
+  if (json !== null) {
+    if (Array.isArray(json)) {
+      if (looksLikeGrammarArray(json)) {
+        incomingDocs = json.map((g, i) => normalizeGrammarDoc(g, grammarDocs.length + i));
+      } else {
+        // AI trả về mảng từ mới -> tự tạo bảng từ mới để lưu vào trang Ngữ pháp (chính)
+        incomingVocab = json;
+        const firstBai = json[0]?.bai || getActiveDoc()?.bai || `Bài ${String(grammarDocs.length + 1).padStart(2, '0')}`;
+        const vocabHtml = vocabItemsToWordHtml(json, `Từ mới ${firstBai} (${json.length} từ)`);
+        if (mode === 'append' && getActiveDoc()) {
+          appendHtmlOnly = vocabHtml;
+        } else {
+          incomingDocs = [{
+            id: nextUid('g_'),
+            bai: firstBai,
+            title: `Tổng hợp từ mới ${firstBai} (${todayISO()})`,
+            status: 'learning',
+            date: todayISO(),
+            tag: 'từ mới',
+            html: vocabHtml
+          }];
+        }
+      }
+    } else if (json && typeof json === 'object') {
+      const gKey = Object.keys(json).find(k => GRAMMAR_KEYS.includes(k.toLowerCase()));
+      const vKey = Object.keys(json).find(k => VOCAB_KEYS.includes(k.toLowerCase()) || k.toLowerCase() === 'upsert');
+      if (gKey) {
+        const gArr = Array.isArray(json[gKey]) ? json[gKey] : [json[gKey]];
+        incomingDocs = gArr.map((g, i) => normalizeGrammarDoc(g, grammarDocs.length + i));
+      } else if ('title' in json || 'html' in json || 'content' in json || 'noi_dung' in json) {
+        incomingDocs = [normalizeGrammarDoc(json, grammarDocs.length)];
+      }
+      if (vKey && Array.isArray(json[vKey])) {
+        incomingVocab = json[vKey];
+        if (!incomingDocs.length && incomingVocab.length) {
+          const firstBai = incomingVocab[0]?.bai || getActiveDoc()?.bai || `Bài ${String(grammarDocs.length + 1).padStart(2, '0')}`;
+          const vocabHtml = vocabItemsToWordHtml(incomingVocab, `Từ mới ${firstBai} (${incomingVocab.length} từ)`);
+          if (mode === 'append' && getActiveDoc()) appendHtmlOnly = vocabHtml;
+          else incomingDocs = [{
+            id: nextUid('g_'),
+            bai: firstBai,
+            title: `Tổng hợp từ mới ${firstBai} (${todayISO()})`,
+            status: 'learning',
+            date: todayISO(),
+            tag: 'từ mới',
+            html: vocabHtml
+          }];
+        } else if (incomingDocs.length && incomingVocab.length) {
+          // Đính kèm bảng từ mới vào cuối bài ngữ pháp nếu trong HTML bài đó chưa có bảng từ
+          const lastDoc = incomingDocs[incomingDocs.length - 1];
+          if (!lastDoc.html.includes('ai-vocab-block')) {
+            lastDoc.html += '\n' + vocabItemsToWordHtml(incomingVocab, `Từ mới đi kèm (${incomingVocab.length} từ)`);
+          }
+        }
+      }
+    }
+  } else {
+    // Dán thẳng Markdown hoặc HTML từ AI
+    const looksHtml = /<(h[1-3]|p|div|table|ul|ol)[\s>]/i.test(raw);
+    const html = sanitizeHtml(looksHtml ? raw : markdownToHtml(raw));
+    if (mode === 'append' && getActiveDoc()) {
+      appendHtmlOnly = html;
+    } else {
+      const firstH = raw.match(/^#{1,2}\s+(.+)$/m);
+      const title = firstH ? firstH[1].trim() : `Ghi chú ngữ pháp (${todayISO()})`;
+      incomingDocs = [{
+        id: nextUid('g_'),
+        bai: `Bài ${String(grammarDocs.length + 1).padStart(2, '0')}`,
+        title,
+        status: 'learning',
+        date: todayISO(),
+        tag: 'AI ghi chú',
+        html
+      }];
+    }
+  }
+
+  const nextDocs = mode === 'replace' ? [] : grammarDocs.map(d => ({ ...d }));
+  let gAdded = 0, gUpdated = 0, focusId = activeDocId;
+  const samples = [];
+
+  if (appendHtmlOnly && nextDocs.length) {
+    const cur = nextDocs.find(d => d.id === activeDocId) || nextDocs[nextDocs.length - 1];
+    cur.html = (cur.html || '') + '\n' + appendHtmlOnly;
+    cur.date = todayISO();
+    focusId = cur.id;
+    gUpdated = 1;
+    samples.push(`➕ Chèn thêm nội dung vào cuối "${cur.title}"`);
+  } else {
+    for (const nd of incomingDocs) {
+      if (mode === 'append' && nextDocs.length) {
+        const cur = nextDocs.find(d => d.id === activeDocId) || nextDocs[nextDocs.length - 1];
+        cur.html = (cur.html || '') + `\n<hr><h2>${esc(nd.title)}</h2>\n` + nd.html;
+        cur.date = todayISO();
+        focusId = cur.id;
+        gUpdated++;
+        samples.push(`➕ Nối vào cuối "${cur.title}"`);
+      } else {
+        const existing = mode === 'merge'
+          ? nextDocs.find(d => d.id === nd.id || (nd.title && d.title.toLowerCase() === nd.title.toLowerCase()))
+          : null;
+        if (existing) {
+          existing.bai = nd.bai || existing.bai;
+          existing.title = nd.title || existing.title;
+          existing.status = nd.status || existing.status;
+          existing.date = nd.date || todayISO();
+          existing.tag = nd.tag || existing.tag;
+          existing.html = nd.html || existing.html;
+          focusId = existing.id;
+          gUpdated++;
+          samples.push(`✏️ Cập nhật bài: ${existing.bai} — ${existing.title}`);
+        } else {
+          nextDocs.push(nd);
+          focusId = nd.id;
+          gAdded++;
+          samples.push(`+ Thêm bài ngữ pháp: ${nd.bai} — ${nd.title}`);
+        }
+      }
+    }
+  }
+
+  let vocabSim = null;
+  if (syncVocab && incomingVocab.length) {
+    vocabSim = simulatePatchOnRows(rows, customCols, incomingVocab, 'merge');
+    if (vocabSim.added || vocabSim.updated) {
+      samples.push(`📊 Đồng bộ Bảng từ vựng (Phụ): +${vocabSim.added} mới, ${vocabSim.updated} cập nhật`);
+    }
+  }
+
+  return { nextDocs, focusId, gAdded, gUpdated, vocabSim, samples };
 }
 
 function previewAiPaste() {
@@ -1975,10 +3209,31 @@ function previewAiPaste() {
 
   try {
     const mode = $('#aiMode').value;
+
+    if (aiTarget === 'grammar') {
+      const sim = simulateGrammarAiPlan(raw, mode, $('#aiSyncVocab').checked);
+      parsedAiPlan = { type: 'grammar', sim };
+      const parts = [];
+      if (sim.gAdded) parts.push(`+${sim.gAdded} trang ngữ pháp mới`);
+      if (sim.gUpdated) parts.push(`${sim.gUpdated} trang ngữ pháp cập nhật`);
+      if (sim.vocabSim && (sim.vocabSim.added || sim.vocabSim.updated)) {
+        parts.push(`+${sim.vocabSim.added} từ mới vào bảng phụ`);
+      }
+      box.className = 'ai-preview';
+      box.hidden = false;
+      box.innerHTML = parts.length
+        ? `<b>Xem trước (${esc(activeFilePath)}):</b> ${esc(parts.join(' · '))}` +
+          (sim.samples.length ? `<ul>${sim.samples.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '')
+        : 'Chưa nhận diện được thay đổi nào.';
+      btn.disabled = !parts.length;
+      return;
+    }
+
+    // Target: Bảng từ vựng (Phụ)
     const fileBlocks = [...raw.matchAll(/===\s*FILE:\s*([^\n=]+?)\s*===\s*([\s\S]*?)===\s*END\s*===/g)];
     if (fileBlocks.length) {
       const plans = fileBlocks.map(m => ({ path: m[1].trim(), payload: extractJsonBlock(m[2]) }));
-      parsedAiPlan = { type: 'multi', mode, plans };
+      parsedAiPlan = { type: 'multi-vocab', mode, plans };
       box.className = 'ai-preview';
       box.hidden = false;
       box.innerHTML = `<b>Nhận diện ${plans.length} file cần cập nhật:</b><ul>${plans.map(p => `<li><code>${esc(p.path)}</code></li>`).join('')}</ul>`;
@@ -1987,7 +3242,7 @@ function previewAiPaste() {
     }
 
     const sim = simulatePatchOnRows(rows, customCols, extractJsonBlock(raw), mode);
-    parsedAiPlan = { type: 'single', sim };
+    parsedAiPlan = { type: 'single-vocab', sim };
     const parts = [];
     if (sim.added) parts.push(`+${sim.added} từ mới`);
     if (sim.updated) parts.push(`${sim.updated} từ cập nhật`);
@@ -1997,7 +3252,7 @@ function previewAiPaste() {
     box.className = 'ai-preview';
     box.hidden = false;
     box.innerHTML = parts.length
-      ? `<b>Xem trước (${esc(activeFilePath)}):</b> ${esc(parts.join(' · '))}` +
+      ? `<b>Xem trước bảng từ vựng (${esc(activeFilePath)}):</b> ${esc(parts.join(' · '))}` +
         (sim.samples.length ? `<ul>${sim.samples.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '')
       : `Dữ liệu dán vào không có thay đổi nào so với bảng hiện tại.`;
     btn.disabled = !parts.length;
@@ -2011,15 +3266,43 @@ function previewAiPaste() {
 
 async function applyAiPlan() {
   if (!parsedAiPlan) return;
-  if (parsedAiPlan.type === 'single') {
+
+  if (parsedAiPlan.type === 'grammar') {
+    const snapDocs = grammarDocs.map(d => ({ ...d }));
+    const snapActiveId = activeDocId;
+    const snapRows = rows.map(r => ({ ...r }));
+    const snapCols = customCols.map(c => ({ ...c }));
+
+    grammarDocs = parsedAiPlan.sim.nextDocs;
+    activeDocId = parsedAiPlan.sim.focusId;
+    if (parsedAiPlan.sim.vocabSim) {
+      rows = parsedAiPlan.sim.vocabSim.rows;
+      customCols = parsedAiPlan.sim.vocabSim.customCols;
+    }
+    renderAll(true);
+    switchView('grammar');
+    scheduleSave(`AI cập nhật ngữ pháp & từ mới (${activeFilePath})`);
+    $('#autoEditDialog').close();
+    toast(`Đã lưu vào phần Ngữ pháp ✓`, () => {
+      grammarDocs = snapDocs;
+      activeDocId = snapActiveId;
+      rows = snapRows;
+      customCols = snapCols;
+      renderAll(true);
+      scheduleSave(`Hoàn tác cập nhật AI`);
+    });
+    return;
+  }
+
+  if (parsedAiPlan.type === 'single-vocab') {
     const snapRows = rows.map(r => ({ ...r }));
     const snapCols = customCols.map(c => ({ ...c }));
     rows = parsedAiPlan.sim.rows;
     customCols = parsedAiPlan.sim.customCols;
     renderAll(true);
-    scheduleSave(`AI cập nhật ${activeFilePath}`);
+    scheduleSave(`AI cập nhật từ vựng (${activeFilePath})`);
     $('#autoEditDialog').close();
-    toast(`Đã tự động cập nhật ${activeFilePath} ✓`, () => {
+    toast(`Đã cập nhật bảng từ vựng ${activeFilePath} ✓`, () => {
       rows = snapRows; customCols = snapCols;
       renderAll(true);
       scheduleSave(`Hoàn tác cập nhật AI`);
@@ -2047,7 +3330,7 @@ async function applyAiPlan() {
         const text = await readAnyScannedFileText(match);
         const struct = parseJsonStructure(JSON.parse(text.replace(/^\uFEFF/, '').trim() || '[]'));
         const sim = simulatePatchOnRows(struct.rows, struct.customCols, plan.payload, parsedAiPlan.mode);
-        const out = serializeStructure(sim.rows, sim.customCols, struct.wrapperKey, struct.rootMeta);
+        const out = serializeStructure(sim.rows, sim.customCols, struct.grammarDocs, struct.wrapperKey, struct.grammarKey, struct.rootMeta);
         if (await writeAnyScannedFileText(match, out, `AI cập nhật ${match.path}`)) okCount++;
       } catch (e) { toast(`Lỗi ghi ${plan.path}: ${e.message}`); }
     }
@@ -2057,7 +3340,8 @@ async function applyAiPlan() {
 
 /* ---------- Dialog GitHub ---------- */
 function openGhDialog() {
-  commitEdit(true);
+  commitEdit(false);
+  syncActiveDocFromDom(false);
   const autoRepo = detectGitHubPagesRepo();
   const repoVal = (ghCfg.owner && ghCfg.repo)
     ? `${ghCfg.owner}/${ghCfg.repo}`
@@ -2084,7 +3368,75 @@ async function connectGitHub() {
   await scanGitHubRepo(false);
 }
 
-/* ---------- Sự kiện giao diện ---------- */
+/* =====================================================================
+   SỰ KIỆN GIAO DIỆN
+   ===================================================================== */
+$('#tabGrammar').onclick = () => switchView('grammar');
+$('#tabVocab').onclick = () => switchView('vocab');
+
+// Sự kiện Ngữ pháp kiểu Word
+$('#btnToggleSidebar').onclick = () => $('#wordSidebar').classList.toggle('collapsed');
+$('#btnNewDoc').onclick = $('#btnNewDocEmpty').onclick = () => createNewGrammarDoc();
+$('#gSearch').oninput = e => { gFilter.q = e.target.value; renderDocList(); };
+$('#gFilterStatus').onchange = e => { gFilter.status = e.target.value; renderDocList(); };
+
+$('#docList').onclick = e => {
+  const del = e.target.closest('[data-deldoc]');
+  if (del) { e.stopPropagation(); deleteGrammarDoc(del.dataset.deldoc); return; }
+  const item = e.target.closest('[data-docid]');
+  if (!item) return;
+  syncActiveDocFromDom(false);
+  activeDocId = item.dataset.docid;
+  renderGrammarView();
+  if (window.innerWidth <= 900) $('#wordSidebar').classList.add('collapsed');
+};
+
+['#docTitle', '#docBai', '#docDate', '#docTag'].forEach(sel => {
+  $(sel).addEventListener('input', () => syncActiveDocFromDom(true));
+});
+$('#docStatus').addEventListener('change', e => {
+  e.target.className = 'status-select ' + e.target.value;
+  syncActiveDocFromDom(true);
+});
+
+const editorEl = $('#docEditor');
+editorEl.addEventListener('input', () => { saveEditorSelection(); syncActiveDocFromDom(true); });
+editorEl.addEventListener('keyup', saveEditorSelection);
+editorEl.addEventListener('mouseup', saveEditorSelection);
+
+// Ribbon buttons (preventDefault mousedown để giữ nguyên vùng bôi đen)
+$$('#wordRibbon .ribbon-btn').forEach(btn => {
+  btn.addEventListener('mousedown', e => e.preventDefault());
+});
+$$('#wordRibbon [data-cmd]').forEach(btn => {
+  btn.onclick = () => execWordCmd(btn.dataset.cmd);
+});
+$('#fmtBlock').onchange = e => {
+  execWordCmd('formatBlock', e.target.value);
+  e.target.value = 'P';
+};
+$('#fmtColor').onchange = e => {
+  if (e.target.value) execWordCmd('foreColor', e.target.value);
+  e.target.value = '';
+};
+$('#btnHighlight').onclick = () => execWordCmd('hiliteColor', '#fef08a');
+$('#btnInsertTable').onclick = () => {
+  insertHtmlAtCursor(`<table><thead><tr><th>Ngôi / Trường hợp</th><th>Cấu trúc tiếng Pháp</th><th>Nghĩa / Ghi chú</th></tr></thead><tbody><tr><td>Je</td><td>…</td><td>…</td></tr><tr><td>Tu</td><td>…</td><td>…</td></tr><tr><td>Il / Elle</td><td>…</td><td>…</td></tr></tbody></table><p></p>`);
+};
+$('#btnInsertRule').onclick = () => {
+  insertHtmlAtCursor(`<div class="rule-box"><b>💡 Quy tắc:</b> Nhập công thức hoặc lưu ý ngữ pháp tại đây…</div><p></p>`);
+};
+$('#btnInsertExample').onclick = () => {
+  insertHtmlAtCursor(`<div class="example-box"><b>💬 Ví dụ:</b> <i>Câu tiếng Pháp…</i> — Nghĩa tiếng Việt…</div><p></p>`);
+};
+$('#btnSpeakSel').onclick = () => {
+  const sel = window.getSelection()?.toString().trim();
+  if (!sel) return toast('Hãy bôi đen một từ hoặc câu tiếng Pháp trong trang để nghe phát âm');
+  speakFr(sel);
+};
+$('#btnPrintDoc').onclick = () => window.print();
+
+// Header & Sync events
 $('#btnGitHub').onclick = openGhDialog;
 $('#btnNoticeGh').onclick = openGhDialog;
 $('#btnGhCancel').onclick = $('#btnGhX').onclick = () => $('#ghDialog').close();
@@ -2138,7 +3490,8 @@ $('#btnResetGithub').onclick = async () => {
 
 $('#btnDownload').onclick = downloadJsonFile;
 $('#btnViewRaw').onclick = () => {
-  commitEdit(true);
+  commitEdit(false);
+  syncActiveDocFromDom(false);
   $('#rawDlgTitle').textContent = `Nội dung ${activeFilePath}`;
   $('#rawJsonPre').textContent = buildJsonString();
   $('#rawDialog').showModal();
@@ -2153,11 +3506,15 @@ $('#colDialog').addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); saveNewColumn(); }
 });
 
+// Dialog AI
 $('#btnAutoEdit').onclick = openAutoEditDialog;
 $('#btnAiCancel').onclick = $('#btnAiX').onclick = () => $('#autoEditDialog').close();
-$('#btnCopyAiPrompt').onclick = async () => { await copyText(await buildAiPrompt()); toast('Đã copy gửi AI ✓'); };
+$('#aiTargetGrammar').onclick = () => setAiTarget('grammar');
+$('#aiTargetVocab').onclick = () => setAiTarget('vocab');
+$('#btnCopyAiPrompt').onclick = async () => { await copyText(await buildAiPrompt()); toast('Đã copy lệnh gửi AI ✓'); };
 $('#aiPasteInput').oninput = previewAiPaste;
 $('#aiMode').onchange = previewAiPaste;
+$('#aiSyncVocab').onchange = previewAiPaste;
 $('#btnAiApply').onclick = applyAiPlan;
 
 $('#fallbackInput').onchange = async e => {
@@ -2188,6 +3545,7 @@ window.addEventListener('drop', async e => {
   } catch (err) { toast('File JSON không hợp lệ: ' + err.message); }
 });
 
+// Sự kiện bảng từ vựng (Phụ)
 $('#thead').onclick = e => {
   if (e.target.closest('#thAddCol')) { openAddColDialog(); return; }
   const delCol = e.target.closest('[data-delcol]');
@@ -2268,47 +3626,51 @@ $('#btnClearFilter').onclick = () => {
   renderTable();
 };
 
+// Phím tắt toàn cục Ctrl+S
 window.addEventListener('keydown', async e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
     e.preventDefault();
-    commitEdit(true);
+    if (activeView === 'vocab') commitEdit(true);
+    else syncActiveDocFromDom(false);
     if (sourceMode === 'gh' && ghCfg.token) {
       await flushPendingSave();
-      await ghPutFileQueued(activeFilePath, buildJsonString(), `Lưu ${activeFilePath}`, true);
+      if (!isWriting) await ghPutFileQueued(activeFilePath, buildJsonString(), `Lưu nhanh ${activeFilePath}`, true);
     } else if (sourceMode === 'dir' && activeFileHandle) {
       await writeLocalHandleText(activeFileHandle, buildJsonString(), true);
     } else {
-      downloadJsonFile();
+      try { localStorage.setItem(draftKey(), buildJsonString()); } catch {}
+      setSyncStatus('ok', `Đã lưu tạm trên trình duyệt (${timeNow()})`);
     }
+    toast('Đã lưu dữ liệu ✓');
   }
 });
 
-window.addEventListener('focus', checkExternalLocalChange);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) checkExternalLocalChange(); });
-setInterval(checkExternalLocalChange, 1500);
+setInterval(checkExternalLocalChange, 3000);
 
-/* ---------- Khởi chạy tự động ---------- */
-(async () => {
+/* =====================================================================
+   KHỞI ĐỘNG ỨNG DỤNG
+   ===================================================================== */
+async function init() {
   loadSavedGhCfg();
 
-  // 1. Nếu đã từng kết nối GitHub -> tự động quét lại repo ngay
+  // 1. Ưu tiên GitHub đã lưu hoặc tự nhận repo GitHub Pages
   if (ghCfg.owner && ghCfg.repo) {
     if (await scanGitHubRepo(true)) return;
+  } else {
+    const pagesRepo = detectGitHubPagesRepo();
+    if (pagesRepo) {
+      ghCfg.owner = pagesRepo.owner;
+      ghCfg.repo = pagesRepo.repo;
+      if (await scanGitHubRepo(true)) return;
+    }
   }
 
-  // 2. Nếu chạy trên GitHub Pages -> tự nhận diện repo và quét toàn bộ file JSON luôn
-  const ghPages = detectGitHubPagesRepo();
-  if (ghPages) {
-    ghCfg.owner = ghPages.owner;
-    ghCfg.repo = ghPages.repo;
-    if (await scanGitHubRepo(true)) return;
-  }
-
-  // 3. Thử nối lại thư mục trên máy tính (nếu đã cấp quyền trước đó)
+  // 2. Kiểm tra thư mục máy tính đã kết nối trước đó
   try {
     const savedDir = await idbOp('get', 'dir');
     if (savedDir) {
-      if ((await savedDir.queryPermission({ mode: 'readwrite' })) === 'granted') {
+      const perm = await savedDir.queryPermission({ mode: 'readwrite' });
+      if (perm === 'granted') {
         await scanDirectory(savedDir);
         return;
       }
@@ -2316,26 +3678,35 @@ setInterval(checkExternalLocalChange, 1500);
     }
   } catch {}
 
-  // 4. Nếu mở qua HTTP thường -> nạp ./tu-vung-tieng-phap.json
-  if (location.protocol === 'http:' || location.protocol === 'https:') {
-    if (await fetchRelativeWebJson(false)) return;
+  // 3. Thử nạp file JSON cùng thư mục web
+  if (await fetchRelativeWebJson(false)) {
+    if (pendingDirHandle) {
+      showNotice(`Phát hiện thư mục đồng bộ máy trước đó: <b>${esc(pendingDirHandle.name)}</b>.`, { reconnect: true });
+    }
+    return;
   }
 
-  // 5. Dự phòng: nạp bản tạm hoặc dữ liệu mẫu
-  sourceMode = 'embedded';
+  // 4. Bản nháp cục bộ hoặc dữ liệu mẫu tích hợp sẵn
   const draft = localStorage.getItem(draftKey());
   if (draft) {
-    try { loadFromJsonText(draft); } catch { loadFromData(EMBEDDED_FALLBACK); }
-    setSyncStatus('busy', `Bản lưu tạm (${DEFAULT_JSON_FILE})`);
-  } else {
-    loadFromData(EMBEDDED_FALLBACK);
-    setSyncStatus('ok', `Sẵn sàng · ${DEFAULT_JSON_FILE}`);
+    try {
+      loadFromJsonText(draft);
+      setSyncStatus('ok', 'Đang dùng dữ liệu lưu trên trình duyệt');
+      if (pendingDirHandle) {
+        showNotice(`Bấm để kết nối lại thư mục đồng bộ <b>${esc(pendingDirHandle.name)}</b>.`, { reconnect: true });
+      }
+      return;
+    } catch {}
   }
-  $('#fileHint').textContent = 'Bấm "☁️ GitHub" để quét toàn bộ file .json trên repo của bạn';
+
+  loadFromData(EMBEDDED_FALLBACK);
+  setSyncStatus('ok', 'Sẵn sàng (dữ liệu mẫu)');
   if (pendingDirHandle) {
-    showNotice(`Thư mục gần nhất trên máy: <b>${esc(pendingDirHandle.name)}</b>`, { reconnect: true });
+    showNotice(`Bấm để kết nối lại thư mục đồng bộ <b>${esc(pendingDirHandle.name)}</b>.`, { reconnect: true });
   }
-})();
+}
+
+init();
 </script>
 </body>
 </html>
