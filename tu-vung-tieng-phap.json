@@ -1,222 +1,236 @@
-[
-  {
-    "stt": 1,
-    "fr": "bonjour",
-    "vi": "xin chào (ban ngày)",
-    "bai": "Bài 01",
-    "tag": [
-      "chào hỏi",
-      "giao tiếp"
-    ],
-    "date": "2026-12-03"
-  },
-  {
-    "stt": 2,
-    "fr": "bonsoir",
-    "vi": "chào buổi tối",
-    "bai": "Bài 01",
-    "tag": [
-      "chào hỏi",
-      "giao tiếp"
-    ],
-    "date": "2026-12-03"
-  },
-  {
-    "stt": 3,
-    "fr": "au revoir",
-    "vi": "tạm biệt",
-    "bai": "Bài 01",
-    "tag": [
-      "chào hỏi",
-      "giao tiếp"
-    ],
-    "date": "2026-12-03"
-  },
-  {
-    "stt": 4,
-    "fr": "merci beaucoup",
-    "vi": "cảm ơn rất nhiều",
-    "bai": "Bài 01",
-    "tag": [
-      "lịch sự",
-      "giao tiếp"
-    ],
-    "date": "2026-12-03"
-  },
-  {
-    "stt": 5,
-    "fr": "s'il vous plaît",
-    "vi": "làm ơn / vui lòng",
-    "bai": "Bài 01",
-    "tag": [
-      "lịch sự",
-      "giao tiếp"
-    ],
-    "date": "2026-12-03"
-  },
-  {
-    "stt": 6,
-    "fr": "un appartement",
-    "vi": "căn hộ",
-    "bai": "Bài 02",
-    "tag": [
-      "danh từ",
-      "nhà cửa"
-    ],
-    "date": "2026-12-04"
-  },
-  {
-    "stt": 7,
-    "fr": "une maison",
-    "vi": "ngôi nhà",
-    "bai": "Bài 02",
-    "tag": [
-      "danh từ",
-      "nhà cửa"
-    ],
-    "date": "2026-12-04"
-  },
-  {
-    "stt": 8,
-    "fr": "la cuisine",
-    "vi": "nhà bếp / ẩm thực",
-    "bai": "Bài 02",
-    "tag": [
-      "danh từ",
-      "nhà cửa"
-    ],
-    "date": "2026-12-04"
-  },
-  {
-    "stt": 9,
-    "fr": "une chambre",
-    "vi": "phòng ngủ",
-    "bai": "Bài 02",
-    "tag": [
-      "danh từ",
-      "nhà cửa"
-    ],
-    "date": "2026-12-04"
-  },
-  {
-    "stt": 10,
-    "fr": "la fenêtre",
-    "vi": "cửa sổ",
-    "bai": "Bài 02",
-    "tag": [
-      "danh từ",
-      "nhà cửa"
-    ],
-    "date": "2026-12-04"
-  },
-  {
-    "stt": 11,
-    "fr": "manger",
-    "vi": "ăn",
-    "bai": "Bài 03",
-    "tag": [
-      "động từ",
-      "ẩm thực"
-    ],
-    "date": "2026-12-04"
-  },
-  {
-    "stt": 12,
-    "fr": "boire",
-    "vi": "uống",
-    "bai": "Bài 03",
-    "tag": [
-      "động từ",
-      "ẩm thực"
-    ],
-    "date": "2026-12-04"
-  },
-  {
-    "stt": 13,
-    "fr": "le pain",
-    "vi": "bánh mì",
-    "bai": "Bài 03",
-    "tag": [
-      "danh từ",
-      "ẩm thực"
-    ],
-    "date": "2026-12-05"
-  },
-  {
-    "stt": 14,
-    "fr": "l'eau",
-    "vi": "nước",
-    "bai": "Bài 03",
-    "tag": [
-      "danh từ",
-      "ẩm thực"
-    ],
-    "date": "2026-12-05"
-  },
-  {
-    "stt": 15,
-    "fr": "un café",
-    "vi": "cà phê / quán cà phê",
-    "bai": "Bài 03",
-    "tag": [
-      "danh từ",
-      "ẩm thực"
-    ],
-    "date": "2026-12-05"
-  },
-  {
-    "stt": 16,
-    "fr": "parler",
-    "vi": "nói / trò chuyện",
-    "bai": "Bài 04",
-    "tag": [
-      "động từ",
-      "giao tiếp"
-    ],
-    "date": "2026-12-05"
-  },
-  {
-    "stt": 17,
-    "fr": "comprendre",
-    "vi": "hiểu",
-    "bai": "Bài 04",
-    "tag": [
-      "động từ",
-      "học tập"
-    ],
-    "date": "2026-12-05"
-  },
-  {
-    "stt": 18,
-    "fr": "apprendre",
-    "vi": "học",
-    "bai": "Bài 04",
-    "tag": [
-      "động từ",
-      "học tập"
-    ],
-    "date": "2026-12-05"
-  },
-  {
-    "stt": 19,
-    "fr": "un livre",
-    "vi": "quyển sách",
-    "bai": "Bài 04",
-    "tag": [
-      "danh từ",
-      "học tập"
-    ],
-    "date": "2026-12-05"
-  },
-  {
-    "stt": 20,
-    "fr": "difficile",
-    "vi": "khó",
-    "bai": "Bài 04",
-    "tag": [
-      "tính từ",
-      "học tập"
-    ],
-    "date": "2026-12-05"
-  }
-]
+{
+  "schema": "so-hoc-tieng-phap-v2",
+  "grammar": [
+    {
+      "id": "g_21",
+      "bai": "Bài 01",
+      "title": "Ngữ pháp bài 1",
+      "status": "learning",
+      "date": "2026-12-06",
+      "tag": [],
+      "html": "<h2>1. Trọng tâm bài học</h2><p></p><h2>2. Ví dụ &amp; Từ mới</h2><p></p>"
+    }
+  ],
+  "vocab": [
+    {
+      "stt": 1,
+      "fr": "bonjour",
+      "vi": "xin chào (ban ngày)",
+      "bai": "Bài 01",
+      "tag": [
+        "chào hỏi",
+        "giao tiếp"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "stt": 2,
+      "fr": "bonsoir",
+      "vi": "chào buổi tối",
+      "bai": "Bài 01",
+      "tag": [
+        "chào hỏi",
+        "giao tiếp"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "stt": 3,
+      "fr": "au revoir",
+      "vi": "tạm biệt",
+      "bai": "Bài 01",
+      "tag": [
+        "chào hỏi",
+        "giao tiếp"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "stt": 4,
+      "fr": "merci beaucoup",
+      "vi": "cảm ơn rất nhiều",
+      "bai": "Bài 01",
+      "tag": [
+        "lịch sự",
+        "giao tiếp"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "stt": 5,
+      "fr": "s'il vous plaît",
+      "vi": "làm ơn / vui lòng",
+      "bai": "Bài 01",
+      "tag": [
+        "lịch sự",
+        "giao tiếp"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "stt": 6,
+      "fr": "un appartement",
+      "vi": "căn hộ",
+      "bai": "Bài 02",
+      "tag": [
+        "danh từ",
+        "nhà cửa"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "stt": 7,
+      "fr": "une maison",
+      "vi": "ngôi nhà",
+      "bai": "Bài 02",
+      "tag": [
+        "danh từ",
+        "nhà cửa"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "stt": 8,
+      "fr": "la cuisine",
+      "vi": "nhà bếp / ẩm thực",
+      "bai": "Bài 02",
+      "tag": [
+        "danh từ",
+        "nhà cửa"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "stt": 9,
+      "fr": "une chambre",
+      "vi": "phòng ngủ",
+      "bai": "Bài 02",
+      "tag": [
+        "danh từ",
+        "nhà cửa"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "stt": 10,
+      "fr": "la fenêtre",
+      "vi": "cửa sổ",
+      "bai": "Bài 02",
+      "tag": [
+        "danh từ",
+        "nhà cửa"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "stt": 11,
+      "fr": "manger",
+      "vi": "ăn",
+      "bai": "Bài 03",
+      "tag": [
+        "động từ",
+        "ẩm thực"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "stt": 12,
+      "fr": "boire",
+      "vi": "uống",
+      "bai": "Bài 03",
+      "tag": [
+        "động từ",
+        "ẩm thực"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "stt": 13,
+      "fr": "le pain",
+      "vi": "bánh mì",
+      "bai": "Bài 03",
+      "tag": [
+        "danh từ",
+        "ẩm thực"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "stt": 14,
+      "fr": "l'eau",
+      "vi": "nước",
+      "bai": "Bài 03",
+      "tag": [
+        "danh từ",
+        "ẩm thực"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "stt": 15,
+      "fr": "un café",
+      "vi": "cà phê / quán cà phê",
+      "bai": "Bài 03",
+      "tag": [
+        "danh từ",
+        "ẩm thực"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "stt": 16,
+      "fr": "parler",
+      "vi": "nói / trò chuyện",
+      "bai": "Bài 04",
+      "tag": [
+        "động từ",
+        "giao tiếp"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "stt": 17,
+      "fr": "comprendre",
+      "vi": "hiểu",
+      "bai": "Bài 04",
+      "tag": [
+        "động từ",
+        "học tập"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "stt": 18,
+      "fr": "apprendre",
+      "vi": "học",
+      "bai": "Bài 04",
+      "tag": [
+        "động từ",
+        "học tập"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "stt": 19,
+      "fr": "un livre",
+      "vi": "quyển sách",
+      "bai": "Bài 04",
+      "tag": [
+        "danh từ",
+        "học tập"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "stt": 20,
+      "fr": "difficile",
+      "vi": "khó",
+      "bai": "Bài 04",
+      "tag": [
+        "tính từ",
+        "học tập"
+      ],
+      "date": "2026-12-05"
+    }
+  ]
+}
