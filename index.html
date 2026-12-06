@@ -47,7 +47,7 @@ header {
   z-index: 30;
 }
 .head-inner {
-  max-width: 1400px;
+  max-width: 1420px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -82,7 +82,7 @@ header {
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  max-width: 240px;
+  max-width: 260px;
 }
 .sync-pill {
   display: inline-flex;
@@ -121,7 +121,7 @@ button, select, input, textarea { font: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 7px;
   border: 1px solid var(--line-strong);
   background: var(--surface);
@@ -137,11 +137,12 @@ button, select, input, textarea { font: inherit; }
 .btn.pri:hover { background: var(--acc-hover); }
 .btn.soft { background: var(--acc-soft); border-color: #bfe0d4; color: var(--acc); }
 .btn.soft:hover { background: #d8ebe4; }
+.btn.danger { background: var(--red-soft); border-color: #fecaca; color: var(--red-ink); }
 .btn.sm { padding: 5px 10px; font-size: 12.5px; }
 
 /* Main container */
 main {
-  max-width: 1400px;
+  max-width: 1420px;
   margin: 18px auto 48px;
   padding: 0 24px;
 }
@@ -267,12 +268,7 @@ thead th {
 thead th:hover { background: #f1eee6; color: var(--ink); }
 thead th:last-child { border-right: 0; cursor: default; padding: 6px; text-align: center; }
 thead th.center { text-align: center; }
-.th-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
+.th-inner { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .th-inner.center { justify-content: center; }
 .th-label { overflow: hidden; text-overflow: ellipsis; }
 .col-del-btn {
@@ -307,12 +303,7 @@ tbody tr { border-bottom: 1px solid var(--line); transition: background .1s; }
 tbody tr:hover { background: #faf8f3; }
 tbody tr.new-flash { background: var(--acc-soft); }
 
-td {
-  padding: 0;
-  border-right: 1px solid var(--line);
-  vertical-align: middle;
-  position: relative;
-}
+td { padding: 0; border-right: 1px solid var(--line); vertical-align: middle; position: relative; }
 td:last-child { border-right: 0; }
 
 .cell-view {
@@ -377,7 +368,6 @@ tbody tr:hover .spk-btn { opacity: 1; }
 tbody tr:hover .del-btn { opacity: 1; }
 .del-btn:hover { color: var(--red-ink); background: var(--red-soft); }
 
-/* Inline Editor */
 .cell-input {
   width: 100%;
   min-height: 40px;
@@ -392,7 +382,6 @@ tbody tr:hover .del-btn { opacity: 1; }
 }
 .cell-input.center { text-align: center; }
 
-/* Quick-add Footer Row */
 tfoot td {
   background: var(--surface-sub);
   border-top: 1.5px solid var(--line-strong);
@@ -410,7 +399,6 @@ tfoot td {
 .add-input:focus { outline: none; border-color: var(--acc); }
 .add-input.center { text-align: center; }
 
-/* Bottom hint bar */
 .foot-hint {
   margin-top: 10px;
   display: flex;
@@ -441,7 +429,7 @@ dialog {
   color: var(--ink);
   box-shadow: 0 20px 50px rgba(0,0,0,.22);
 }
-dialog.narrow { width: min(460px, 94vw); }
+dialog.narrow { width: min(490px, 94vw); }
 dialog::backdrop { background: rgba(30,29,26,.38); }
 .dlg-head {
   padding: 13px 18px;
@@ -469,12 +457,15 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
   border-top: 1px solid var(--line);
   background: var(--surface-sub);
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
 }
+.dlg-foot .right { display: flex; gap: 8px; margin-left: auto; }
 .field { display: flex; flex-direction: column; gap: 5px; }
 .field label { font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
-.field input[type="text"], .field select, .field textarea {
+.field input[type="text"], .field input[type="password"], .field select, .field textarea {
   width: 100%;
   padding: 8px 10px;
   border: 1px solid var(--line-strong);
@@ -484,7 +475,8 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
   font-size: 13px;
 }
 .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--acc); }
-.field small { font-size: 11.5px; color: var(--mute); }
+.field small { font-size: 11.5px; color: var(--mute); line-height: 1.45; }
+.grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 10px; }
 .chk-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-soft); cursor: pointer; }
 
 .ai-step {
@@ -515,15 +507,10 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
   color: var(--acc);
   border: 1px solid #bfe0d4;
 }
-.ai-preview.err {
-  background: var(--red-soft);
-  color: var(--red-ink);
-  border-color: #fecaca;
-}
+.ai-preview.err { background: var(--red-soft); color: var(--red-ink); border-color: #fecaca; }
 .ai-preview[hidden] { display: none; }
 .ai-preview ul { margin: 5px 0 0 18px; padding: 0; font-size: 12px; }
 
-/* Toast */
 #toast {
   position: fixed;
   bottom: 20px;
@@ -563,15 +550,16 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
     <div class="brand">
       <h1>Sổ Từ Vựng Tiếng Pháp</h1>
       <div id="fileSwitchWrap" class="file-switch" hidden>
-        <select id="fileSelect" title="Chuyển file JSON dữ liệu đã quét trong thư mục"></select>
+        <select id="fileSelect" title="Chuyển file JSON dữ liệu đã quét"></select>
       </div>
       <span id="syncPill" class="sync-pill"><span class="dot"></span><span id="syncTxt">Đang tải dữ liệu…</span></span>
     </div>
     <div class="actions">
-      <button class="btn soft" id="btnScanDir" title="Quét toàn bộ file dữ liệu (.json) trong thư mục trên máy để tự đồng bộ 2 chiều">📁 Quét thư mục</button>
+      <button class="btn soft" id="btnGitHub" title="Quét toàn bộ file .json trực tiếp trên GitHub và tự động lưu lên repo">☁️ GitHub</button>
+      <button class="btn" id="btnScanDir" title="Quét thư mục trên máy tính để đồng bộ 2 chiều">📁 Thư mục</button>
       <button class="btn soft" id="btnAutoEdit" title="Copy dữ liệu cho AI hoặc dán kết quả AI để tự động cập nhật file gốc">⚡ AI sửa nhanh</button>
-      <button class="btn" id="btnReload" title="Quét lại thư mục và nạp dữ liệu mới nhất">⟳ Tải lại</button>
-      <button class="btn" id="btnViewRaw" title="Xem hoặc copy mã JSON">{ } JSON</button>
+      <button class="btn" id="btnReload" title="Quét lại danh sách file và tải bản mới nhất">⟳</button>
+      <button class="btn" id="btnViewRaw" title="Xem hoặc copy mã JSON">{ }</button>
       <button class="btn pri" id="btnDownload" title="Tải file JSON hiện tại về máy">⬇ Tải về</button>
     </div>
   </div>
@@ -581,6 +569,7 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
   <div id="noticeBar" class="notice-bar" hidden>
     <span id="noticeText"></span>
     <div class="n-actions">
+      <button class="btn sm pri" id="btnNoticeGh" hidden>☁️ Nhập Token GitHub</button>
       <button class="btn sm pri" id="btnReconnectDir" hidden>🔗 Kết nối lại thư mục</button>
       <button class="btn sm" id="btnResetGithub" hidden>↺ Bỏ sửa tạm, lấy lại bản gốc</button>
     </div>
@@ -616,10 +605,49 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
   </div>
 
   <div class="foot-hint">
-    <span>Bấm vào ô bất kỳ để sửa · <kbd>Enter</kbd> lưu & xuống dòng · <kbd>Tab</kbd> sang ô kế · <kbd>Esc</kbd> huỷ sửa · Kéo thả file <code>.json</code> vào trang để mở nhanh</span>
+    <span>Bấm ô bất kỳ để sửa · <kbd>Enter</kbd> lưu & xuống dòng · <kbd>Tab</kbd> sang ô kế · <kbd>Ctrl+S</kbd> lưu ngay · Kéo thả file <code>.json</code> để mở nhanh</span>
     <span id="fileHint"></span>
   </div>
 </main>
+
+<!-- Dialog: Kết nối & Quét file trên GitHub -->
+<dialog id="ghDialog" class="narrow">
+  <div class="dlg-head">
+    <h3>☁️ Quét & Đồng bộ trực tiếp với GitHub</h3>
+    <button class="btn sm" id="btnGhX">✕</button>
+  </div>
+  <div class="dlg-body">
+    <div class="grid-2">
+      <div class="field">
+        <label for="ghRepo">Repo GitHub (owner/repo hoặc dán link)</label>
+        <input type="text" id="ghRepo" class="mono" placeholder="vd: ten-ban/so-tu-vung">
+      </div>
+      <div class="field">
+        <label for="ghBranch">Nhánh (branch)</label>
+        <input type="text" id="ghBranch" class="mono" placeholder="tự nhận (main)">
+      </div>
+    </div>
+    <div class="field">
+      <label for="ghToken">GitHub Token (Fine-grained PAT)</label>
+      <input type="password" id="ghToken" class="mono" placeholder="github_pat_… (để trống nếu chỉ đọc repo Public)">
+      <small>
+        • <b>Chỉ quét & xem repo Public:</b> để trống ô Token.<br>
+        • <b>Tự động lưu lên GitHub / đọc repo Private:</b> tạo Fine-grained Token chỉ cấp quyền <code>Contents: Read and write</code> cho đúng repo này.
+      </small>
+    </div>
+    <label class="chk-row">
+      <input type="checkbox" id="ghRememberToken">
+      <span>Ghi nhớ Token trên trình duyệt này (tắt nếu dùng máy chung)</span>
+    </label>
+  </div>
+  <div class="dlg-foot">
+    <button class="btn danger sm" id="btnGhDisconnect" hidden>Ngắt GitHub</button>
+    <div class="right">
+      <button class="btn" id="btnGhCancel">Đóng</button>
+      <button class="btn pri" id="btnGhConnect">Quét file trên GitHub</button>
+    </div>
+  </div>
+</dialog>
 
 <!-- Dialog: Xem / Copy JSON -->
 <dialog id="rawDialog">
@@ -649,7 +677,7 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
     <div class="field">
       <label for="colKey">Tên trường trong file JSON (key)</label>
       <input type="text" id="colKey" class="mono" placeholder="VD: phien_am_ipa">
-      <small>Tự tạo từ tên cột, bạn có thể sửa lại tuỳ ý (không trùng cột sẵn có).</small>
+      <small>Tự tạo từ tên cột, bạn có thể sửa lại tuỳ ý.</small>
     </div>
     <div class="field">
       <label for="colDefault">Giá trị mặc định (để trống nếu chưa điền)</label>
@@ -657,12 +685,14 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
     </div>
     <label class="chk-row" id="colAllFilesWrap" hidden>
       <input type="checkbox" id="colAllFiles">
-      <span>Thêm cột này vào <b>tất cả file JSON</b> đang quét trong thư mục</span>
+      <span>Thêm cột này vào <b>tất cả file JSON</b> đang quét</span>
     </label>
   </div>
   <div class="dlg-foot">
-    <button class="btn" id="btnColCancel">Huỷ</button>
-    <button class="btn pri" id="btnColSave">Thêm cột & lưu file</button>
+    <div class="right">
+      <button class="btn" id="btnColCancel">Huỷ</button>
+      <button class="btn pri" id="btnColSave">Thêm cột & lưu file</button>
+    </div>
   </div>
 </dialog>
 
@@ -678,7 +708,7 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
         <span>1 · Gửi dữ liệu hiện tại cho AI</span>
         <select id="aiScope" style="padding:3px 8px;border:1px solid var(--line-strong);border-radius:6px;font-size:12px;background:#fff" hidden>
           <option value="current">Chỉ file đang mở</option>
-          <option value="all">Tất cả file trong thư mục</option>
+          <option value="all">Tất cả file đã quét</option>
         </select>
       </div>
       <div class="ai-row">
@@ -700,8 +730,10 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
     </div>
   </div>
   <div class="dlg-foot">
-    <button class="btn" id="btnAiCancel">Đóng</button>
-    <button class="btn pri" id="btnAiApply" disabled>✓ Áp dụng & tự lưu vào file</button>
+    <div class="right">
+      <button class="btn" id="btnAiCancel">Đóng</button>
+      <button class="btn pri" id="btnAiApply" disabled>✓ Áp dụng & tự lưu vào file</button>
+    </div>
   </div>
 </dialog>
 
@@ -715,10 +747,12 @@ dialog::backdrop { background: rgba(30,29,26,.38); }
 const DEFAULT_JSON_FILE = 'tu-vung-tieng-phap.json';
 const DRAFT_KEY_PREFIX = 'so-tu-vung.draft.';
 const COL_LABELS_KEY = 'so-tu-vung.colLabels.v1';
+const GH_CFG_KEY = 'so-tu-vung.github.v1';
+const GH_TOK_KEY = 'so-tu-vung.github.tok.v1';
 
 const SKIP_DIRS = /^(\.|node_modules|__pycache__|dist|build|out|target|venv|vendor)$/i;
 const SKIP_JSON_FILES = /^(package(-lock)?|tsconfig|jsconfig|composer|bower|manifest|\.eslintrc.*)\.json$/i;
-const MAX_JSON_SIZE = 2 * 1024 * 1024; // 2MB
+const MAX_JSON_SIZE = 2 * 1024 * 1024;
 
 const EMBEDDED_FALLBACK = [
   {"stt": 1, "fr": "bonjour", "vi": "xin chào (ban ngày)", "bai": "Bài 01", "tag": ["chào hỏi", "giao tiếp"], "date": "2026-12-03"},
@@ -758,20 +792,28 @@ const $$ = s => [...document.querySelectorAll(s)];
 /* ---------- Trạng thái ứng dụng ---------- */
 let rawWrapperKey = null;
 let rawRootMeta = {};
-let customCols = []; // [{ key, label }]
+let customCols = [];
 let rows = [];
 
-// Nguồn dữ liệu: 'dir' (thư mục trên máy), 'github' (fetch ./json), 'embedded'
+// Nguồn dữ liệu: 'gh' (GitHub API), 'dir' (thư mục máy tính), 'web' (fetch ./json), 'embedded'
 let sourceMode = 'embedded';
+let scannedFiles = []; // [{ path, name, handle?, sha? }]
+let activeFilePath = DEFAULT_JSON_FILE;
+
+// Local File System state
 let dirHandle = null;
 let pendingDirHandle = null;
-let scannedFiles = []; // [{ path, name, handle }]
-let activeFilePath = DEFAULT_JSON_FILE;
 let activeFileHandle = null;
 let lastKnownModified = 0;
 
+// GitHub API state
+let ghCfg = { owner: '', repo: '', branch: '', token: '', rememberToken: false };
+let ghFileShas = {};
+let ghWriteQueue = Promise.resolve();
+
 let isWriting = false;
 let saveTimer = null;
+let pendingCommitMsg = '';
 let editingCell = null;
 let lastDeleted = null;
 let parsedAiPlan = null;
@@ -779,7 +821,7 @@ let parsedAiPlan = null;
 let sortState = { col: null, dir: 1 };
 let filterState = { q: '', bai: '', tag: '', date: '' };
 
-/* ---------- Lưu nhãn cột & IndexedDB ghi nhớ thư mục ---------- */
+/* ---------- Lưu cấu hình cục bộ & IndexedDB ---------- */
 function getSavedColLabels() {
   try { return JSON.parse(localStorage.getItem(COL_LABELS_KEY) || '{}'); } catch { return {}; }
 }
@@ -789,9 +831,50 @@ function saveColLabel(key, label) {
   try { localStorage.setItem(COL_LABELS_KEY, JSON.stringify(map)); } catch {}
 }
 function getColLabel(key) {
-  const saved = getSavedColLabels()[key];
-  if (saved) return saved;
-  return key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  return getSavedColLabels()[key] || key.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+}
+
+function loadSavedGhCfg() {
+  try {
+    const base = JSON.parse(localStorage.getItem(GH_CFG_KEY) || '{}');
+    const tokLocal = localStorage.getItem(GH_TOK_KEY) || '';
+    const tokSess = sessionStorage.getItem(GH_TOK_KEY) || '';
+    ghCfg = {
+      owner: base.owner || '',
+      repo: base.repo || '',
+      branch: base.branch || '',
+      token: tokLocal || tokSess || '',
+      rememberToken: !!tokLocal
+    };
+  } catch {}
+}
+
+function saveGhCfg() {
+  try {
+    localStorage.setItem(GH_CFG_KEY, JSON.stringify({ owner: ghCfg.owner, repo: ghCfg.repo, branch: ghCfg.branch }));
+    if (ghCfg.token) {
+      if (ghCfg.rememberToken) {
+        localStorage.setItem(GH_TOK_KEY, ghCfg.token);
+        sessionStorage.removeItem(GH_TOK_KEY);
+      } else {
+        sessionStorage.setItem(GH_TOK_KEY, ghCfg.token);
+        localStorage.removeItem(GH_TOK_KEY);
+      }
+    } else {
+      localStorage.removeItem(GH_TOK_KEY);
+      sessionStorage.removeItem(GH_TOK_KEY);
+    }
+  } catch {}
+}
+
+function clearSavedGhCfg() {
+  ghCfg = { owner: '', repo: '', branch: '', token: '', rememberToken: false };
+  ghFileShas = {};
+  try {
+    localStorage.removeItem(GH_CFG_KEY);
+    localStorage.removeItem(GH_TOK_KEY);
+    sessionStorage.removeItem(GH_TOK_KEY);
+  } catch {}
 }
 
 function idbOp(mode, key, val) {
@@ -819,7 +902,7 @@ const todayISO = () => {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
 const timeNow = () => new Date().toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-const draftKey = () => DRAFT_KEY_PREFIX + activeFilePath;
+const draftKey = () => DRAFT_KEY_PREFIX + (sourceMode === 'gh' ? `${ghCfg.owner}/${ghCfg.repo}/${activeFilePath}` : activeFilePath);
 
 let uidCounter = 1;
 const nextUid = () => 'r_' + (uidCounter++);
@@ -833,16 +916,49 @@ function slugifyKey(str) {
     .replace(/^_+|_+$/g, '') || 'cot_moi';
 }
 
+function encodeGhPath(path) {
+  return path.split('/').map(encodeURIComponent).join('/');
+}
+
+function b64ToUtf8(b64) {
+  const bin = atob(b64.replace(/\s/g, ''));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function utf8ToB64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+
+function detectGitHubPagesRepo() {
+  if (!location.hostname.endsWith('.github.io')) return null;
+  const owner = location.hostname.replace(/\.github\.io$/, '');
+  const seg = location.pathname.split('/').filter(Boolean)[0];
+  return { owner, repo: seg || `${owner}.github.io` };
+}
+
+function parseRepoInput(raw) {
+  const s = (raw || '').trim().replace(/\.git$/i, '').replace(/\/+$/, '');
+  const m = s.match(/github\.com\/([^/\s]+)\/([^/\s]+)/i);
+  if (m) return { owner: m[1], repo: m[2] };
+  const parts = s.split('/').filter(Boolean);
+  if (parts.length === 2) return { owner: parts[0], repo: parts[1] };
+  return null;
+}
+
 let toastTimer;
 function toast(msg, undoFn = null) {
   const el = $('#toast');
   el.innerHTML = `<span>${esc(msg)}</span>` + (undoFn ? `<button id="toastUndo">Hoàn tác</button>` : '');
   el.classList.add('on');
-  if (undoFn) {
-    $('#toastUndo').onclick = () => { el.classList.remove('on'); undoFn(); };
-  }
+  if (undoFn) $('#toastUndo').onclick = () => { el.classList.remove('on'); undoFn(); };
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('on'), undoFn ? 5000 : 2500);
+  toastTimer = setTimeout(() => el.classList.remove('on'), undoFn ? 5000 : 2600);
 }
 
 function setSyncStatus(state, text) {
@@ -854,6 +970,7 @@ function showNotice(text, opts = {}) {
   const bar = $('#noticeBar');
   if (!text) { bar.hidden = true; return; }
   $('#noticeText').innerHTML = text;
+  $('#btnNoticeGh').hidden = !opts.openGh;
   $('#btnReconnectDir').hidden = !opts.reconnect;
   $('#btnResetGithub').hidden = !opts.resetGithub;
   bar.hidden = false;
@@ -869,9 +986,8 @@ function speakFr(text) {
 }
 
 async function copyText(txt) {
-  try {
-    await navigator.clipboard.writeText(txt);
-  } catch {
+  try { await navigator.clipboard.writeText(txt); }
+  catch {
     const ta = document.createElement('textarea');
     ta.value = txt;
     document.body.appendChild(ta);
@@ -881,7 +997,7 @@ async function copyText(txt) {
   }
 }
 
-/* ---------- Đọc / Xuất JSON (hỗ trợ động cột mở rộng) ---------- */
+/* ---------- Đọc / Xuất JSON (hỗ trợ cột động) ---------- */
 function findMatchingKey(item, candidates) {
   for (const k of candidates) if (Object.prototype.hasOwnProperty.call(item, k)) return k;
   for (const actualKey of Object.keys(item)) {
@@ -951,16 +1067,12 @@ function parseJsonStructure(parsed) {
     for (const [k, v] of Object.entries(item)) {
       if (!KNOWN_ALIASES.has(k.trim().toLowerCase())) {
         row[k] = formatCustomVal(v);
-        if (!seenCustom.has(k)) {
-          seenCustom.add(k);
-          foundCustomKeys.push(k);
-        }
+        if (!seenCustom.has(k)) { seenCustom.add(k); foundCustomKeys.push(k); }
       }
     }
     return row;
   });
 
-  // Đảm bảo mọi dòng đều có đủ key của cột mở rộng
   parsedRows.forEach(r => foundCustomKeys.forEach(k => { if (r[k] === undefined) r[k] = ''; }));
 
   return {
@@ -976,17 +1088,8 @@ function serializeStructure(dataRows, dataCustomCols, wrapperKey, rootMeta) {
     const sttNum = Number(r.stt);
     const sttVal = (!isNaN(sttNum) && r.stt !== '') ? sttNum : (r.stt || idx + 1);
     const tagArr = r.tag ? r.tag.split(/[,;]+/).map(t => t.trim()).filter(Boolean) : [];
-    const obj = {
-      stt: sttVal,
-      fr: r.fr || '',
-      vi: r.vi || '',
-      bai: r.bai || '',
-      tag: tagArr,
-      date: r.date || ''
-    };
-    for (const col of dataCustomCols) {
-      obj[col.key] = r[col.key] ?? '';
-    }
+    const obj = { stt: sttVal, fr: r.fr || '', vi: r.vi || '', bai: r.bai || '', tag: tagArr, date: r.date || '' };
+    for (const col of dataCustomCols) obj[col.key] = r[col.key] ?? '';
     return obj;
   });
   const output = wrapperKey ? { ...rootMeta, [wrapperKey]: items } : items;
@@ -1005,21 +1108,193 @@ function loadFromData(parsed) {
 
 function loadFromJsonText(text) {
   const clean = text.replace(/^\uFEFF/, '').trim();
-  const parsed = clean ? JSON.parse(clean) : [];
-  loadFromData(parsed);
+  loadFromData(clean ? JSON.parse(clean) : []);
 }
 
 function buildJsonString() {
   return serializeStructure(rows, customCols, rawWrapperKey, rawRootMeta);
 }
 
-/* ---------- Quét thư mục dữ liệu (tối giản) & Đồng bộ 2 chiều ---------- */
-async function collectJsonFiles(handle, prefix = '') {
+/* =====================================================================
+   1. QUÉT & ĐỒNG BỘ TRỰC TIẾP TRÊN GITHUB (GitHub REST API)
+   ===================================================================== */
+function ghHeaders(withBody = false) {
+  const h = { Accept: 'application/vnd.github+json' };
+  if (ghCfg.token) h.Authorization = `Bearer ${ghCfg.token}`;
+  if (withBody) h['Content-Type'] = 'application/json';
+  return h;
+}
+
+async function ghFetchJson(endpoint) {
+  const res = await fetch(`https://api.github.com/repos/${ghCfg.owner}/${ghCfg.repo}${endpoint}`, {
+    headers: ghHeaders(false),
+    cache: 'no-store'
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    if (res.status === 401) throw new Error('Token GitHub không hợp lệ hoặc đã hết hạn.');
+    if (res.status === 403 && res.headers.get('x-ratelimit-remaining') === '0') {
+      throw new Error('Hết lượt truy cập GitHub không cần Token (60 lần/giờ). Hãy nhập Token để tăng lên 5.000 lần/giờ.');
+    }
+    if (res.status === 404) throw new Error('Không tìm thấy repo/nhánh (nếu là repo Private, cần nhập Token).');
+    throw new Error(`GitHub ${res.status}: ${err.message || res.statusText}`);
+  }
+  return res.json();
+}
+
+async function ghReadFileText(path) {
+  const data = await ghFetchJson(`/contents/${encodeGhPath(path)}?ref=${encodeURIComponent(ghCfg.branch)}`);
+  ghFileShas[path] = data.sha;
+  if (data.content) return b64ToUtf8(data.content);
+  if (data.sha) {
+    const blob = await ghFetchJson(`/git/blobs/${data.sha}`);
+    return b64ToUtf8(blob.content || '');
+  }
+  return '[]';
+}
+
+function ghPutFileQueued(path, text, commitMsg, isCurrent = false) {
+  const task = async () => {
+    if (isCurrent) isWriting = true;
+    try {
+      const attempt = async (retry) => {
+        const body = {
+          message: commitMsg || `Cập nhật ${path}`,
+          content: utf8ToB64(text),
+          branch: ghCfg.branch
+        };
+        if (ghFileShas[path]) body.sha = ghFileShas[path];
+
+        const res = await fetch(`https://api.github.com/repos/${ghCfg.owner}/${ghCfg.repo}/contents/${encodeGhPath(path)}`, {
+          method: 'PUT',
+          headers: ghHeaders(true),
+          body: JSON.stringify(body)
+        });
+
+        if (res.status === 409 && retry) {
+          const fresh = await ghFetchJson(`/contents/${encodeGhPath(path)}?ref=${encodeURIComponent(ghCfg.branch)}`);
+          if (fresh && fresh.sha) {
+            ghFileShas[path] = fresh.sha;
+            return attempt(false);
+          }
+        }
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw new Error(`GitHub ${res.status}: ${err.message || res.statusText}`);
+        }
+        const data = await res.json();
+        if (data.content && data.content.sha) ghFileShas[path] = data.content.sha;
+        return data;
+      };
+
+      await attempt(true);
+      if (isCurrent) {
+        setSyncStatus('ok', `☁️ Đã lưu GitHub: ${path} (${timeNow()})`);
+      }
+      return true;
+    } catch (err) {
+      if (isCurrent) setSyncStatus('err', '⚠ Không lưu được lên GitHub');
+      toast('Lỗi lưu GitHub: ' + err.message);
+      return false;
+    } finally {
+      if (isCurrent) isWriting = false;
+    }
+  };
+  ghWriteQueue = ghWriteQueue.then(task, task);
+  return ghWriteQueue;
+}
+
+async function scanGitHubRepo(silent = false) {
+  if (!ghCfg.owner || !ghCfg.repo) return false;
+  setSyncStatus('busy', `Đang quét ${ghCfg.owner}/${ghCfg.repo}…`);
+  try {
+    if (!ghCfg.branch) {
+      const info = await ghFetchJson('');
+      ghCfg.branch = info.default_branch || 'main';
+      saveGhCfg();
+    }
+
+    const treeData = await ghFetchJson(`/git/trees/${encodeURIComponent(ghCfg.branch)}?recursive=1`);
+    const list = (treeData.tree || [])
+      .filter(it => {
+        if (it.type !== 'blob') return false;
+        if (it.size > MAX_JSON_SIZE) return false;
+        const parts = it.path.split('/');
+        const name = parts[parts.length - 1];
+        if (!/\.json$/i.test(name) || SKIP_JSON_FILES.test(name)) return false;
+        if (parts.slice(0, -1).some(d => SKIP_DIRS.test(d))) return false;
+        return true;
+      })
+      .map(it => ({ path: it.path, name: it.path.split('/').pop(), sha: it.sha }))
+      .sort((a, b) => {
+        if (a.name === DEFAULT_JSON_FILE) return -1;
+        if (b.name === DEFAULT_JSON_FILE) return 1;
+        return a.path.localeCompare(b.path, 'vi');
+      });
+
+    sourceMode = 'gh';
+    scannedFiles = list;
+
+    if (!scannedFiles.length) {
+      updateFileSwitcher();
+      setSyncStatus('err', `Không có file .json dữ liệu trong ${ghCfg.owner}/${ghCfg.repo}`);
+      if (!silent) toast(`Repo ${ghCfg.owner}/${ghCfg.repo} chưa có file .json dữ liệu`);
+      return false;
+    }
+
+    const target = scannedFiles.find(f => f.path === activeFilePath)?.path || scannedFiles[0].path;
+    await openGitHubFile(target, true);
+    if (!silent) toast(`☁️ Đã quét ${scannedFiles.length} file JSON từ ${ghCfg.owner}/${ghCfg.repo} ✓`);
+    return true;
+  } catch (err) {
+    setSyncStatus('err', '⚠ Lỗi kết nối GitHub');
+    if (!silent) alert(err.message);
+    return false;
+  }
+}
+
+async function openGitHubFile(path, silent = false, ignoreDraft = false) {
+  setSyncStatus('busy', `Đang tải ${path} từ GitHub…`);
+  try {
+    const text = await ghReadFileText(path);
+    activeFilePath = path;
+    updateFileSwitcher();
+    $('#fileHint').textContent = `GitHub: ${ghCfg.owner}/${ghCfg.repo} (${ghCfg.branch}) · ${scannedFiles.length} file JSON` +
+      (ghCfg.token ? ' · Tự động lưu bật' : ' · Chế độ chỉ đọc');
+
+    // Nếu không có token, kiểm tra xem có bản sửa tạm trên trình duyệt không
+    if (!ghCfg.token && !ignoreDraft) {
+      const draft = localStorage.getItem(draftKey());
+      if (draft && draft.trim() !== text.trim()) {
+        loadFromJsonText(draft);
+        setSyncStatus('busy', `☁️ Bản sửa tạm: ${path}`);
+        showNotice(`Đang hiện bản sửa tạm cho <b>${esc(path)}</b>. Nhập Token GitHub để tự lưu lên repo hoặc bỏ sửa tạm.`, { openGh: true, resetGithub: true });
+        return true;
+      }
+    }
+
+    localStorage.removeItem(draftKey());
+    loadFromJsonText(text);
+    setSyncStatus('ok', `☁️ ${ghCfg.token ? 'Đồng bộ GitHub' : 'Chỉ đọc GitHub'}: ${path} (${timeNow()})`);
+    showNotice(ghCfg.token ? '' : `Đã quét <b>${scannedFiles.length} file</b> trên <b>${esc(ghCfg.owner)}/${esc(ghCfg.repo)}</b> (chỉ đọc). Muốn tự động lưu thẳng lên GitHub khi sửa, hãy nhập Token.`, { openGh: !ghCfg.token });
+    if (!silent) toast(`☁️ Đã mở ${path}`);
+    return true;
+  } catch (err) {
+    setSyncStatus('err', `⚠ Lỗi đọc ${path}`);
+    toast(`Không đọc được ${path}: ${err.message}`);
+    return false;
+  }
+}
+
+/* =====================================================================
+   2. QUÉT & ĐỒNG BỘ THƯ MỤC TRÊN MÁY (File System Access API)
+   ===================================================================== */
+async function collectLocalJsonFiles(handle, prefix = '') {
   const found = [];
   for await (const [name, entry] of handle.entries()) {
     if (entry.kind === 'directory') {
       if (SKIP_DIRS.test(name)) continue;
-      found.push(...await collectJsonFiles(entry, prefix ? `${prefix}/${name}` : name));
+      found.push(...await collectLocalJsonFiles(entry, prefix ? `${prefix}/${name}` : name));
     } else if (entry.kind === 'file' && /\.json$/i.test(name) && !SKIP_JSON_FILES.test(name)) {
       try {
         const f = await entry.getFile();
@@ -1036,32 +1311,18 @@ async function collectJsonFiles(handle, prefix = '') {
   });
 }
 
-function updateFileSwitcher() {
-  const wrap = $('#fileSwitchWrap');
-  const sel = $('#fileSelect');
-  if (sourceMode !== 'dir' || !scannedFiles.length) {
-    wrap.hidden = true;
-    return;
-  }
-  wrap.hidden = false;
-  sel.innerHTML = scannedFiles.map(f =>
-    `<option value="${esc(f.path)}"${f.path === activeFilePath ? ' selected' : ''}>📄 ${esc(f.path)}</option>`
-  ).join('');
-}
-
-async function openScannedFile(path, silent = false) {
+async function openLocalFile(path, silent = false) {
   const item = scannedFiles.find(f => f.path === path);
-  if (!item) return false;
+  if (!item || !item.handle) return false;
   try {
     const file = await item.handle.getFile();
-    const text = await file.text();
-    loadFromJsonText(text);
+    loadFromJsonText(await file.text());
     activeFilePath = item.path;
     activeFileHandle = item.handle;
     lastKnownModified = file.lastModified;
     updateFileSwitcher();
-    $('#fileHint').textContent = `Thư mục: ${dirHandle?.name || ''} · ${scannedFiles.length} file JSON · Đang nối 2 chiều`;
-    setSyncStatus('ok', `✓ Đồng bộ 2 chiều: ${item.path} (${timeNow()})`);
+    $('#fileHint').textContent = `Thư mục máy: ${dirHandle?.name || ''} · ${scannedFiles.length} file JSON · Đồng bộ 2 chiều`;
+    setSyncStatus('ok', `✓ Đồng bộ máy: ${item.path} (${timeNow()})`);
     showNotice('');
     if (!silent) toast(`Đã mở ${item.path}`);
     return true;
@@ -1079,55 +1340,36 @@ async function scanDirectory(useHandle = null) {
   }
   try {
     const handle = useHandle || await window.showDirectoryPicker({ mode: 'readwrite' });
-    const perm = await handle.requestPermission({ mode: 'readwrite' });
-    if (perm !== 'granted') return toast('Cần cấp quyền đọc/ghi để tự động lưu file');
-
+    if ((await handle.requestPermission({ mode: 'readwrite' })) !== 'granted') {
+      return toast('Cần cấp quyền đọc/ghi để tự động lưu file');
+    }
     dirHandle = handle;
     pendingDirHandle = null;
     try { await idbOp('set', 'dir', dirHandle); } catch {}
 
-    setSyncStatus('busy', 'Đang quét file JSON…');
-    scannedFiles = await collectJsonFiles(dirHandle);
+    setSyncStatus('busy', 'Đang quét file JSON trên máy…');
+    scannedFiles = await collectLocalJsonFiles(dirHandle);
+    sourceMode = 'dir';
 
     if (!scannedFiles.length) {
-      sourceMode = 'dir';
       updateFileSwitcher();
-      setSyncStatus('err', `Không tìm thấy file .json trong "${dirHandle.name}"`);
-      toast(`Thư mục "${dirHandle.name}" chưa có file .json dữ liệu`);
+      setSyncStatus('err', `Không thấy file .json trong "${dirHandle.name}"`);
       return;
     }
-
-    sourceMode = 'dir';
     const target = scannedFiles.find(f => f.path === activeFilePath)?.path || scannedFiles[0].path;
-    await openScannedFile(target, true);
-    toast(`Đã quét ${scannedFiles.length} file dữ liệu trong "${dirHandle.name}" ✓`);
+    await openLocalFile(target, true);
+    toast(`📁 Đã quét ${scannedFiles.length} file JSON trong "${dirHandle.name}" ✓`);
   } catch (err) {
     if (err.name === 'AbortError') return;
     if (err.name === 'SecurityError') {
-      alert('Trình duyệt chặn chọn thư mục khi mở trong khung nhúng. Hãy lưu và mở trực tiếp file index.html bằng Chrome, Edge hoặc Brave.');
+      alert('Trình duyệt chặn chọn thư mục khi mở trong khung nhúng. Hãy mở trực tiếp file HTML bằng Chrome/Edge, hoặc dùng nút "☁️ GitHub".');
       return;
     }
     alert('Lỗi quét thư mục: ' + err.message);
   }
 }
 
-/* ---------- Tự động lưu về file gốc ---------- */
-function scheduleSave() {
-  clearTimeout(saveTimer);
-  if (sourceMode === 'dir' && activeFileHandle) {
-    setSyncStatus('busy', `Đang lưu ${activeFilePath}…`);
-    saveTimer = setTimeout(() => writeHandleText(activeFileHandle, buildJsonString(), true), 220);
-    return;
-  }
-  try { localStorage.setItem(draftKey(), buildJsonString()); } catch {}
-  setSyncStatus('busy', 'Đã lưu tạm trên trình duyệt (chưa nối thư mục)');
-  showNotice(
-    `Bạn đang sửa trên trình duyệt — bấm <b>📁 Quét thư mục</b> để đồng bộ trực tiếp trên máy hoặc <b>⬇ Tải về</b> để lấy file <b>${esc(activeFilePath)}</b>.`,
-    { resetGithub: sourceMode === 'github' }
-  );
-}
-
-async function writeHandleText(handle, text, isCurrent = false) {
+async function writeLocalHandleText(handle, text, isCurrent = false) {
   if (isCurrent) isWriting = true;
   try {
     const writable = await handle.createWritable();
@@ -1136,11 +1378,11 @@ async function writeHandleText(handle, text, isCurrent = false) {
     if (isCurrent) {
       const fresh = await handle.getFile();
       lastKnownModified = fresh.lastModified;
-      setSyncStatus('ok', `✓ Đã lưu: ${activeFilePath} (${timeNow()})`);
+      setSyncStatus('ok', `✓ Đã lưu máy: ${activeFilePath} (${timeNow()})`);
     }
     return true;
   } catch (err) {
-    if (isCurrent) setSyncStatus('err', '⚠ Không ghi được file gốc');
+    if (isCurrent) setSyncStatus('err', '⚠ Không ghi được file');
     toast('Lỗi ghi file: ' + err.message);
     return false;
   } finally {
@@ -1148,31 +1390,109 @@ async function writeHandleText(handle, text, isCurrent = false) {
   }
 }
 
-async function checkExternalChange() {
+async function checkExternalLocalChange() {
   if (sourceMode !== 'dir' || !activeFileHandle || isWriting || editingCell) return;
   try {
     const f = await activeFileHandle.getFile();
     if (f.lastModified > lastKnownModified) {
-      await openScannedFile(activeFilePath, true);
+      await openLocalFile(activeFilePath, true);
       toast(`🔄 Đã cập nhật thay đổi bên ngoài từ ${activeFilePath}`);
     }
   } catch {}
 }
 
-async function fetchFromGithubJson(ignoreDraft = false) {
+/* =====================================================================
+   3. BỘ ĐIỀU PHỐI LƯU & ĐỌC CHUNG (GitHub / Thư mục máy / Web)
+   ===================================================================== */
+function updateFileSwitcher() {
+  const wrap = $('#fileSwitchWrap');
+  const sel = $('#fileSelect');
+  if ((sourceMode !== 'dir' && sourceMode !== 'gh') || !scannedFiles.length) {
+    wrap.hidden = true;
+    return;
+  }
+  wrap.hidden = false;
+  const icon = sourceMode === 'gh' ? '☁️' : '📄';
+  sel.innerHTML = scannedFiles.map(f =>
+    `<option value="${esc(f.path)}"${f.path === activeFilePath ? ' selected' : ''}>${icon} ${esc(f.path)}</option>`
+  ).join('');
+}
+
+async function readAnyScannedFileText(item) {
+  if (item.path === activeFilePath) return buildJsonString();
+  if (sourceMode === 'gh') return ghReadFileText(item.path);
+  if (sourceMode === 'dir' && item.handle) return (await item.handle.getFile()).text();
+  return '[]';
+}
+
+async function writeAnyScannedFileText(item, text, commitMsg) {
+  const isCurrent = item.path === activeFilePath;
+  if (sourceMode === 'gh' && ghCfg.token) {
+    return ghPutFileQueued(item.path, text, commitMsg, isCurrent);
+  }
+  if (sourceMode === 'dir' && item.handle) {
+    return writeLocalHandleText(item.handle, text, isCurrent);
+  }
+  return false;
+}
+
+function scheduleSave(commitMsg = '') {
+  clearTimeout(saveTimer);
+  if (commitMsg) pendingCommitMsg = commitMsg;
+
+  if (sourceMode === 'gh' && ghCfg.token) {
+    setSyncStatus('busy', `Đang lưu lên GitHub (${activeFilePath})…`);
+    saveTimer = setTimeout(() => {
+      const msg = pendingCommitMsg || `Cập nhật ${activeFilePath}`;
+      pendingCommitMsg = '';
+      ghPutFileQueued(activeFilePath, buildJsonString(), msg, true);
+    }, 900);
+    return;
+  }
+
+  if (sourceMode === 'dir' && activeFileHandle) {
+    setSyncStatus('busy', `Đang lưu ${activeFilePath}…`);
+    saveTimer = setTimeout(() => writeLocalHandleText(activeFileHandle, buildJsonString(), true), 220);
+    return;
+  }
+
+  try { localStorage.setItem(draftKey(), buildJsonString()); } catch {}
+  setSyncStatus('busy', 'Đã lưu tạm trên trình duyệt');
+  showNotice(
+    sourceMode === 'gh'
+      ? `Bạn đang ở chế độ <b>chỉ đọc GitHub</b> — sửa đổi đã lưu tạm trên trình duyệt. Nhập Token ở <b>☁️ GitHub</b> để tự lưu thẳng lên repo, hoặc bấm <b>⬇ Tải về</b>.`
+      : `Sửa đổi đang lưu tạm trên trình duyệt — kết nối <b>☁️ GitHub</b> hoặc <b>📁 Thư mục</b> để tự động lưu file gốc.`,
+    { openGh: sourceMode === 'gh', resetGithub: sourceMode === 'gh' || sourceMode === 'web' }
+  );
+}
+
+async function flushPendingSave() {
+  if (!saveTimer) return;
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  if (sourceMode === 'gh' && ghCfg.token) {
+    const msg = pendingCommitMsg || `Cập nhật ${activeFilePath}`;
+    pendingCommitMsg = '';
+    await ghPutFileQueued(activeFilePath, buildJsonString(), msg, true);
+  } else if (sourceMode === 'dir' && activeFileHandle) {
+    await writeLocalHandleText(activeFileHandle, buildJsonString(), true);
+  }
+}
+
+async function fetchRelativeWebJson(ignoreDraft = false) {
   try {
     const res = await fetch('./' + DEFAULT_JSON_FILE + '?v=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const remoteText = await res.text();
-    sourceMode = 'github';
+    sourceMode = 'web';
     activeFilePath = DEFAULT_JSON_FILE;
-    $('#fileHint').textContent = `Nguồn web: ./${DEFAULT_JSON_FILE}`;
+    $('#fileHint').textContent = `Nguồn web: ./${DEFAULT_JSON_FILE} · Bấm "☁️ GitHub" để quét toàn bộ repo`;
     if (!ignoreDraft) {
       const draft = localStorage.getItem(draftKey());
       if (draft && draft.trim() !== remoteText.trim()) {
         loadFromJsonText(draft);
-        setSyncStatus('busy', `Đang mở bản sửa tạm (${DEFAULT_JSON_FILE})`);
-        showNotice(`Đang hiện bản sửa tạm trên trình duyệt. Bấm <b>↺ Bỏ sửa tạm</b> nếu muốn nạp bản gốc.`, { resetGithub: true });
+        setSyncStatus('busy', `Bản sửa tạm (${DEFAULT_JSON_FILE})`);
+        showNotice(`Đang hiện bản sửa tạm trên trình duyệt.`, { resetGithub: true });
         return true;
       }
     }
@@ -1194,7 +1514,7 @@ function downloadJsonFile() {
   toast(`Đã tải ${a.download} ✓`);
 }
 
-/* ---------- Lọc & Sắp xếp (hỗ trợ cả cột mới) ---------- */
+/* ---------- Lọc & Sắp xếp ---------- */
 function getVisibleRows() {
   const q = filterState.q.trim().toLowerCase();
   const cols = allCols();
@@ -1242,15 +1562,12 @@ function rebuildFilterOptions() {
   $('#btnClearFilter').hidden = !(filterState.q || filterState.bai || filterState.tag || filterState.date);
 }
 
-/* ---------- Dựng cấu trúc bảng động (hỗ trợ cột thêm) ---------- */
+/* ---------- Dựng cấu trúc bảng động ---------- */
 function renderTableStructure() {
   const cols = allCols();
   $('#mainTable').style.minWidth = (920 + customCols.length * 170) + 'px';
-
-  // Colgroup
   $('#colgroup').innerHTML = cols.map(c => `<col style="width:${c.width}">`).join('') + `<col style="width:46px">`;
 
-  // Header
   $('#thead').innerHTML = `<tr>${cols.map(c => `
     <th class="${c.center ? 'center' : ''}" data-col="${esc(c.key)}" title="${c.custom ? 'Key JSON: ' + esc(c.key) : ''}">
       <div class="th-inner${c.center ? ' center' : ''}">
@@ -1260,7 +1577,6 @@ function renderTableStructure() {
     </th>
   `).join('')}<th><button class="th-add-btn" id="thAddCol" title="Thêm cột mới vào file gốc">+</button></th></tr>`;
 
-  // Footer (dòng thêm nhanh)
   const prevVals = {};
   $$('#tfoot [data-add-key]').forEach(inp => { prevVals[inp.dataset.addKey] = inp.value; });
 
@@ -1312,7 +1628,6 @@ function renderTable() {
     if (ic) ic.textContent = (sortState.col === col) ? (sortState.dir === 1 ? '▲' : '▼') : '';
   });
 
-  // Gợi ý nhanh ở dòng thêm mới
   const maxStt = rows.reduce((m, r) => !isNaN(Number(r.stt)) ? Math.max(m, Number(r.stt)) : m, 0);
   const inpStt = $('#tfoot [data-add-key="stt"]');
   const inpDate = $('#tfoot [data-add-key="date"]');
@@ -1333,7 +1648,7 @@ function renderAll(rebuildStructure = false) {
   renderTable();
 }
 
-/* ---------- Sửa trực tiếp từng ô ---------- */
+/* ---------- Sửa ô, Thêm / Xoá dòng ---------- */
 function startEdit(id, key) {
   if (editingCell && editingCell.id === id && editingCell.key === key) return;
   commitEdit(false);
@@ -1352,18 +1667,14 @@ function commitEdit(rerender = true) {
     const val = inp.value.trim();
     if ((row[key] ?? '') !== val) {
       row[key] = val;
-      scheduleSave();
+      scheduleSave(`Sửa ${row.fr || '#' + row.stt} (${key})`);
     }
   }
   if (rerender) { rebuildFilterOptions(); renderTable(); }
 }
 
-function cancelEdit() {
-  editingCell = null;
-  renderTable();
-}
+function cancelEdit() { editingCell = null; renderTable(); }
 
-/* ---------- Thêm / Xoá dòng ---------- */
 function addNewRow() {
   const getVal = k => ($('#tfoot [data-add-key="' + CSS.escape(k) + '"]')?.value || '').trim();
   const fr = getVal('fr');
@@ -1373,8 +1684,7 @@ function addNewRow() {
   const newRow = {
     _id: nextUid(),
     stt: getVal('stt') || String(rows.length + 1),
-    fr,
-    vi,
+    fr, vi,
     bai: getVal('bai'),
     tag: getVal('tag'),
     date: getVal('date') || todayISO()
@@ -1382,13 +1692,12 @@ function addNewRow() {
   customCols.forEach(c => { newRow[c.key] = getVal(c.key); });
   rows.push(newRow);
 
-  // Xoá các ô trừ Bài & Ngày để nhập tiếp nhanh
   $$('#tfoot [data-add-key]').forEach(inp => {
     if (!['bai', 'date', 'stt'].includes(inp.dataset.addKey)) inp.value = '';
   });
 
   renderAll();
-  scheduleSave();
+  scheduleSave(`Thêm từ "${fr || vi}"`);
   const tr = document.querySelector(`tr[data-rowid="${newRow._id}"]`);
   if (tr) { tr.classList.add('new-flash'); tr.scrollIntoView({ block: 'nearest' }); }
   $('#tfoot [data-add-key="fr"]')?.focus();
@@ -1400,17 +1709,17 @@ function deleteRow(id) {
   const [removed] = rows.splice(idx, 1);
   lastDeleted = { row: removed, idx };
   renderAll();
-  scheduleSave();
+  scheduleSave(`Xoá từ "${removed.fr || '#' + removed.stt}"`);
   toast(`Đã xoá "${removed.fr || 'dòng'}"`, () => {
     if (!lastDeleted) return;
     rows.splice(lastDeleted.idx, 0, lastDeleted.row);
     lastDeleted = null;
     renderAll();
-    scheduleSave();
+    scheduleSave(`Khôi phục từ`);
   });
 }
 
-/* ---------- Tính năng Thêm / Xoá cột cho file gốc ---------- */
+/* ---------- Thêm / Xoá cột cho file gốc ---------- */
 let colKeyTouched = false;
 function openAddColDialog() {
   commitEdit(true);
@@ -1419,14 +1728,13 @@ function openAddColDialog() {
   $('#colKey').value = '';
   $('#colDefault').value = '';
   $('#colAllFiles').checked = false;
-  $('#colAllFilesWrap').hidden = !(sourceMode === 'dir' && scannedFiles.length > 1);
+  const canMultiWrite = scannedFiles.length > 1 && (sourceMode === 'dir' || (sourceMode === 'gh' && !!ghCfg.token));
+  $('#colAllFilesWrap').hidden = !canMultiWrite;
   $('#colDialog').showModal();
   $('#colLabel').focus();
 }
 
-$('#colLabel').oninput = e => {
-  if (!colKeyTouched) $('#colKey').value = slugifyKey(e.target.value);
-};
+$('#colLabel').oninput = e => { if (!colKeyTouched) $('#colKey').value = slugifyKey(e.target.value); };
 $('#colKey').oninput = () => { colKeyTouched = true; };
 
 async function saveNewColumn() {
@@ -1443,32 +1751,31 @@ async function saveNewColumn() {
   customCols.push({ key, label });
   rows.forEach(r => { r[key] = defVal; });
   renderAll(true);
-  scheduleSave();
+  scheduleSave(`Thêm cột "${label}" (${key})`);
 
-  // Nếu chọn áp dụng cho tất cả file JSON trong thư mục
   let extraCount = 0;
-  if ($('#colAllFiles').checked && sourceMode === 'dir') {
+  if ($('#colAllFiles').checked && scannedFiles.length > 1) {
+    $('#colDialog').close();
+    toast(`Đang thêm cột "${label}" vào các file còn lại…`);
     for (const item of scannedFiles) {
       if (item.path === activeFilePath) continue;
       try {
-        const text = await (await item.handle.getFile()).text();
-        const parsed = JSON.parse(text.replace(/^\uFEFF/, '').trim() || '[]');
-        const struct = parseJsonStructure(parsed);
+        const text = await readAnyScannedFileText(item);
+        const struct = parseJsonStructure(JSON.parse(text.replace(/^\uFEFF/, '').trim() || '[]'));
         if (!struct.customCols.some(c => c.key === key)) {
           struct.customCols.push({ key, label });
           struct.rows.forEach(r => { r[key] = defVal; });
           const out = serializeStructure(struct.rows, struct.customCols, struct.wrapperKey, struct.rootMeta);
-          await writeHandleText(item.handle, out, false);
-          extraCount++;
+          if (await writeAnyScannedFileText(item, out, `Thêm cột "${label}" (${key})`)) extraCount++;
         }
       } catch {}
     }
+    toast(`Đã thêm cột "${label}" vào file hiện tại & ${extraCount} file khác ✓`);
+    return;
   }
 
   $('#colDialog').close();
-  toast(extraCount
-    ? `Đã thêm cột "${label}" vào file hiện tại & ${extraCount} file khác ✓`
-    : `Đã thêm cột "${label}" (${key}) vào file gốc ✓`);
+  toast(`Đã thêm cột "${label}" (${key}) vào file gốc ✓`);
 }
 
 function deleteCustomColumn(key) {
@@ -1478,25 +1785,24 @@ function deleteCustomColumn(key) {
 
   const snapCols = customCols.map(c => ({ ...c }));
   const snapVals = rows.map(r => r[key]);
-
   customCols = customCols.filter(c => c.key !== key);
   rows.forEach(r => { delete r[key]; });
   if (sortState.col === key) sortState = { col: null, dir: 1 };
   renderAll(true);
-  scheduleSave();
+  scheduleSave(`Xoá cột "${col.label}" (${key})`);
 
   toast(`Đã xoá cột "${col.label}"`, () => {
     customCols = snapCols;
     rows.forEach((r, i) => { r[key] = snapVals[i] ?? ''; });
     renderAll(true);
-    scheduleSave();
+    scheduleSave(`Khôi phục cột "${col.label}"`);
   });
 }
 
-/* ---------- Tích hợp tối giản AI / Tự động chỉnh sửa file ---------- */
+/* ---------- AI sửa nhanh (1 file hoặc toàn bộ file trên GitHub / máy) ---------- */
 function openAutoEditDialog() {
   commitEdit(true);
-  $('#aiScope').hidden = !(sourceMode === 'dir' && scannedFiles.length > 1);
+  $('#aiScope').hidden = !(scannedFiles.length > 1 && (sourceMode === 'dir' || sourceMode === 'gh'));
   $('#aiPasteInput').value = '';
   $('#aiPreview').hidden = true;
   $('#btnAiApply').disabled = true;
@@ -1509,10 +1815,11 @@ async function buildAiPrompt() {
   const scopeAll = !$('#aiScope').hidden && $('#aiScope').value === 'all';
   const colsDesc = allCols().map(c => `${c.key} (${c.label})`).join(', ');
 
-  if (scopeAll && sourceMode === 'dir') {
+  if (scopeAll && scannedFiles.length > 1) {
+    toast('Đang gom dữ liệu các file…');
     const blocks = [];
     for (const item of scannedFiles) {
-      const txt = item.path === activeFilePath ? buildJsonString() : await (await item.handle.getFile()).text();
+      const txt = await readAnyScannedFileText(item);
       blocks.push(`=== FILE: ${item.path} ===\n${txt.trim()}\n=== END ===`);
     }
     return [
@@ -1548,13 +1855,9 @@ function extractJsonBlock(text) {
   const src = (fenced ? fenced[1] : text).trim();
   const firstArr = src.indexOf('[');
   const firstObj = src.indexOf('{');
-  let start = -1;
-  if (firstArr >= 0 && firstObj >= 0) start = Math.min(firstArr, firstObj);
-  else start = Math.max(firstArr, firstObj);
+  const start = (firstArr >= 0 && firstObj >= 0) ? Math.min(firstArr, firstObj) : Math.max(firstArr, firstObj);
   if (start < 0) throw new Error('Không tìm thấy khối JSON hợp lệ.');
-  const openCh = src[start];
-  const closeCh = openCh === '[' ? ']' : '}';
-  const end = src.lastIndexOf(closeCh);
+  const end = src.lastIndexOf(src[start] === '[' ? ']' : '}');
   if (end <= start) throw new Error('Khối JSON chưa đóng ngoặc đầy đủ.');
   return JSON.parse(src.slice(start, end + 1));
 }
@@ -1564,7 +1867,6 @@ function simulatePatchOnRows(baseRows, baseCustomCols, payload, mode) {
   const nextCols = baseCustomCols.map(c => ({ ...c }));
   const colSet = new Set(nextCols.map(c => c.key));
 
-  // Chế độ ghi đè toàn bộ
   if (mode === 'replace') {
     const arr = Array.isArray(payload) ? payload : (payload.upsert || payload.items || payload.data);
     if (!Array.isArray(arr)) throw new Error('Chế độ ghi đè cần một mảng JSON [...].');
@@ -1580,7 +1882,6 @@ function simulatePatchOnRows(baseRows, baseCustomCols, payload, mode) {
     };
   }
 
-  // Chế độ gộp thông minh (merge)
   const upsertList = Array.isArray(payload)
     ? payload
     : (Array.isArray(payload.upsert) ? payload.upsert
@@ -1593,7 +1894,6 @@ function simulatePatchOnRows(baseRows, baseCustomCols, payload, mode) {
   let added = 0, updated = 0, deleted = 0;
   const samples = [];
 
-  // Xoá trước (nếu có)
   if (deleteList.length) {
     const delSet = new Set(deleteList.map(v => String(v).trim().toLowerCase()));
     for (let i = nextRows.length - 1; i >= 0; i--) {
@@ -1606,7 +1906,6 @@ function simulatePatchOnRows(baseRows, baseCustomCols, payload, mode) {
     }
   }
 
-  // Cập nhật hoặc thêm mới
   for (const item of upsertList) {
     if (!item || typeof item !== 'object') continue;
     const patch = {};
@@ -1630,15 +1929,12 @@ function simulatePatchOnRows(baseRows, baseCustomCols, payload, mode) {
       }
     }
 
-    // Tìm dòng trùng (ưu tiên trùng từ fr, sau đó trùng stt)
     let target = null;
     if (patch.fr) {
       const frLow = patch.fr.toLowerCase();
       target = nextRows.find(r => (r.fr || '').toLowerCase() === frLow);
     }
-    if (!target && patch.stt) {
-      target = nextRows.find(r => String(r.stt).trim() === patch.stt);
-    }
+    if (!target && patch.stt) target = nextRows.find(r => String(r.stt).trim() === patch.stt);
 
     if (target) {
       let changed = false;
@@ -1675,24 +1971,13 @@ function previewAiPaste() {
   const box = $('#aiPreview');
   const btn = $('#btnAiApply');
   parsedAiPlan = null;
-
-  if (!raw) {
-    box.hidden = true;
-    btn.disabled = true;
-    return;
-  }
+  if (!raw) { box.hidden = true; btn.disabled = true; return; }
 
   try {
     const mode = $('#aiMode').value;
-    const fileBlockRe = /===\s*FILE:\s*([^\n=]+?)\s*===\s*([\s\S]*?)===\s*END\s*===/g;
-    const fileBlocks = [...raw.matchAll(fileBlockRe)];
-
+    const fileBlocks = [...raw.matchAll(/===\s*FILE:\s*([^\n=]+?)\s*===\s*([\s\S]*?)===\s*END\s*===/g)];
     if (fileBlocks.length) {
-      // Hỗ trợ sửa 1 hoặc nhiều file theo định dạng === FILE: ... ===
-      const plans = fileBlocks.map(m => ({
-        path: m[1].trim(),
-        payload: extractJsonBlock(m[2])
-      }));
+      const plans = fileBlocks.map(m => ({ path: m[1].trim(), payload: extractJsonBlock(m[2]) }));
       parsedAiPlan = { type: 'multi', mode, plans };
       box.className = 'ai-preview';
       box.hidden = false;
@@ -1701,10 +1986,8 @@ function previewAiPaste() {
       return;
     }
 
-    const payload = extractJsonBlock(raw);
-    const sim = simulatePatchOnRows(rows, customCols, payload, mode);
+    const sim = simulatePatchOnRows(rows, customCols, extractJsonBlock(raw), mode);
     parsedAiPlan = { type: 'single', sim };
-
     const parts = [];
     if (sim.added) parts.push(`+${sim.added} từ mới`);
     if (sim.updated) parts.push(`${sim.updated} từ cập nhật`);
@@ -1728,28 +2011,23 @@ function previewAiPaste() {
 
 async function applyAiPlan() {
   if (!parsedAiPlan) return;
-
   if (parsedAiPlan.type === 'single') {
     const snapRows = rows.map(r => ({ ...r }));
     const snapCols = customCols.map(c => ({ ...c }));
-    const { sim } = parsedAiPlan;
-
-    rows = sim.rows;
-    customCols = sim.customCols;
+    rows = parsedAiPlan.sim.rows;
+    customCols = parsedAiPlan.sim.customCols;
     renderAll(true);
-    scheduleSave();
+    scheduleSave(`AI cập nhật ${activeFilePath}`);
     $('#autoEditDialog').close();
-
     toast(`Đã tự động cập nhật ${activeFilePath} ✓`, () => {
-      rows = snapRows;
-      customCols = snapCols;
+      rows = snapRows; customCols = snapCols;
       renderAll(true);
-      scheduleSave();
+      scheduleSave(`Hoàn tác cập nhật AI`);
     });
     return;
   }
 
-  // Multi-file apply
+  $('#autoEditDialog').close();
   let okCount = 0;
   for (const plan of parsedAiPlan.plans) {
     const match = scannedFiles.find(f => f.path === plan.path || f.name === plan.path);
@@ -1758,45 +2036,104 @@ async function applyAiPlan() {
       rows = sim.rows;
       customCols = sim.customCols;
       renderAll(true);
-      if (sourceMode === 'dir' && activeFileHandle) await writeHandleText(activeFileHandle, buildJsonString(), true);
-      else scheduleSave();
-      okCount++;
+      if (match && (sourceMode === 'dir' || (sourceMode === 'gh' && ghCfg.token))) {
+        if (await writeAnyScannedFileText(match, buildJsonString(), `AI cập nhật ${match.path}`)) okCount++;
+      } else {
+        scheduleSave(`AI cập nhật ${activeFilePath}`);
+        okCount++;
+      }
     } else if (match) {
       try {
-        const text = await (await match.handle.getFile()).text();
+        const text = await readAnyScannedFileText(match);
         const struct = parseJsonStructure(JSON.parse(text.replace(/^\uFEFF/, '').trim() || '[]'));
         const sim = simulatePatchOnRows(struct.rows, struct.customCols, plan.payload, parsedAiPlan.mode);
         const out = serializeStructure(sim.rows, sim.customCols, struct.wrapperKey, struct.rootMeta);
-        await writeHandleText(match.handle, out, false);
-        okCount++;
+        if (await writeAnyScannedFileText(match, out, `AI cập nhật ${match.path}`)) okCount++;
       } catch (e) { toast(`Lỗi ghi ${plan.path}: ${e.message}`); }
     }
   }
-  $('#autoEditDialog').close();
   toast(`Đã tự động cập nhật ${okCount}/${parsedAiPlan.plans.length} file ✓`);
 }
 
+/* ---------- Dialog GitHub ---------- */
+function openGhDialog() {
+  commitEdit(true);
+  const autoRepo = detectGitHubPagesRepo();
+  const repoVal = (ghCfg.owner && ghCfg.repo)
+    ? `${ghCfg.owner}/${ghCfg.repo}`
+    : (autoRepo ? `${autoRepo.owner}/${autoRepo.repo}` : '');
+  $('#ghRepo').value = repoVal;
+  $('#ghBranch').value = ghCfg.branch || '';
+  $('#ghToken').value = ghCfg.token || '';
+  $('#ghRememberToken').checked = !!ghCfg.rememberToken;
+  $('#btnGhDisconnect').hidden = !(sourceMode === 'gh' || ghCfg.owner);
+  $('#ghDialog').showModal();
+  $('#ghRepo').focus();
+}
+
+async function connectGitHub() {
+  const parsed = parseRepoInput($('#ghRepo').value);
+  if (!parsed) return toast('Nhập đúng dạng owner/repo hoặc dán link GitHub');
+  ghCfg.owner = parsed.owner;
+  ghCfg.repo = parsed.repo;
+  ghCfg.branch = $('#ghBranch').value.trim();
+  ghCfg.token = $('#ghToken').value.trim();
+  ghCfg.rememberToken = $('#ghRememberToken').checked;
+  saveGhCfg();
+  $('#ghDialog').close();
+  await scanGitHubRepo(false);
+}
+
 /* ---------- Sự kiện giao diện ---------- */
+$('#btnGitHub').onclick = openGhDialog;
+$('#btnNoticeGh').onclick = openGhDialog;
+$('#btnGhCancel').onclick = $('#btnGhX').onclick = () => $('#ghDialog').close();
+$('#btnGhConnect').onclick = connectGitHub;
+$('#btnGhDisconnect').onclick = () => {
+  clearSavedGhCfg();
+  sourceMode = 'embedded';
+  scannedFiles = [];
+  updateFileSwitcher();
+  showNotice('');
+  setSyncStatus('ok', 'Đã ngắt kết nối GitHub');
+  $('#ghDialog').close();
+  toast('Đã ngắt kết nối GitHub');
+};
+$('#ghDialog').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); connectGitHub(); }
+});
+
 $('#btnScanDir').onclick = () => scanDirectory();
 $('#btnReconnectDir').onclick = () => scanDirectory(pendingDirHandle);
-$('#fileSelect').onchange = e => { commitEdit(false); openScannedFile(e.target.value); };
+
+$('#fileSelect').onchange = async e => {
+  commitEdit(false);
+  await flushPendingSave();
+  if (sourceMode === 'gh') await openGitHubFile(e.target.value);
+  else if (sourceMode === 'dir') await openLocalFile(e.target.value);
+};
 
 $('#btnReload').onclick = async () => {
   commitEdit(false);
-  if (sourceMode === 'dir' && dirHandle) {
-    scannedFiles = await collectJsonFiles(dirHandle);
+  await flushPendingSave();
+  if (sourceMode === 'gh') {
+    await scanGitHubRepo(false);
+  } else if (sourceMode === 'dir' && dirHandle) {
+    scannedFiles = await collectLocalJsonFiles(dirHandle);
     const target = scannedFiles.find(f => f.path === activeFilePath)?.path || scannedFiles[0]?.path;
-    if (target) await openScannedFile(target, true);
+    if (target) await openLocalFile(target, true);
     toast(`🔄 Đã quét lại (${scannedFiles.length} file JSON)`);
   } else {
-    const ok = await fetchFromGithubJson(false);
-    toast(ok ? '🔄 Đã nạp lại từ ' + DEFAULT_JSON_FILE : 'Đang dùng bản cục bộ trên trình duyệt');
+    const ok = await fetchRelativeWebJson(false);
+    toast(ok ? '🔄 Đã nạp lại ' + DEFAULT_JSON_FILE : 'Đang dùng bản cục bộ trên trình duyệt');
   }
 };
 
 $('#btnResetGithub').onclick = async () => {
   localStorage.removeItem(draftKey());
-  if (await fetchFromGithubJson(true)) toast('Đã khôi phục đúng bản gốc ✓');
+  if (sourceMode === 'gh') await openGitHubFile(activeFilePath, true, true);
+  else await fetchRelativeWebJson(true);
+  toast('Đã khôi phục bản gốc ✓');
 };
 
 $('#btnDownload').onclick = downloadJsonFile;
@@ -1809,7 +2146,6 @@ $('#btnViewRaw').onclick = () => {
 $('#btnCloseJson').onclick = () => $('#rawDialog').close();
 $('#btnCopyJson').onclick = async () => { await copyText($('#rawJsonPre').textContent); toast('Đã copy JSON ✓'); };
 
-// Thêm cột
 $('#btnAddCol').onclick = openAddColDialog;
 $('#btnColCancel').onclick = $('#btnColX').onclick = () => $('#colDialog').close();
 $('#btnColSave').onclick = saveNewColumn;
@@ -1817,18 +2153,13 @@ $('#colDialog').addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.tagName === 'INPUT') { e.preventDefault(); saveNewColumn(); }
 });
 
-// AI sửa nhanh
 $('#btnAutoEdit').onclick = openAutoEditDialog;
 $('#btnAiCancel').onclick = $('#btnAiX').onclick = () => $('#autoEditDialog').close();
-$('#btnCopyAiPrompt').onclick = async () => {
-  await copyText(await buildAiPrompt());
-  toast('Đã copy ngữ cảnh & yêu cầu — dán cho AI ngay ✓');
-};
+$('#btnCopyAiPrompt').onclick = async () => { await copyText(await buildAiPrompt()); toast('Đã copy gửi AI ✓'); };
 $('#aiPasteInput').oninput = previewAiPaste;
 $('#aiMode').onchange = previewAiPaste;
 $('#btnAiApply').onclick = applyAiPlan;
 
-// Mở 1 file dự phòng hoặc kéo thả file JSON vào trang
 $('#fallbackInput').onchange = async e => {
   const f = e.target.files[0];
   if (!f) return;
@@ -1857,7 +2188,6 @@ window.addEventListener('drop', async e => {
   } catch (err) { toast('File JSON không hợp lệ: ' + err.message); }
 });
 
-// Event delegation cho thead (sắp xếp, xoá cột, thêm cột)
 $('#thead').onclick = e => {
   if (e.target.closest('#thAddCol')) { openAddColDialog(); return; }
   const delCol = e.target.closest('[data-delcol]');
@@ -1870,7 +2200,6 @@ $('#thead').onclick = e => {
   renderTable();
 };
 
-// Event delegation cho tbody
 $('#tbody').onclick = e => {
   const spk = e.target.closest('[data-speak]');
   if (spk) { e.stopPropagation(); speakFr(spk.dataset.speak); return; }
@@ -1916,7 +2245,6 @@ $('#tbody').addEventListener('focusout', e => {
   }
 });
 
-// Event delegation cho tfoot (thêm nhanh)
 $('#tfoot').onclick = e => { if (e.target.closest('#btnAddRow')) addNewRow(); };
 $('#tfoot').addEventListener('keydown', e => {
   if (e.key === 'Enter' && e.target.matches('[data-add-key]')) { e.preventDefault(); addNewRow(); }
@@ -1925,7 +2253,7 @@ $('#tfoot').addEventListener('keydown', e => {
 $('#btnRenumber').onclick = () => {
   rows.forEach((r, i) => { r.stt = String(i + 1); });
   renderTable();
-  scheduleSave();
+  scheduleSave('Đánh lại số thứ tự');
   toast('Đã đánh lại STT từ 1 đến ' + rows.length);
 };
 
@@ -1940,46 +2268,60 @@ $('#btnClearFilter').onclick = () => {
   renderTable();
 };
 
-window.addEventListener('keydown', e => {
+window.addEventListener('keydown', async e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
     e.preventDefault();
     commitEdit(true);
-    if (sourceMode === 'dir' && activeFileHandle) writeHandleText(activeFileHandle, buildJsonString(), true);
-    else downloadJsonFile();
+    if (sourceMode === 'gh' && ghCfg.token) {
+      await flushPendingSave();
+      await ghPutFileQueued(activeFilePath, buildJsonString(), `Lưu ${activeFilePath}`, true);
+    } else if (sourceMode === 'dir' && activeFileHandle) {
+      await writeLocalHandleText(activeFileHandle, buildJsonString(), true);
+    } else {
+      downloadJsonFile();
+    }
   }
 });
 
-window.addEventListener('focus', checkExternalChange);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) checkExternalChange(); });
-setInterval(checkExternalChange, 1500);
+window.addEventListener('focus', checkExternalLocalChange);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkExternalLocalChange(); });
+setInterval(checkExternalLocalChange, 1500);
 
 /* ---------- Khởi chạy tự động ---------- */
 (async () => {
-  // 1. Thử nối lại thư mục đã quét trước đó (nếu mở trên máy tính)
+  loadSavedGhCfg();
+
+  // 1. Nếu đã từng kết nối GitHub -> tự động quét lại repo ngay
+  if (ghCfg.owner && ghCfg.repo) {
+    if (await scanGitHubRepo(true)) return;
+  }
+
+  // 2. Nếu chạy trên GitHub Pages -> tự nhận diện repo và quét toàn bộ file JSON luôn
+  const ghPages = detectGitHubPagesRepo();
+  if (ghPages) {
+    ghCfg.owner = ghPages.owner;
+    ghCfg.repo = ghPages.repo;
+    if (await scanGitHubRepo(true)) return;
+  }
+
+  // 3. Thử nối lại thư mục trên máy tính (nếu đã cấp quyền trước đó)
   try {
     const savedDir = await idbOp('get', 'dir');
     if (savedDir) {
-      const perm = await savedDir.queryPermission({ mode: 'readwrite' });
-      if (perm === 'granted') {
+      if ((await savedDir.queryPermission({ mode: 'readwrite' })) === 'granted') {
         await scanDirectory(savedDir);
         return;
-      } else {
-        pendingDirHandle = savedDir;
       }
+      pendingDirHandle = savedDir;
     }
   } catch {}
 
-  // 2. Nếu chạy qua GitHub Pages / HTTP -> nạp ./tu-vung-tieng-phap.json
+  // 4. Nếu mở qua HTTP thường -> nạp ./tu-vung-tieng-phap.json
   if (location.protocol === 'http:' || location.protocol === 'https:') {
-    if (await fetchFromGithubJson(false)) {
-      if (pendingDirHandle) {
-        showNotice(`Thư mục gần nhất trên máy: <b>${esc(pendingDirHandle.name)}</b> — bấm để nối lại 2 chiều.`, { reconnect: true });
-      }
-      return;
-    }
+    if (await fetchRelativeWebJson(false)) return;
   }
 
-  // 3. Dự phòng: nạp bản nháp trình duyệt hoặc dữ liệu mẫu
+  // 5. Dự phòng: nạp bản tạm hoặc dữ liệu mẫu
   sourceMode = 'embedded';
   const draft = localStorage.getItem(draftKey());
   if (draft) {
@@ -1989,10 +2331,9 @@ setInterval(checkExternalChange, 1500);
     loadFromData(EMBEDDED_FALLBACK);
     setSyncStatus('ok', `Sẵn sàng · ${DEFAULT_JSON_FILE}`);
   }
-
-  $('#fileHint').textContent = 'Bấm "📁 Quét thư mục" để quét và đồng bộ tự động các file .json trên máy';
+  $('#fileHint').textContent = 'Bấm "☁️ GitHub" để quét toàn bộ file .json trên repo của bạn';
   if (pendingDirHandle) {
-    showNotice(`Thư mục làm việc gần nhất: <b>${esc(pendingDirHandle.name)}</b>`, { reconnect: true });
+    showNotice(`Thư mục gần nhất trên máy: <b>${esc(pendingDirHandle.name)}</b>`, { reconnect: true });
   }
 })();
 </script>
